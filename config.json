@@ -1,0 +1,32 @@
+{
+  "site_url": "https://quantuswiki.com",
+  "site_name": {
+    "zh": "Quantus 矿工百科",
+    "en": "Quantus Miner Wiki"
+  },
+  "tagline": {
+    "zh": "QTC 挖矿资料库",
+    "en": "QTC mining reference"
+  },
+  "default_lang": "zh",
+  "sponsor": {
+    "name": "BigONE Global Exchange",
+    "url": "https://big.one",
+    "logo": "assets/img/bigone-logo.png",
+    "logo_w": 278,
+    "logo_h": 96,
+    "logo_alt": "BigONE",
+    "logo_suffix": "Global Exchange",
+    "qtc_url": "https://big.one/trade/QTC-USDT"
+  },
+  "contact_email": "",
+  "verification": {
+    "google": "",
+    "bing": "",
+    "yandex": ""
+  },
+  "analytics": {
+    "cloudflare_token": "",
+    "ga4_id": ""
+  }
+}

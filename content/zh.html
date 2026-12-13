@@ -1,113 +1,7 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quantus 矿工百科</title>
-<meta name="claude:search" content="Quantus (QTC) 矿币的中文百科网站样板。包含 Poseidon2 显卡挖矿教程、显卡算力表、收益计算器、发行曲线查询、矿池和矿工软件对比、钱包与卖币指南、后量子技术说明，以及 43 个矿工常见问答，每页带拟定的 URL、标题和首段答案。左侧目录加搜索的 wiki 布局，和 Pearl 矿工百科同一套版式。">
-<style>
-/* 方向：矿场值班手册，与 Pearl 矿工百科同一套版式。白纸黑字、细线分隔、无卡片无圆角；宋体标题配等宽数字；顶部黑底行情带；强调色换成青绿以区分站点 */
-:root{--bg:#fff;--ink:#141414;--mute:#666;--line:#d0d0d0;--rule:#141414;--link:#0b3fae;--acc:#0fb89a;--tape:#0c0c0c;--tapefg:#ededed;
---serif:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121314;--ink:#e8e8e8;--mute:#9b9b9b;--line:#363636;--rule:#e8e8e8;--link:#8fb6ff;--tape:#000}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#121314;--ink:#e8e8e8;--mute:#9b9b9b;--line:#363636;--rule:#e8e8e8;--link:#8fb6ff;--tape:#000}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.8 var(--sans)}
-a{color:var(--link);text-underline-offset:3px}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-h1,h2,h3{font-family:var(--serif);text-wrap:balance;line-height:1.35}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-
-<style>
-.tape{background:var(--tape);color:var(--tapefg);font:13px/1 var(--mono);display:flex;gap:26px;padding:10px 20px;overflow-x:auto;white-space:nowrap}
-.tape i{font-style:normal;color:#8d8d8d;margin-right:8px;font-family:var(--sans)}.tape b{color:#2fe0c0;font-weight:600}
-.mast{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;max-width:1180px;margin:0 auto;padding:22px 20px 12px}
-.brand{font:700 30px/1.1 var(--serif);color:var(--ink);text-decoration:none;letter-spacing:.02em}
-.sub{font-size:13px;color:var(--mute)}
-#q{flex:1 1 220px;max-width:330px;margin-left:auto;padding:6px 2px;border:0;border-bottom:2px solid var(--rule);border-radius:0;background:transparent;color:var(--ink);font:15px var(--sans)}
-#tabs{display:flex;max-width:1180px;margin:0 auto;padding:0 20px;border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);overflow-x:auto;white-space:nowrap}
-#tabs a{padding:8px 16px 7px;font-size:15px;color:var(--ink);text-decoration:none;border-right:1px solid var(--line)}
-#tabs a:first-child{padding-left:0}#tabs a:hover{text-decoration:underline}
-#tabs a.on{font-weight:700;box-shadow:inset 0 -4px 0 var(--acc)}
-.wrap{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;max-width:1180px;margin:0 auto;padding:26px 20px 30px}
-.wrap.solo{grid-template-columns:minmax(0,1fr)}.wrap.solo aside{display:none}
-#tog{display:none;font:14px var(--sans);padding:5px 10px;border:1px solid var(--rule);border-radius:0;background:var(--bg);color:var(--ink)}
-#nav{font-size:14px;line-height:1.5}
-#nav h4{margin:0 0 6px;padding-bottom:5px;border-bottom:1px solid var(--rule);font:700 15px var(--serif)}
-#nav h5{margin:14px 0 2px;font:600 12px var(--sans);color:var(--mute)}
-#nav a{display:block;padding:4px 0;color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--line)}
-#nav a:hover{color:var(--link)}#nav a.on{font-weight:700}#nav a.on::before{content:"▸ ";color:var(--acc)}
-main{min-width:0}
-.pg{margin-bottom:44px}
-.js .pg{display:none}.js .pg.on{display:block}
-.pg>*{max-width:44em}.pg>.wide{max-width:none}
-.pg h1{font-size:31px;margin:0 0 4px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
-.pg h2{font-size:19px;margin:30px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
-.pg h3{font-size:17px;margin:24px 0 6px}
-.pg p,.pg li{text-align:justify}
-.qn{font:600 14px var(--mono);color:var(--mute);margin-right:10px;vertical-align:.25em}
-.meta{font:12px/1.6 var(--mono);color:var(--mute);margin:0 0 6px;word-break:break-all}
-.lead{font-size:17.5px;line-height:1.75;font-weight:500;border-left:6px solid var(--rule);padding:0 0 0 14px;margin:18px 0 18px}
-.lead::before{content:"本页要点";display:block;font:700 11px/2 var(--sans);letter-spacing:.3em;color:var(--mute)}
-.note{font-size:13.5px;color:var(--mute)}.warn{color:var(--ink);border-left:3px solid var(--acc);padding-left:10px}
-.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums;width:100%;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule)}
-th,td{padding:6px 14px 6px 0;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-td.w{white-space:normal;min-width:16em}
-th{font-size:12px;font-weight:600;color:var(--mute);border-bottom:1px solid var(--rule)}tr:last-child td{border-bottom:0}
-td.n,th.n{text-align:right;font-family:var(--mono);padding-right:0;padding-left:14px}
-code,pre{font-family:var(--mono);font-size:13px}code{border-bottom:1px solid var(--line)}
-pre{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;overflow-x:auto}pre code{border:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:2px solid var(--rule);border-left:1px solid var(--line)}
-.stat{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 12px}
-.stat b{display:block;font:600 21px/1.4 var(--mono)}.stat span{font-size:12px;color:var(--mute)}
-.grid.form{gap:12px 18px;border:0}
-.form label{display:block;font-size:12px;color:var(--mute)}
-.form input,.form select{width:100%;padding:5px 2px;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:transparent;color:var(--ink);font:15px var(--mono)}
-.form select{font-family:var(--sans)}
-.ql{columns:2;column-gap:36px;padding-left:20px;margin:8px 0}.ql li{break-inside:avoid;margin-bottom:3px}
-.dir{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px 30px}
-.dir h3{font-size:16px;margin:0 0 4px;padding-bottom:3px;border-bottom:1px solid var(--rule)}
-.dir a{display:block;font-size:14px;line-height:1.9;color:var(--ink);text-decoration:none}.dir a:hover{color:var(--link);text-decoration:underline}
-.toc{border:1px solid var(--line);padding:10px 16px;margin:16px 0;font-size:14px;display:inline-block;min-width:240px}
-.toc b{font-family:var(--serif)}.toc ol{margin:6px 0 0;padding-left:20px}.toc a{color:var(--link);cursor:pointer;text-decoration:none}.toc a:hover{text-decoration:underline}
-.spo{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);text-decoration:none}
-.spo .logo{display:inline-block;border:1.5px solid var(--ink);color:var(--ink);font:700 14px/1 var(--sans);padding:5px 8px;letter-spacing:.02em}
-.spo:hover .logo{background:var(--ink);color:var(--bg)}
-.cta{margin:16px 0}.cta a{display:inline-block;border:1.5px solid var(--ink);padding:6px 16px;font-weight:700;color:var(--ink);text-decoration:none}.cta a:hover{background:var(--ink);color:var(--bg)}
-.spo .lg{height:26px;width:auto;display:block}.spo .gx{font:600 13px/1 var(--sans);color:var(--ink);letter-spacing:.02em}.spo:hover .gx{text-decoration:underline}
-.foot{font-size:12.5px;color:var(--mute);max-width:1180px;margin:0 auto;padding:12px 20px 34px;border-top:1px solid var(--rule)}
-@media (max-width:820px){.wrap{grid-template-columns:1fr;gap:14px;padding:16px}#tog{display:inline-block}.js #nav{display:none;margin-top:10px}.js #nav.open{display:block}.ql{columns:1}#q{margin-left:0;max-width:none}.brand{font-size:25px}.pg h1{font-size:25px}.mast,#tabs,.tape{padding-left:16px;padding-right:16px}}
-</style>
-
-<div class="tape" aria-label="网络快照 2026-12-12">
-<span><i>全网算力</i><b>29.9 TH/s</b></span>
-<span><i>难度</i><b>358.5 T</b></span>
-<span><i>区块奖励</i><b>0.30 QTC</b></span>
-<span><i>出块</i><b>14.8 s</b></span>
-<span><i>每 GH/s 日产出</i><b>0.0732 QTC</b></span>
-<span><i>币价</i><b>$33.10</b></span>
-<span><i>快照</i>2026-12-12</span>
-</div>
-<header class="mast">
-<a class="brand" href="#home">Quantus 矿工百科</a>
-<span class="sub">QTC 挖矿资料库 · 样板，站名待定</span>
-<a class="spo" href="https://big.one" rel="sponsored noopener" title="赞助方 BigONE Global Exchange">赞助方 <img class="lg" src="bigone-logo.png" alt="BigONE" width="278" height="96"><span class="gx">Global Exchange</span></a>
-<input id="q" type="search" placeholder="搜索，例如：4090 一天挖多少" aria-label="搜索">
-</header>
-<nav id="tabs" aria-label="栏目"></nav>
-
-<div class="wrap">
-<aside><button id="tog" type="button">本栏目页面</button><nav id="nav" aria-label="本栏目"></nav></aside>
-<main>
-
-<!-- ============ 首页 ============ -->
 <article class="pg" id="home" data-s="home" data-n="首页" data-u="/" data-t="Quantus (QTC) 挖矿百科：收益、显卡算力、矿池、教程">
 <h1>Quantus (QTC) 矿工百科</h1>
 <p class="lead">Quantus 是 2026 年 9 月 9 日上线主网的工作量证明公链，从第一个区块起就使用后量子签名，用显卡挖矿，算法是 Poseidon2，总量 2,100 万枚。本站把矿工会问的问题集中在一处：能不能挖、赚不赚、怎么配、在哪卖、靠不靠谱。</p>
-<p class="note">页面顶部黑底一行是 2026-12-12 取自 Kryptex 矿池币种页的快照，正式站接实时数据。Kryptex 的"全网算力"按难度除以 12 秒目标出块时间计算；按实际约 14.8 秒出块折算，真实算力约 24.3 TH/s。产出一律按难度计算，不受这个口径影响。</p>
+<p class="note">页面顶部黑底一行的全网数据来自 Kryptex 矿池，币价来自 <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a>。当前数据日期 {{date}}。Kryptex 的"全网算力"按难度除以 12 秒目标出块时间计算；按实际约 {{block_time}} 秒出块折算，真实算力约 {{nethash_real}} TH/s。产出一律按难度计算，不受这个口径影响。</p>
 <h2>从这里开始</h2>
 <ul>
 <li><a href="#mining-start">新手完整教程</a>，然后用<a href="#mining-calculator">收益计算器</a>算自己的卡</li>
@@ -121,10 +15,9 @@ pre{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding
 <div id="dir" class="dir wide"></div>
 </article>
 
-<!-- ============ 挖矿中心 ============ -->
 <article class="pg" id="mining-start" data-s="mining" data-n="新手完整教程" data-u="/mining/start" data-t="怎么挖 Quantus (QTC)：从零开始的完整新手教程，含每一步配置">
 <h1>从零开始挖 Quantus：完整新手教程</h1>
-<p class="lead">这篇教程面向第一次挖矿的人。你需要一台装了 Nvidia RTX 显卡的 Windows 电脑和一部手机（官方钱包是手机 App）。按顺序做完下面八步，大约一小时后能在矿池页面看到自己的算力。单张 RTX 4090 目前一天约挖 0.09 枚 QTC，约合 3 美元。</p>
+<p class="lead">这篇教程面向第一次挖矿的人。你需要一台装了 Nvidia RTX 显卡的 Windows 电脑和一部手机（官方钱包是手机 App）。按顺序做完下面八步，大约一小时后能在矿池页面看到自己的算力。单张 RTX 4090 目前一天约挖 {{d4090}} 枚 QTC，约合 {{rev4090}} 美元（{{date}}）。</p>
 
 <h2>开始之前：你需要准备什么</h2>
 <div class="tw wide"><table>
@@ -146,7 +39,7 @@ pre{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding
 <h3>第 2 步：创建钱包，拿到收款地址</h3>
 <p>Quantus 的地址以 <code>qz</code> 开头，例如 <code>qzmqodsKBTc4KPP…</code>。有两种方式拿到地址。</p>
 <p>第一种是官方手机钱包 Quantus Wallet。从官网 quantus.com/wallet 的链接进入应用商店安装，选择 Create New Wallet，把屏幕上的 24 个助记词按顺序抄在纸上，回到主界面点 Receive，复制以 <code>qz</code> 开头的地址。详细步骤见<a href="#wallet-create">创建钱包</a>。</p>
-<p>第二种是交易所充值地址。在 <a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 的资产页面选择充值，搜索 QTC，网络选 Quantus，复制充值地址。BigONE 的最小充值额只有 0.00000001 QTC，矿池打款都能直接入账，适合挖到就卖的人。见<a href="#trade-sell-guide">在 BigONE 卖出 QTC</a>。</p>
+<p>第二种是交易所充值地址。在 <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> 的资产页面选择充值，搜索 QTC，网络选 Quantus，复制充值地址。BigONE 的最小充值额只有 0.00000001 QTC，矿池打款都能直接入账，适合挖到就卖的人。见<a href="#trade-sell-guide">在 BigONE 卖出 QTC</a>。</p>
 
 <h3>第 3 步：选择矿池</h3>
 <p>主要看三点：费率（多数 1%）、有没有离你近的服务器、最低打款额。Quantus 各矿池的最低打款多为 0.1 QTC，一张 4090 大约一天多能凑够。对比见<a href="#pools-compare">矿池对比</a>。</p>
@@ -173,7 +66,7 @@ pause</pre>
 
 <h2>币什么时候到账</h2>
 <p>余额达到最低打款额后矿池自动打款。Kryptex 每小时检查一次，最低 0.1 QTC，手续费由矿池承担；2Miners 每两小时一次，最低同样是 0.1 QTC。到账后怎么换成钱，见<a href="#trade-sell-guide">在 BigONE 卖出 QTC</a>。</p>
-<p class="cta"><a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">去 BigONE 交易 QTC/USDT</a></p>
+<p class="cta"><a href="{{bigone_qtc_url}}" rel="sponsored noopener">去 BigONE 交易 QTC/USDT</a></p>
 
 <h2>新手最容易踩的坑</h2>
 <ul>
@@ -210,15 +103,15 @@ pause</pre>
 <div class="stat"><b id="o-pay"></b><span>静态回本</span></div>
 </div>
 <h2>产出是怎么算的</h2>
-<p>每 GH/s 每天的产出 = 10 亿 × 86,400 ÷ 难度 × 区块奖励。按 12 月 12 日快照，难度 358.46 T、奖励约 0.304 QTC，得到 0.0732 QTC。难度变了，把新系数填进去即可。</p>
-<p class="note">默认币价和难度是 2026-12-12 的 Kryptex 快照。预设里功耗为 0 的型号表示来源没有给出功耗，请自己填。静态回本假设币价和难度不变，只能当参考。</p>
+<p>每 GH/s 每天的产出 = 10 亿 × 86,400 ÷ 难度 × 区块奖励。按 {{date}} 的数据，难度 {{diff_t}} T、奖励约 {{reward}} QTC，得到 {{yield}} QTC。难度变了，把新系数填进去即可。</p>
+<p class="note">默认币价和难度取自 {{date}} 的数据。预设里功耗为 0 的型号表示来源没有给出功耗，请自己填。静态回本假设币价和难度不变，只能当参考。</p>
 </article>
 
 <article class="pg" id="mining-profitability" data-s="mining" data-n="当前收益" data-u="/mining/profitability" data-t="Quantus 挖矿现在赚钱吗：当前收益和历史变化">
 <h1>Quantus 挖矿现在赚钱吗</h1>
-<p class="lead">按 12 月 12 日快照，每 GH/s 每天约产出 0.0732 QTC，折合约 2.42 美元。RTX 40、50 系在电价 0.10 美元/度时有利润，RTX 3060 这一档已接近盈亏线，AMD 显卡基本不值得挖。</p>
-<div class="tw wide"><table id="t-profit"><tr><th>显卡</th><th class="n">算力 GH/s</th><th class="n">功耗 W</th><th class="n">QTC/天</th><th class="n">收入 $/天</th><th class="n">电费 $/天</th><th class="n">利润 $/天</th></tr></table></div>
-<p class="note">算力和功耗取自 2Miners、Qelvpool 和 bytwork 的公开测试（2026 年 9 月至 12 月）；币价 33.10 美元、电价 0.10 美元/度，未扣矿池费和矿工抽水。表格由本站按快照计算。</p>
+<p class="lead">按 {{date}} 的数据，每 GH/s 每天约产出 {{yield}} QTC，折合约 {{usd_per_gh}} 美元。RTX 40、50 系在电价 0.10 美元/度时有利润，RTX 3060 这一档已接近盈亏线，AMD 显卡基本不值得挖。</p>
+<!--GPU_PROFIT-->
+<p class="note">算力和功耗取自 2Miners、Qelvpool 和 bytwork 的公开测试（2026 年 9 月至 12 月）；币价 {{price}} 美元、电价 0.10 美元/度，未扣矿池费和矿工抽水。表格由本站按 {{date}} 的数据计算。</p>
 <h2>收益是怎么变的</h2>
 <ul>
 <li>9 月中旬的一份评测给出 RTX 5090 约 6 美元/天、RTX 4090 在 2.5 到 6 美元/天之间。</li>
@@ -231,10 +124,10 @@ pause</pre>
 <article class="pg" id="mining-solo-vs-pool" data-s="mining" data-n="Solo 还是矿池" data-u="/mining/solo-vs-pool" data-t="Quantus Solo 挖矿还是矿池：爆块概率怎么算">
 <h1>Solo 还是矿池</h1>
 <p class="lead">Quantus 每天出约 5,800 个块，单块奖励只有约 0.30 QTC，所以 solo 的门槛比多数币低：单张 RTX 4090 平均约三天出一个块。几张卡以上的规模，solo 和矿池的差别主要是手续费和波动。</p>
-<div class="tw wide"><table id="t-solo"><tr><th>规模</th><th class="n">算力</th><th class="n">每天期望出块</th><th class="n">平均出块间隔</th></tr></table></div>
+<!--SOLO-->
 <p>一个块约 0.30 QTC，按快照约 10 美元。solo 的期望收益和矿池相同，差别只在波动。多数矿池同时提供 SOLO 模式，不需要自己跑节点：Kryptex 在地址前加 <code>solo:</code>，2Miners 用单独的 <code>solo-qtc.2miners.com:7676</code>（费率 1.5%）。</p>
 <p>想完全不经过矿池，可以自己跑官方节点和官方矿工，见<a href="#mining-node">自建节点 Solo</a>。要注意官方矿工在 Nvidia 上比第三方矿工慢很多。</p>
-<p class="note">表格按 RTX 4090 单卡 1.28 GH/s、难度 358.46 T 由本站计算。</p>
+<p class="note">表格按 RTX 4090 单卡 1.28 GH/s、难度 {{diff_t}} T 由本站计算。</p>
 </article>
 
 <article class="pg" id="mining-windows" data-s="mining" data-n="Windows 详细配置" data-u="/mining/windows" data-t="Windows 挖 Quantus 详细配置：SRBMiner 安装、bat 文件参数、开机自启">
@@ -417,12 +310,11 @@ tmux kill-session -t qtc  停止矿工</pre>
 <p>到矿池的客服频道或 Quantus 官方社区提问，附上显卡型号、驱动版本、矿工名称和版本、启动命令和报错截图。任何人向你索要助记词、让你下载"修复工具"或远程控制电脑，一律是骗子。官方反复声明不会私信发领取链接，也不会索要助记词。</p>
 </article>
 
-<!-- ============ 硬件 ============ -->
 <article class="pg" id="hardware-ranking" data-s="hardware" data-n="显卡算力排行" data-u="/hardware/gpu-ranking" data-t="Quantus 显卡算力排行：RTX 5090、4090、3080 算力和能效表">
 <h1>Quantus 显卡算力和能效排行</h1>
 <p class="lead">消费级显卡里 RTX 5090 和 RTX 4090 最快，都在 1.3 GH/s 上下，其中 4090 更省电。同档的 AMD 显卡只有 Nvidia 的五分之一到七分之一。</p>
-<div class="tw wide"><table id="t-rank"><tr><th>显卡</th><th class="n">算力 GH/s</th><th class="n">功耗 W</th><th class="n">MH/W</th><th class="n">QTC/天</th><th class="n">收入 $/天</th><th>数据来源</th></tr></table></div>
-<p class="note">QTC/天和收入按 12 月 12 日快照（0.0732 QTC/GH/s、33.10 美元）计算，未扣矿池费和抽水。功耗一栏为空表示来源没有给出。</p>
+<!--GPU_RANK-->
+<p class="note">QTC/天和收入按 {{date}} 的数据（{{yield}} QTC/GH/s、{{price}} 美元）计算，未扣矿池费和抽水。功耗一栏为空表示来源没有给出。</p>
 <h2>为什么各家数字不一样</h2>
 <p>同一张 RTX 4090，不同来源给出 1.12 到 1.48 GH/s 不等，功耗从 300 瓦到 539 瓦。差别来自矿工软件和版本、是否锁了显存频率、是否已扣抽水。举例：2Miners 用 SRBMiner 测得 1.28 GH/s、300 瓦；Qelvpool 的实机数字是默认 450 瓦时 1.20 GH/s，限到 350 瓦时 1.10 GH/s；WhatToMine 用 1.13 GH/s、300 瓦；Kryptex 的硬件页写 1.48 GH/s；9 月的一份评测在不限功耗时是 1.12 GH/s、539 瓦。</p>
 <p>矿工软件还在快速优化。HeroMiners 的榜单里，RTX PRO 6000 工作站卡已到 2.26 GH/s，RTX 5090 D V2 为 2.02 GH/s，高于上表里 10 月的数字。正式站每张卡要同时展示多个来源并标日期。</p>
@@ -482,7 +374,6 @@ tmux kill-session -t qtc  停止矿工</pre>
 <p class="note">Kryptex 表示它为 KHeavyHash 算法整理的超频参数可以直接用于 Quantus，两者同属纯核心算法。</p>
 </article>
 
-<!-- ============ 软件 ============ -->
 <article class="pg" id="software-compare" data-s="software" data-n="矿工软件对比" data-u="/software/compare" data-t="Quantus 矿工软件对比：SRBMiner、BzMiner、PeakMiner、官方矿工哪个好">
 <h1>Quantus 矿工软件对比</h1>
 <p class="lead">通用首选是 SRBMiner-MULTI，各矿池都支持。追求算力可以试矿池自家的专用矿工，但抽水从 0 到 5% 差别很大，要按扣费后的算力比较。官方矿工没有抽水，在 Nvidia 上慢得多。</p>
@@ -513,7 +404,6 @@ tmux kill-session -t qtc  停止矿工</pre>
 <p>多数第三方矿工闭源，只从作者的官方发布页下载，放在不存钱包、不登交易所的机器上运行。</p>
 </article>
 
-<!-- ============ 矿池 ============ -->
 <article class="pg" id="pools-compare" data-s="pools" data-n="矿池对比" data-u="/pools/compare" data-t="Quantus 矿池对比：费率、起付额、结算方式、自动兑换">
 <h1>Quantus 矿池对比</h1>
 <p class="lead">各矿池费率大多是 1%，最低打款多为 0.1 QTC。选池主要看结算方式、离你最近的服务器，以及是否需要自动兑换成 USDT 或 BTC。</p>
@@ -557,15 +447,14 @@ tmux kill-session -t qtc  停止矿工</pre>
 <h2>设置起付额</h2>
 <p>在 Kryptex 的个人面板设置里可以修改起付额，最低 0.1 QTC。修改时矿池要求输入矿机的 IP 地址来验证身份。打到交易所的话，起付额必须高于交易所的最小充值额。</p>
 <h2>自动兑换</h2>
-<p>Kryptex 可以替你把挖到的 QTC 卖掉，直接付 BTC 或 USDT，需要用 Kryptex 账号名（或邮箱）代替钱包地址来挖，余额满 1 美元即可提现。好处是不用自己装钱包和卖币，坏处是成交价格和时机由矿池决定。想自己掌握卖出时机的人直接收 QTC，再到 <a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 这样的交易所卖。</p>
+<p>Kryptex 可以替你把挖到的 QTC 卖掉，直接付 BTC 或 USDT，需要用 Kryptex 账号名（或邮箱）代替钱包地址来挖，余额满 1 美元即可提现。好处是不用自己装钱包和卖币，坏处是成交价格和时机由矿池决定。想自己掌握卖出时机的人直接收 QTC，再到 <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> 这样的交易所卖。</p>
 <h2>确认到账</h2>
 <p>打款后在矿池的打款记录里找到交易编号，粘贴到 explorer.quantus.com 查看。停挖之前把余额凑够起付额让矿池打出来，多数矿池对长期不活跃地址的零头余额有清理规则。</p>
 </article>
 
-<!-- ============ 链上数据 ============ -->
 <article class="pg" id="network-stats" data-s="network" data-n="算力、难度、区块奖励" data-u="/network/hashrate" data-t="Quantus 全网算力、难度和区块奖励（实时）">
 <h1>全网算力、难度、区块奖励</h1>
-<p class="lead">12 月 12 日快照：难度约 358.5 T，区块奖励约 0.30 QTC，实际出块间隔约 14.8 秒，每天新增约 1,776 QTC。Kryptex 标注的全网算力是 29.9 TH/s，按实际出块折算约 24.3 TH/s。</p>
+<p class="lead">{{date}} 的数据：难度约 {{diff_t}} T，区块奖励约 {{reward}} QTC，实际出块间隔约 {{block_time}} 秒，每天新增约 {{emission}} QTC。Kryptex 标注的全网算力是 {{nethash}} TH/s，按实际出块折算约 {{nethash_real}} TH/s。</p>
 <div class="tw wide"><table>
 <tr><th>日期</th><th class="n">算力 TH/s</th><th class="n">难度</th><th class="n">币价 $</th><th>来源</th></tr>
 <tr><td>2026-09-09</td><td class="n">待补</td><td class="n">待补</td><td class="n">尚未交易</td><td>主网上线，团队称有 7,000 多张显卡同时开挖</td></tr>
@@ -596,7 +485,7 @@ tmux kill-session -t qtc  停止矿工</pre>
 <div class="stat"><b id="e-p"></b><span>占可挖总量 1,533 万</span></div>
 <div class="stat"><b id="e-d"></b><span>按 12 秒出块的日新增</span></div>
 </div>
-<div class="tw wide" style="margin-top:14px"><table id="t-emi"><tr><th class="n">区块高度</th><th>按 12 秒出块的大致时间</th><th class="n">区块奖励 QTC</th><th class="n">累计挖出 QTC</th><th class="n">占可挖总量</th></tr></table></div>
+<!--EMI-->
 <p>浏览器里看到奖励在 0.30 和 0.31 之间交替，是因为协议对奖励取整，把余数带到下一个块。</p>
 <p class="note">表格由本站按公式计算。第一年约挖出 78.5 万枚，和公开资料一致。当前高度约 60 万是按流通量倒推的估算。发行参数可以通过链上升级修改，这一点和比特币不同。</p>
 </article>
@@ -614,7 +503,6 @@ tmux kill-session -t qtc  停止矿工</pre>
 <p>原生 QTC 没有以太坊或 Solana 合约地址。NEAR 上有一个由 NEAR Intents 桥接的代币 <code>qtc.omft.near</code>，用于跨链兑换，它不是矿池打款用的原生币。</p>
 </article>
 
-<!-- ============ 钱包 ============ -->
 <article class="pg" id="wallet-create" data-s="wallet" data-n="创建钱包" data-u="/wallet/create" data-t="Quantus 钱包怎么创建：官方手机钱包安装、24 个助记词备份、qz 收款地址">
 <h1>创建 Quantus 钱包：安装、备份和收款地址</h1>
 <p class="lead">Quantus 的官方钱包是手机 App，叫 Quantus Wallet，支持 iOS 和 Android，目前是公开测试版。安装后创建钱包，抄下 24 个助记词，就得到一个以 <code>qz</code> 开头的收款地址。没有官方桌面图形钱包。</p>
@@ -666,22 +554,21 @@ tmux kill-session -t qtc  停止矿工</pre>
 </ul>
 </article>
 
-<!-- ============ 买卖 ============ -->
 <article class="pg" id="trade-where-to-sell" data-s="trade" data-n="在哪卖 / 在哪买" data-u="/trade/where-to-sell" data-t="挖出来的 Quantus 在哪卖：Coinbase、Kraken、BigONE 现状">
 <h1>挖出来的 QTC 在哪卖</h1>
-<p class="lead">本站只列 Coinbase、Kraken 和 <a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 三家。本站推荐 BigONE：它是三家里唯一上线 QTC 的，交易对是 QTC/USDT，上线最早，最小充值额只有 0.00000001 QTC，矿池的每一笔打款都能入账。截至 2026 年 12 月 13 日，Coinbase 和 Kraken 都没有上线 QTC。不想用交易所的人可以走项目方选定的链上兑换渠道 NEAR Intents。</p>
+<p class="lead">本站只列 Coinbase、Kraken 和 <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> 三家。本站推荐 BigONE：它是三家里唯一上线 QTC 的，交易对是 QTC/USDT，上线最早，最小充值额只有 0.00000001 QTC，矿池的每一笔打款都能入账。截至 2026 年 12 月 13 日，Coinbase 和 Kraken 都没有上线 QTC。不想用交易所的人可以走项目方选定的链上兑换渠道 NEAR Intents。</p>
 <div class="tw wide"><table>
 <tr><th>场所</th><th>代号</th><th>交易对</th><th>上线时间</th><th>适合</th></tr>
-<tr><td><b><a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a>（推荐）</b></td><td>QTC</td><td>QTC/USDT，另可用闪兑</td><td>2026-10-05</td><td class="w">挖到就卖、想换成稳定币的矿工</td></tr>
+<tr><td><b><a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a>（推荐）</b></td><td>QTC</td><td>QTC/USDT，另可用闪兑</td><td>2026-10-05</td><td class="w">挖到就卖、想换成稳定币的矿工</td></tr>
 <tr><td>Kraken</td><td>未上线</td><td>无</td><td>无</td><td class="w">上线后本页更新</td></tr>
 <tr><td>Coinbase</td><td>未上线</td><td>无</td><td>无</td><td class="w">上线后本页更新</td></tr>
 <tr><td>NEAR Intents（near.com）</td><td>QTC</td><td>可与 BTC、ETH、USDC、ZEC 等 180 多种资产互换</td><td>2026-10-06</td><td class="w">自己保管资产、不想注册交易所的人</td></tr>
 </table></div>
-<p class="cta"><a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">去 BigONE 交易 QTC/USDT</a></p>
+<p class="cta"><a href="{{bigone_qtc_url}}" rel="sponsored noopener">去 BigONE 交易 QTC/USDT</a></p>
 <h2>为什么推荐 BigONE</h2>
 <ul>
 <li><b>上线早。</b>2026 年 10 月 5 日开通 QTC/USDT，比项目方的公开交易启动还早一天。</li>
-<li><b>成交量。</b>行情站把它列为 QTC 成交量最大的中心化交易所。12 月上旬 CoinMarketCap 显示 <a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 的 QTC/USDT 24 小时成交约 20 万美元。</li>
+<li><b>成交量。</b>行情站把它列为 QTC 成交量最大的中心化交易所。12 月上旬 CoinMarketCap 显示 <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> 的 QTC/USDT 24 小时成交约 20 万美元。</li>
 <li><b>矿池认可。</b>Kryptex 矿池的 Quantus 页面把 BigONE 列为兑换场所，它的教程也写明可以使用 BigONE 的 QTC 充值地址。</li>
 <li><b>活动。</b>办过"QTC 充值和交易活动"，挂单零手续费并瓜分最多 30 QTC 的奖励。当前活动以 BigONE 公告为准。</li>
 <li><b>矿池直接打款。</b>最小充值额是 0.00000001 QTC，远低于各矿池 0.1 QTC 的起付额，可以把 BigONE 的 QTC 充值地址直接填进矿工软件，不用担心小额打款不入账。有的交易所最小充值是 0.1 QTC，低于它的充值会丢失。</li>
@@ -714,7 +601,7 @@ tmux kill-session -t qtc  停止矿工</pre>
 <p class="note">以上于 2026-12-13 确认。</p>
 <h3>第 1 步：注册并完成安全设置</h3>
 <ol>
-<li>在 <a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 官网或 App 用邮箱或手机号注册，按提示完成身份验证。</li>
+<li>在 <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> 官网或 App 用邮箱或手机号注册，按提示完成身份验证。</li>
 <li>在安全设置里开启两步验证（2FA）。</li>
 </ol>
 <p>进入网站前核对域名，把正确的网址存成书签，以后都从书签进。</p>
@@ -724,10 +611,10 @@ tmux kill-session -t qtc  停止矿工</pre>
 <li>搜索 QTC，确认币种全名是 Quantus。</li>
 <li>网络选择 Quantus，页面显示以 <code>qz</code> 开头的充值地址，点复制。</li>
 </ol>
-<p>这个地址只能接收 QTC，充入其他资产无法找回。<a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 的最小充值额是 0.00000001 QTC，矿池 0.1 QTC 起付的打款都会入账，所以可以把这个地址直接填进矿工软件，让矿池把币打到交易所。第一次先让矿池打一笔验证。</p>
+<p>这个地址只能接收 QTC，充入其他资产无法找回。<a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> 的最小充值额是 0.00000001 QTC，矿池 0.1 QTC 起付的打款都会入账，所以可以把这个地址直接填进矿工软件，让矿池把币打到交易所。第一次先让矿池打一笔验证。</p>
 <h3>第 3 步：把币转进来</h3>
 <p>币在官方手机钱包里：打开 App 点 Send，粘贴充值地址，输入数量，确认发送。可以用校验短语核对地址。第一次先转一小笔。一笔普通转账的手续费约 0.0062 QTC。</p>
-<p>Quantus 大约每 12 到 15 秒一个块，<a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 要求 101 个确认，约 20 到 25 分钟到账，期间可以在充值记录里看到当前确认数。超过一小时仍未到账，先到 explorer.quantus.com 查这笔转账是否已上链，再联系客服并提供交易编号。</p>
+<p>Quantus 大约每 12 到 15 秒一个块，<a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> 要求 101 个确认，约 20 到 25 分钟到账，期间可以在充值记录里看到当前确认数。超过一小时仍未到账，先到 explorer.quantus.com 查这笔转账是否已上链，再联系客服并提供交易编号。</p>
 <h3>第 4 步：卖出</h3>
 <ol>
 <li>进入"现货交易"，打开 QTC/USDT 交易对。</li>
@@ -735,7 +622,7 @@ tmux kill-session -t qtc  停止矿工</pre>
 <li>输入数量，确认下单。</li>
 </ol>
 <p>QTC 单价高、盘口薄，市价单很容易把买盘一路吃下去。数量不大时用限价单，价格填在"买一"附近；数量大时分几笔卖。小额也可以用闪兑。</p>
-<p class="cta"><a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">去 BigONE 交易 QTC/USDT</a></p>
+<p class="cta"><a href="{{bigone_qtc_url}}" rel="sponsored noopener">去 BigONE 交易 QTC/USDT</a></p>
 <h3>第 5 步：提走 USDT</h3>
 <p>进入"资产"，点"提现"，选择 USDT 和网络，填入对方地址和数量，通过两步验证后提交。网络必须和收款方支持的一致，选错会丢币。</p>
 <p class="note">本站由个人算力爱好者运营，BigONE 为本站赞助方，内容独立。交易有风险，本页不构成投资建议。</p>
@@ -752,14 +639,14 @@ tmux kill-session -t qtc  停止矿工</pre>
 <li>Quantus 到其他链的跨链桥仍在开发中。</li>
 </ul>
 <h2>对矿工意味着什么</h2>
-<p>矿池打出来的是 Quantus 原生网络上的 QTC。想走 NEAR Intents 卖出，要从自己的钱包发起兑换，流程比充到交易所挂单多几步，报价里含做市方的价差。好处是全程自己保管资产。金额大时比较一下它的报价和 <a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 盘口，哪边实际到手多用哪边。</p>
+<p>矿池打出来的是 Quantus 原生网络上的 QTC。想走 NEAR Intents 卖出，要从自己的钱包发起兑换，流程比充到交易所挂单多几步，报价里含做市方的价差。好处是全程自己保管资产。金额大时比较一下它的报价和 <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> 盘口，哪边实际到手多用哪边。</p>
 </article>
 
 <article class="pg" id="trade-perps" data-s="trade" data-n="永续合约" data-u="/trade/perpetual-futures" data-t="Quantus (QTC) 有永续合约吗：BigONE 和链上合约现状、矿工对冲思路">
 <h1>QTC 永续合约现状</h1>
 <p class="lead">截至 2026 年 12 月 12 日，本站没有查到任何已上线的 QTC 永续合约，包括中心化交易所和 Hyperliquid、Lighter、Aster 这些链上平台。矿工暂时没有工具对冲未来产出，只能靠卖出节奏管理币价风险。</p>
 <h2>BigONE</h2>
-<p><a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 目前只有 QTC/USDT 现货，没有 QTC 永续合约，也没有 QTC 理财产品（2026-12-13 确认）。合约上线后本页按合约说明书补全参数：合约大小、起始和维持保证金、资金费率结算周期、标记方法、风险限额。</p>
+<p><a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> 目前只有 QTC/USDT 现货，没有 QTC 永续合约，也没有 QTC 理财产品（2026-12-13 确认）。合约上线后本页按合约说明书补全参数：合约大小、起始和维持保证金、资金费率结算周期、标记方法、风险限额。</p>
 <h2>链上合约</h2>
 <div class="tw wide"><table>
 <tr><th>平台</th><th>QTC 市场</th><th>备注</th></tr>
@@ -799,7 +686,7 @@ tmux kill-session -t qtc  停止矿工</pre>
 
 <article class="pg" id="trade-deposit" data-s="trade" data-n="充值和提币" data-u="/trade/deposit-withdraw" data-t="Quantus 充值提币：确认数、到账时间、手续费、最小充值">
 <h1>充值和提币</h1>
-<p class="lead">Quantus 目标 12 秒一个块，实际 13 到 15 秒。充到 <a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 需要 101 个确认，约 25 分钟到账，最小充值 0.00000001 QTC，提现手续费 0.01 QTC。一笔普通转账的链上手续费约 0.0062 QTC。</p>
+<p class="lead">Quantus 目标 12 秒一个块，实际 13 到 15 秒。充到 <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> 需要 101 个确认，约 25 分钟到账，最小充值 0.00000001 QTC，提现手续费 0.01 QTC。一笔普通转账的链上手续费约 0.0062 QTC。</p>
 <div class="tw wide"><table>
 <tr><th>交易所</th><th class="n">充值确认数</th><th class="n">约到账时间</th><th class="n">最小充值</th><th class="n">提现手续费</th></tr>
 <tr><td>BigONE</td><td class="n">101</td><td class="n">约 25 分钟</td><td class="n">0.00000001 QTC</td><td class="n">0.01 QTC</td></tr>
@@ -836,7 +723,6 @@ tmux kill-session -t qtc  停止矿工</pre>
 </ul>
 </article>
 
-<!-- ============ 百科 ============ -->
 <article class="pg" id="wiki-what-is" data-s="wiki" data-n="Quantus 是什么" data-u="/wiki/what-is-quantus" data-t="Quantus 是什么：一文看懂 QTC 和后量子工作量证明公链">
 <h1>Quantus 是什么</h1>
 <p class="lead">Quantus 是一条用 Substrate 框架搭建的 Layer 1 公链，靠工作量证明出块，所有账户从第一个区块起就用后量子签名 ML-DSA。它只做一件事：存钱和转账。没有智能合约，没有二层，没有 DeFi，这是有意为之。</p>
@@ -1012,14 +898,12 @@ tmux kill-session -t qtc  停止矿工</pre>
 </table></div>
 </article>
 
-<!-- ============ 问答中心 ============ -->
 <article class="pg" id="faq" data-s="faq" data-n="全部问答" data-u="/faq/" data-t="Quantus 挖矿常见问题大全">
 <h1>Quantus 问答中心</h1>
 <p class="lead">43 个矿工最常问的问题，每个问题一页，第一段直接给答案。</p>
 <div id="faqidx" class="wide"></div>
 </article>
 
-<!-- 收益 -->
 <article class="pg" id="faq-worth-it" data-s="faq" data-c="收益" data-hot="1">
 <h1>Quantus 现在还值得挖吗</h1>
 <p class="lead">有 RTX 40、50 系显卡，电价低于 0.2 美元/度，锁了显存频率的话，还有利润。RTX 30 系中低端卡利润很薄，AMD 显卡不建议。</p>
@@ -1028,13 +912,13 @@ tmux kill-session -t qtc  停止矿工</pre>
 
 <article class="pg" id="faq-daily-yield" data-s="faq" data-c="收益" data-hot="1">
 <h1>一张 5090 / 4090 / 3080 一天能挖多少 QTC</h1>
-<p class="lead">按 12 月 12 日快照：RTX 5090 约 0.096 枚，RTX 4090 约 0.094 枚，RTX 3080 约 0.031 枚。</p>
-<p>算法是算力（GH/s）乘以 0.0732。一张 4090 一个月约 2.8 枚。完整表格见<a href="#hardware-ranking">显卡排行</a>。</p>
+<p class="lead">按 {{date}} 的数据：RTX 5090 约 {{d5090}} 枚，RTX 4090 约 {{d4090}} 枚，RTX 3080 约 {{d3080}} 枚。</p>
+<p>算法是算力（GH/s）乘以 {{yield}}。一张 4090 一个月约 {{m4090}} 枚。完整表格见<a href="#hardware-ranking">显卡排行</a>。</p>
 </article>
 
 <article class="pg" id="faq-breakeven-power" data-s="faq" data-c="收益">
 <h1>电价多少以下挖 Quantus 才不亏</h1>
-<p class="lead">按当前快照，调校后的 RTX 4090 盈亏线约 0.43 美元/度，RTX 5090 约 0.33 美元/度，RTX 3070 约 0.16 美元/度，RTX 3060 只有约 0.12 美元/度。未扣矿池费和抽水。</p>
+<p class="lead">按 2026 年 12 月 12 日的数据，调校后的 RTX 4090 盈亏线约 0.43 美元/度，RTX 5090 约 0.33 美元/度，RTX 3070 约 0.16 美元/度，RTX 3060 只有约 0.12 美元/度。未扣矿池费和抽水。</p>
 <p>算法：每天收入除以每天耗电度数。扣掉约 3% 的费用再留余量，实际电价最好不超过盈亏线的一半。把老卡压到省电模式可以明显抬高盈亏线，见<a href="#hardware-overclock">超频和降功耗</a>。</p>
 </article>
 
@@ -1068,7 +952,6 @@ tmux kill-session -t qtc  停止矿工</pre>
 <p>RTX 3060 要约 70 天，耗电约 285 度，电费成本约 28.5 美元，已接近币价。这就是老卡利润薄的原因。</p>
 </article>
 
-<!-- 硬件 -->
 <article class="pg" id="faq-my-gpu" data-s="faq" data-c="硬件" data-hot="1">
 <h1>我的显卡能挖 Quantus 吗</h1>
 <p class="lead">Nvidia RTX 30 系及以上最合适。AMD RX 6000 系及以上、Intel Arc 也能挖，效率低很多。GTX 10 系等老卡有的矿工能跑，基本不赚钱。</p>
@@ -1111,7 +994,6 @@ tmux kill-session -t qtc  停止矿工</pre>
 <p>9 月主网刚上线时有人租卡挖，一份实测是租来的 4090 跑出 1.17 GH/s。那时的收益是现在的两倍以上。租来的机器上只填地址，不要放助记词。</p>
 </article>
 
-<!-- 配置 -->
 <article class="pg" id="faq-how-to-mine" data-s="faq" data-c="配置" data-hot="1">
 <h1>怎么挖 Quantus</h1>
 <p class="lead">五步：确认显卡和驱动、用官方手机钱包拿到 qz 开头的地址、下载 SRBMiner-MULTI、在启动文件里填算法 quantus、矿池地址和钱包地址，启动后锁显存频率。</p>
@@ -1148,7 +1030,6 @@ tmux kill-session -t qtc  停止矿工</pre>
 <p>其次换矿池的就近服务器或 SSL 端口。逐项排查见<a href="#mining-troubleshooting">故障排查</a>。</p>
 </article>
 
-<!-- 矿池 -->
 <article class="pg" id="faq-best-pool" data-s="faq" data-c="矿池">
 <h1>哪个 Quantus 矿池最好</h1>
 <p class="lead">没有唯一答案。要自动换成 USDT 或 BTC、要亚洲节点选 Kryptex；只要 QTC 就在 1% 费率的池里选延迟最低的，例如 2Miners 的亚洲节点。</p>
@@ -1170,7 +1051,7 @@ tmux kill-session -t qtc  停止矿工</pre>
 <article class="pg" id="faq-payout" data-s="faq" data-c="矿池">
 <h1>矿池多久打款，没到账怎么查</h1>
 <p class="lead">余额达到起付额后自动打款：Kryptex 每小时一次，2Miners 每两小时一次，起付额都是 0.1 QTC。没到账先看是否达到起付额，再到 explorer.quantus.com 查地址。</p>
-<p>打到交易所的话还要等确认数，<a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 是 101 个确认，约 25 分钟。金额低于交易所最小充值额的不会入账，BigONE 的门槛是 0.00000001 QTC，不存在这个问题。</p>
+<p>打到交易所的话还要等确认数，<a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> 是 101 个确认，约 25 分钟。金额低于交易所最小充值额的不会入账，BigONE 的门槛是 0.00000001 QTC，不存在这个问题。</p>
 </article>
 
 <article class="pg" id="faq-auto-exchange" data-s="faq" data-c="矿池">
@@ -1185,7 +1066,6 @@ tmux kill-session -t qtc  停止矿工</pre>
 <p>网络小而重组上限只有 100 个区块，这是实际风险。见<a href="#pools-compare">矿池对比</a>里的集中度一节。</p>
 </article>
 
-<!-- 钱包和卖币 -->
 <article class="pg" id="faq-wallet" data-s="faq" data-c="钱包和卖币">
 <h1>Quantus 钱包怎么建</h1>
 <p class="lead">从 quantus.com/wallet 安装官方手机钱包 Quantus Wallet，新建后抄下 24 个助记词，点 Receive 得到 qz 开头的地址。</p>
@@ -1194,14 +1074,14 @@ tmux kill-session -t qtc  停止矿工</pre>
 
 <article class="pg" id="faq-mine-to-exchange" data-s="faq" data-c="钱包和卖币">
 <h1>能直接挖到交易所地址吗</h1>
-<p class="lead">可以。以 <a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 为例：最小充值额只有 0.00000001 QTC，矿池 0.1 QTC 起付的每一笔打款都能入账，101 个确认后到账，约 25 分钟。Kryptex 的教程也写明可以用 BigONE 的充值地址。</p>
+<p class="lead">可以。以 <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> 为例：最小充值额只有 0.00000001 QTC，矿池 0.1 QTC 起付的每一笔打款都能入账，101 个确认后到账，约 25 分钟。Kryptex 的教程也写明可以用 BigONE 的充值地址。</p>
 <ul>
 <li>在 BigONE 的 QTC 充值页选 Quantus 网络，复制地址填进矿工软件。</li>
 <li>先让矿池打一笔，确认入账后再长期使用。</li>
 <li>交易所钱包维护期间充值会延迟，留意公告。其他交易所的最小充值额可能高得多，直挖前先查清楚。</li>
 <li>打算长期持有的部分仍建议挖到自己的钱包。</li>
 </ul>
-<p class="cta"><a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">去 BigONE 交易 QTC/USDT</a></p>
+<p class="cta"><a href="{{bigone_qtc_url}}" rel="sponsored noopener">去 BigONE 交易 QTC/USDT</a></p>
 </article>
 
 <article class="pg" id="faq-which-qtc" data-s="faq" data-c="钱包和卖币" data-hot="1">
@@ -1212,9 +1092,9 @@ tmux kill-session -t qtc  停止矿工</pre>
 
 <article class="pg" id="faq-where-sell" data-s="faq" data-c="钱包和卖币" data-hot="1">
 <h1>挖出来的 QTC 在哪卖</h1>
-<p class="lead">推荐 <a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a>，交易对是 QTC/USDT，2026 年 10 月 5 日开通，卖出后直接拿到 USDT。本站列的三家里 Coinbase 和 Kraken 还没有上线 QTC。</p>
+<p class="lead">推荐 <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a>，交易对是 QTC/USDT，2026 年 10 月 5 日开通，卖出后直接拿到 USDT。本站列的三家里 Coinbase 和 Kraken 还没有上线 QTC。</p>
 <p>BigONE 的最小充值额只有 0.00000001 QTC，可以让矿池直接打款进来，101 个确认约 25 分钟到账，提现手续费 0.01 QTC。不想用交易所可以走 NEAR Intents 兑换。见<a href="#trade-where-to-sell">在哪卖</a>。</p>
-<p class="cta"><a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">去 BigONE 交易 QTC/USDT</a></p>
+<p class="cta"><a href="{{bigone_qtc_url}}" rel="sponsored noopener">去 BigONE 交易 QTC/USDT</a></p>
 </article>
 
 <article class="pg" id="faq-fees" data-s="faq" data-c="钱包和卖币">
@@ -1235,7 +1115,6 @@ tmux kill-session -t qtc  停止矿工</pre>
 <p>从第一天起记录每笔矿池打款的时间、数量和当时价格。本站不提供税务意见。</p>
 </article>
 
-<!-- 项目 -->
 <article class="pg" id="faq-what-is" data-s="faq" data-c="项目">
 <h1>Quantus 是什么，一句话讲清</h1>
 <p class="lead">Quantus 是一条用显卡挖矿、所有签名都抗量子计算的公链，2026 年 9 月上线，总量 2,100 万，只做储值和转账。</p>
@@ -1290,10 +1169,9 @@ tmux kill-session -t qtc  停止矿工</pre>
 <p>唯一的例外是 NEAR 上的桥接代币 <code>qtc.omft.near</code>。更多见<a href="#wallet-security">安全和骗局</a>。</p>
 </article>
 
-<!-- ============ 关于 ============ -->
 <article class="pg" id="sources" data-s="about" data-n="来源和说明" data-u="/about" data-t="关于本站、数据来源和免责声明">
 <h1>来源和说明</h1>
-<p class="lead">这是网站样板：结构、每页的 URL、标题和首段答案已定，数字是 2026 年 12 月 12 日前后的快照，正式站要接实时数据。版式和 Pearl 矿工百科相同，可以共用一套模板。</p>
+<p class="lead">本站是个人算力爱好者整理的 Quantus 挖矿资料库。页面顶部的全网数据和币价每天更新，正文里的其他数字是 2026 年 12 月 12 日前后的快照，均标注日期和来源。</p>
 <h2>数据来源</h2>
 <ul>
 <li>网络数据和矿池：<a href="https://pool.kryptex.com/qtc/about-coin">Kryptex 币种页</a>、<a href="https://pool.kryptex.com/qtc">Kryptex 矿池页</a>、<a href="https://pool.kryptex.com/articles/how-to-mine-quantus-en">Kryptex 挖矿教程</a>、<a href="https://pool.kryptex.com/articles/quantus-wallet-en">Kryptex 钱包教程</a></li>
@@ -1310,117 +1188,9 @@ tmux kill-session -t qtc  停止矿工</pre>
 <li>BzMiner、PeakMiner、WildRig、ForgeMiner 在 Quantus 上的确切命令行</li>
 <li>自建节点和官方矿工的启动参数（尚未实机验证）</li>
 <li>历史价格高低点（各数据源不一致）；当前区块高度（本站估算）</li>
+<li>每日数据接口（Kryptex 矿池和 BigONE 行情）的字段</li>
 <li>硬件钱包支持情况；QRL 对比栏</li>
 </ul>
 <h2>声明</h2>
 <p>本站由个人算力爱好者运营，内容不构成投资、税务或法律意见。挖矿收益随难度和币价变化，页面数字均标注日期。BigONE 为赞助方（示例位），赞助不影响内容。</p>
-<p class="note">上线时还需要：/sitemap.xml、/llms.txt、每页的 FAQPage 结构化数据、英文版和矿工所在地区的语言版本。</p>
 </article>
-
-<article class="pg" id="results" data-s="x"><h1>搜索结果</h1><ul id="rl"></ul></article>
-
-</main>
-</div>
-<p class="foot"><a class="spo" href="https://big.one" rel="sponsored noopener">本站赞助方 <img class="lg" src="bigone-logo.png" alt="BigONE" width="278" height="96"><span class="gx">Global Exchange</span></a><br>Quantus 矿工百科（样板）· 数据快照 2026-12-12 · 每页标题下的等宽小字是该页拟定的 URL 和 SEO 标题 · 个人算力爱好者运营，内容独立</p>
-
-<script>
-(function(){
-var D=document,$=function(s){return D.querySelector(s)},pages=[].slice.call(D.querySelectorAll('.pg'));
-D.documentElement.classList.add('js');
-var SEC=[['home','首页'],['mining','挖矿中心'],['hardware','硬件'],['software','矿工软件'],['pools','矿池'],['network','链上数据'],['wallet','钱包'],['trade','买卖'],['wiki','百科'],['faq','问答中心'],['about','关于']];
-function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-// 快照参数
-var DIFF=358.46e12,PRICE=33.10,YIELD=0.0732,ELEC=0.10;
-// [型号, GH/s, 瓦(0=来源未给), 来源]
-var GPU=[['RTX 5090',1.31,405,'2Miners，SRBMiner，10 月'],['RTX 4090',1.28,300,'2Miners，SRBMiner，10 月'],['RTX 5080',0.865,0,'2Miners'],['RTX 4080 Super',0.765,235,'bytwork，9 月'],['RTX 5070 Ti',0.711,0,'2Miners'],['RTX 5070',0.472,130,'Qelvpool'],['RTX 4070',0.436,200,'Qelvpool'],['RTX 3080',0.417,0,'2Miners'],['RTX 5060 Ti',0.31,160,'bytwork，9 月'],['RTX 3070',0.301,190,'Qelvpool'],['RTX 3060 Ti',0.247,0,'2Miners'],['RTX 3060',0.195,170,'Qelvpool'],['RX 7900 XTX',0.193,0,'2Miners'],['RX 9070 XT',0.178,0,'2Miners']];
-function tr(cells){return '<tr>'+cells.map(function(c,i){return '<td'+(i&&c[1]!=='t'?' class="n"':'')+'>'+(c[0]!==undefined&&c.length===2&&c[1]==='t'?c[0]:c)+'</td>'}).join('')+'</tr>'}
-function add(id,html){var t=$(id);if(t)t.querySelector('tbody').insertAdjacentHTML('beforeend',html)}
-// 排行表和收益表
-add('#t-rank',GPU.map(function(g){var q=g[1]*YIELD;return tr([g[0],g[1].toFixed(3),g[2]||'',g[2]?(g[1]*1000/g[2]).toFixed(1):'',q.toFixed(4),(q*PRICE).toFixed(2),[g[3],'t']])}).join(''));
-add('#t-profit',GPU.filter(function(g){return g[2]}).map(function(g){var q=g[1]*YIELD,r=q*PRICE,p=g[2]*24/1000*ELEC;return tr([g[0],g[1].toFixed(3),g[2],q.toFixed(4),r.toFixed(2),p.toFixed(2),(r-p).toFixed(2)])}).join(''));
-// Solo 表
-add('#t-solo',[1,10,50].map(function(n){var h=1.28e9*n,b=h*86400/DIFF,iv=24/b;return tr([n+' 张 RTX 4090',(h/1e9).toFixed(2)+' GH/s',b.toFixed(2),iv>=24?(iv/24).toFixed(1)+' 天':iv>=1?iv.toFixed(1)+' 小时':Math.round(iv*60)+' 分钟'])}).join(''));
-// 每页的 URL / 标题条
-var qi=0;
-pages.forEach(function(p){
-  var h1=p.querySelector('h1'),h=h1.textContent,isF=p.id.indexOf('faq-')===0;
-  p.dataset.h=h;
-  if(isF){qi++;p.dataset.u='/faq/'+p.id.slice(4);p.dataset.t=h+' | Quantus 矿工百科';p.dataset.n=h;
-    var sp=D.createElement('span');sp.className='qn';sp.textContent='Q'+(qi<10?'0':'')+qi;h1.insertBefore(sp,h1.firstChild)}
-  if(p.dataset.u){var m=D.createElement('p');m.className='meta';m.innerHTML='URL '+esc(p.dataset.u)+'<br>Title '+esc(p.dataset.t);h1.parentNode.insertBefore(m,h1.nextSibling)}
-});
-var nav=$('#nav'),tabs=$('#tabs'),wrap=$('.wrap');
-var faqs=pages.filter(function(p){return p.id.indexOf('faq-')===0}),cats=[];
-faqs.forEach(function(p){if(cats.indexOf(p.dataset.c)<0)cats.push(p.dataset.c)});
-function inSec(k){return pages.filter(function(p){return p.dataset.s===k&&p.id.indexOf('faq-')!==0})}
-function lk(p){return '<a href="#'+p.id+'">'+esc(p.dataset.n)+'</a>'}
-tabs.innerHTML=SEC.map(function(s){var l=inSec(s[0]);return l.length?'<a data-k="'+s[0]+'" href="#'+l[0].id+'">'+s[1]+'</a>':''}).join('');
-function faqHtml(tag,cls){return cats.map(function(c){return '<'+tag+'>'+c+'</'+tag+'>'+(cls?'<ul class="ql">':'')+faqs.filter(function(p){return p.dataset.c===c}).map(function(p){return cls?'<li>'+lk(p)+'</li>':lk(p)}).join('')+(cls?'</ul>':'')}).join('')}
-$('#faqidx').innerHTML=faqHtml('h2',1);
-$('#hot').innerHTML=faqs.filter(function(p){return p.dataset.hot}).map(function(p){return '<li>'+lk(p)+'</li>'}).join('');
-$('#dir').innerHTML=SEC.filter(function(s){return s[0]!=='home'}).map(function(s){return '<div><h3>'+s[1]+'</h3>'+inSec(s[0]).map(lk).join('')+(s[0]==='faq'?cats.map(function(c){return '<a href="#faq">'+c+'类问题</a>'}).join(''):'')+'</div>'}).join('');
-function side(k){
-  var name=SEC.filter(function(s){return s[0]===k})[0];
-  nav.innerHTML='<h4>'+(name?name[1]:'')+'</h4>'+inSec(k).map(lk).join('')+(k==='faq'?faqHtml('h5',0):'');
-}
-function show(id){
-  var t=D.getElementById(id);if(!t||!t.classList.contains('pg'))t=D.getElementById('home');
-  pages.forEach(function(p){p.classList.toggle('on',p===t)});
-  var k=t.dataset.s;side(k);wrap.classList.toggle('solo',k==='home'||k==='x');
-  [].forEach.call(nav.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+t.id)});
-  [].forEach.call(tabs.querySelectorAll('a'),function(a){a.classList.toggle('on',a.dataset.k===k)});
-  if(t.dataset.t)D.title=t.dataset.t;
-  nav.classList.remove('open');window.scrollTo(0,0);
-}
-// 长页面的页内目录
-pages.forEach(function(p){
-  var hs=[].slice.call(p.querySelectorAll('h2'));if(hs.length<4)return;
-  var box=D.createElement('div');box.className='toc';box.innerHTML='<b>本页目录</b>';var ol=D.createElement('ol');
-  hs.forEach(function(h){var li=D.createElement('li'),a=D.createElement('a');a.textContent=h.textContent;a.tabIndex=0;
-    function go(){h.scrollIntoView({behavior:'smooth',block:'start'})}
-    a.addEventListener('click',go);a.addEventListener('keydown',function(e){if(e.key==='Enter')go()});li.appendChild(a);ol.appendChild(li)});
-  box.appendChild(ol);var lead=p.querySelector('.lead');if(lead)lead.parentNode.insertBefore(box,lead.nextSibling);
-});
-window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
-show(location.hash.slice(1)||'home');
-$('#tog').addEventListener('click',function(){nav.classList.toggle('open')});
-// 搜索
-var q=$('#q');
-q.addEventListener('input',function(){
-  var k=q.value.trim().toLowerCase();if(!k){show(location.hash.slice(1)||'home');return}
-  var words=k.split(/\s+/),hit=pages.filter(function(p){if(!p.dataset.u)return false;var t=p.textContent.toLowerCase();return words.every(function(w){return t.indexOf(w)>=0})});
-  hit.sort(function(a,b){function sc(p){var h=p.dataset.h.toLowerCase();return words.every(function(w){return h.indexOf(w)>=0})?0:1}return sc(a)-sc(b)});
-  $('#rl').innerHTML=hit.length?hit.map(function(p){return '<li><a href="#'+p.id+'">'+esc(p.dataset.h)+'</a></li>'}).join(''):'<li>没有找到。换个关键词，例如"矿池""回本""代号"。</li>';
-  pages.forEach(function(p){p.classList.toggle('on',p.id==='results')});wrap.classList.add('solo');
-});
-$('#rl').addEventListener('click',function(e){if(e.target.tagName==='A'){q.value='';if(location.hash===e.target.getAttribute('href'))show(location.hash.slice(1))}});
-// 收益计算器
-var sel=$('#c-gpu');sel.innerHTML=GPU.map(function(g,i){return '<option value="'+i+'"'+(i===1?' selected':'')+'>'+g[0]+'</option>'}).join('')+'<option value="-1">自定义</option>';
-function v(id){var x=parseFloat($(id).value);return isFinite(x)?x:0}
-function calc(){
-  var n=Math.max(1,v('#c-n')),h=v('#c-h')*n,w=v('#c-w')*n,fee=(1-v('#c-f')/100)*(1-v('#c-d')/100);
-  var c0=h*v('#c-y')*fee,rev=c0*v('#c-p'),kwh=w*24/1000,pow=kwh*v('#c-e'),pro=rev-pow,c=v('#c-c');
-  $('#o-qtc').textContent=c0.toFixed(4);$('#o-rev').textContent='$'+rev.toFixed(2);$('#o-pow').textContent='$'+pow.toFixed(2);
-  $('#o-pro').textContent=(pro<0?'-$':'$')+Math.abs(pro).toFixed(2);$('#o-be').textContent=kwh>0?(rev/kwh).toFixed(3):'先填功耗';
-  $('#o-pay').textContent=c>0?(pro>0?Math.ceil(c/pro)+' 天':'无法回本'):'填入硬件成本';
-}
-sel.addEventListener('change',function(){var g=GPU[+sel.value];if(g){$('#c-h').value=g[1];$('#c-w').value=g[2]}calc()});
-['#c-n','#c-h','#c-w','#c-e','#c-f','#c-d','#c-p','#c-y','#c-c'].forEach(function(id){$(id).addEventListener('input',function(){if(id==='#c-h'||id==='#c-w')sel.value='-1';calc()})});
-calc();
-// 发行曲线：奖励 = 剩余 / 5000 万
-var MINE=15.33e6,K=5e7,R0=MINE/K;
-function rw(t){return R0*Math.pow(1-1/K,t)}
-function mined(t){return MINE*(1-Math.pow(1-1/K,t))}
-function emi(){
-  var t=Math.max(0,v('#e-t'));
-  $('#e-r').textContent=rw(t).toFixed(4);$('#e-s').textContent=Math.round(mined(t)).toLocaleString('en-US');
-  $('#e-p').textContent=(mined(t)/MINE*100).toFixed(2)+'%';$('#e-d').textContent=Math.round(rw(t)*7200).toLocaleString('en-US');
-}
-$('#e-t').addEventListener('input',emi);emi();
-add('#t-emi',[600000,1000000,2628000,10000000,34657359].map(function(t){
-  var d=new Date(Date.UTC(2026,8,9)+t*12000);
-  return tr([t.toLocaleString('en-US'),[d.getUTCFullYear()+' 年 '+(d.getUTCMonth()+1)+' 月'+(t===600000?'（当前高度估算，实际出块偏慢）':t===34657359?'（可挖部分过半）':''),'t'],rw(t).toFixed(4),Math.round(mined(t)).toLocaleString('en-US'),(mined(t)/MINE*100).toFixed(1)+'%'])}).join(''));
-})();
-</script>
-</body>
-</html>

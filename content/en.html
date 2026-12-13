@@ -1,0 +1,1195 @@
+<article class="pg" id="home" data-s="home" data-n="Home" data-u="/" data-t="Quantus (QTC) Mining Wiki: Profitability, GPU Hashrates, Pools, Guides">
+<h1>Quantus (QTC) Miner Wiki</h1>
+<p class="lead">Quantus is a proof-of-work blockchain whose mainnet launched on September 9, 2026. It has used post-quantum signatures since the first block, is mined with GPUs using the Poseidon2 algorithm, and has a supply cap of 21 million coins. This site collects the questions miners ask in one place: can I mine it, does it pay, how do I set it up, where do I sell, and how sound is the project.</p>
+<p class="note">The network figures in the black bar at the top of the page come from the Kryptex pool and the price comes from <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a>. Data as of {{date}}. Kryptex reports network hashrate as difficulty divided by the 12-second target block time. With blocks actually arriving about every {{block_time}} seconds, the real hashrate is about {{nethash_real}} TH/s. All yields on this site are calculated from difficulty, so they are not affected by this difference.</p>
+<h2>Start here</h2>
+<ul>
+<li>The <a href="#mining-start">complete beginner guide</a>, then run your own card through the <a href="#mining-calculator">profit calculator</a></li>
+<li><a href="#hardware-ranking">GPU hashrate and efficiency ranking</a>, and the <a href="#hardware-overclock">memory clock lock</a> that cuts power use by 30 to 40 percent</li>
+<li><a href="#trade-ticker">The QTC ticker is shared with another coin</a>. Read this before selling, then see <a href="#trade-where-to-sell">where to sell what you mine</a></li>
+<li><a href="#wiki-tokenomics">The 27% genesis allocation and the unlocks that start in September 2027</a></li>
+</ul>
+<h2>Popular questions</h2>
+<ul class="ql" id="hot"></ul>
+<h2>Site directory</h2>
+<div id="dir" class="dir wide"></div>
+</article>
+
+<article class="pg" id="mining-start" data-s="mining" data-n="Complete beginner guide" data-u="/mining/start" data-t="How to Mine Quantus (QTC): A Complete Beginner Guide With Every Setup Step">
+<h1>How to mine Quantus from scratch: complete beginner guide</h1>
+<p class="lead">This guide is for people mining for the first time. You need a Windows PC with an Nvidia RTX graphics card and a phone, because the official wallet is a mobile app. Follow the eight steps below in order and in about an hour you will see your hashrate on the pool page. A single RTX 4090 currently mines about {{d4090}} QTC per day, worth about ${{rev4090}} ({{date}}).</p>
+
+<h2>Before you start: what you need</h2>
+<div class="tw wide"><table>
+<tr><th>Item</th><th>Requirement</th><th>Notes</th></tr>
+<tr><td>Graphics card</td><td>Nvidia RTX 30 series or newer</td><td class="w">Nvidia is the most efficient. AMD RX 6000 series and newer and Intel Arc also work, but an AMD card of the same class delivers only a fifth to a seventh of the Nvidia hashrate. Older cards can run but rarely cover their electricity</td></tr>
+<tr><td>Operating system</td><td>Windows 10 or 11, 64-bit</td><td class="w">For multi-GPU rigs HiveOS is the better choice, see the <a href="#mining-hiveos">HiveOS guide</a></td></tr>
+<tr><td>GPU driver</td><td>Latest version</td><td class="w">The RTX 50 series needs driver 580 or newer, otherwise the miner will not start</td></tr>
+<tr><td>Phone</td><td>iOS or Android</td><td class="w">For installing the official Quantus Wallet and generating a receiving address. An exchange deposit address works too</td></tr>
+<tr><td>Power supply and cooling</td><td>PSU with headroom, good case airflow</td><td class="w">The card runs at full load for long periods</td></tr>
+</table></div>
+<p>Think about electricity first. A tuned RTX 4090 draws about 300 W, roughly 7 kWh per day. On the snapshot it earns about $3.10 per day before costs, so it stops making money above about $0.40 per kWh. Older cards such as the RTX 3060 are already close to break-even at $0.10 per kWh. Enter your card and power price into the <a href="#mining-calculator">profit calculator</a> before going further.</p>
+
+<h2>How the whole thing fits together</h2>
+<p>The graphics card does the computing. The miner software drives the card and hands results to the pool. The pool combines many people's hashrate to find blocks and splits the coins by contribution. The wallet is where you receive coins. Your job is to give the miner software the pool address and your own wallet address, then let it run.</p>
+
+<h3>Step 1: Check your card and update the driver</h3>
+<p>Right-click "This PC", choose "Manage", open "Device Manager" and expand "Display adapters" to see the model. Then download the latest driver from the Nvidia website, install it and restart.</p>
+
+<h3>Step 2: Create a wallet and get a receiving address</h3>
+<p>Quantus addresses start with <code>qz</code>, for example <code>qzmqodsKBTc4KPP…</code>. There are two ways to get one.</p>
+<p>The first is the official mobile wallet, Quantus Wallet. Install it from the app store through the links on quantus.com/wallet, choose Create New Wallet, copy the 24 recovery words onto paper in order, then tap Receive on the main screen and copy the address starting with <code>qz</code>. Detailed steps are in <a href="#wallet-create">Create a wallet</a>.</p>
+<p>The second is an exchange deposit address. On <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a>, open the assets page, choose deposit, search for QTC, select the Quantus network and copy the deposit address. BigONE's minimum deposit is only 0.00000001 QTC, so every pool payout is credited. This suits people who sell as they mine. See <a href="#trade-sell-guide">Selling QTC on BigONE</a>.</p>
+
+<h3>Step 3: Choose a pool</h3>
+<p>Look at three things: the fee (usually 1%), whether there is a server near you, and the minimum payout. Most Quantus pools pay out from 0.1 QTC, which a single 4090 reaches in a little over a day. See the <a href="#pools-compare">pool comparison</a>.</p>
+<p>The commands in this guide use the Kryptex pool because it has servers in Singapore and Hong Kong as well as Europe and the Americas. For another pool, replace only the address and port.</p>
+
+<h3>Step 4: Download the miner software</h3>
+<p>The most widely supported miner is SRBMiner-MULTI, which has supported Quantus since version 3.6.4. Use the latest version on the release page. Download only from the release page of the author, doktor83, on GitHub. Windows users need the zip file with win64 in its name. Do not download from file-sharing sites, forum attachments or chat groups.</p>
+<p>Windows Security will very likely flag or delete the file, and Smart App Control on Windows 11 may block it. Miners are often bundled with malware, so antivirus products flag all of them. The fix: add the folder where you plan to keep the miner to the Windows Security exclusions first, then download and extract into that folder. Avoid spaces and non-English characters in the path, for example <code>D:\miner\srbminer</code>.</p>
+
+<h3>Step 5: Create the start file</h3>
+<p>In the extracted folder create a new text document and paste the following:</p>
+<pre>SRBMiner-MULTI.exe --disable-cpu --algorithm quantus --pool qtc.kryptex.network:7049 --wallet YOUR_WALLET_ADDRESS --worker RIG_NAME
+pause</pre>
+<p>Replace YOUR_WALLET_ADDRESS with the address from step 2 and RIG_NAME with a name for this computer, using letters and digits only. Save, then rename the file to <code>start.bat</code>. If you cannot see the .txt extension, tick "File name extensions" in the View menu of the folder window. Each parameter is explained in the <a href="#mining-windows">detailed Windows setup</a>.</p>
+
+<h3>Step 6: Start and confirm it is working</h3>
+<p>Right-click <code>start.bat</code> and choose "Run as administrator". Within a few seconds the black window should show Job received, then scroll the hashrate of each card in MH/s or GH/s, with Share accepted appearing from time to time. Those two lines mean you are mining. If the window closes immediately or keeps printing errors, go to <a href="#mining-troubleshooting">troubleshooting</a>.</p>
+
+<h3>Step 7: Check your hashrate on the pool site</h3>
+<p>Open the pool's Quantus page, paste your wallet address into the search box and press Enter to open your dashboard. It is empty at first and usually needs about ten minutes. Watch the 24-hour average hashrate. It determines your earnings and should be close to what the miner window shows.</p>
+
+<h3>Step 8: Lock the memory clock and cut power</h3>
+<p>Poseidon2 is a pure core workload and hardly touches GPU memory. Locking the memory clock very low (810 MHz is the common setting) cuts power draw by 30 to 40 percent with almost no hashrate loss. This step has a large effect on Quantus profit. See <a href="#hardware-overclock">overclocking and power saving</a>.</p>
+
+<h2>When do the coins arrive</h2>
+<p>The pool pays automatically once your balance reaches the minimum payout. Kryptex checks every hour with a minimum of 0.1 QTC and covers the transfer fee. 2Miners pays every two hours, also from 0.1 QTC. To turn the coins into money, see <a href="#trade-sell-guide">Selling QTC on BigONE</a>.</p>
+<p class="cta"><a href="{{bigone_qtc_url}}" rel="sponsored noopener">Trade QTC/USDT on BigONE</a></p>
+
+<h2>Mistakes beginners make most often</h2>
+<ul>
+<li><b>Mixing up coins.</b> The QTC ticker also belongs to an unrelated coin, Qubitcoin. Quant (QNT) is another project again. See the <a href="#trade-ticker">ticker guide</a>.</li>
+<li><b>A wrong address.</b> After pasting, check the leading <code>qz</code> and the last four characters. The official wallet has a check-phrase feature for verifying addresses.</li>
+<li><b>Not locking the memory clock.</b> The same card then costs 30 to 40 percent more to run.</li>
+<li><b>Mining straight to an exchange without checking its minimum deposit.</b> Some exchanges do not credit or return deposits below 0.1 QTC.</li>
+<li><b>Photographing the recovery phrase or keeping it on the computer.</b> Write the 24 words on paper and keep them away from the mining machine.</li>
+<li><b>Selling a large amount with one market order.</b> QTC order books are thin and a large order pushes the price down. Sell in parts with limit orders.</li>
+</ul>
+</article>
+
+<article class="pg" id="mining-calculator" data-s="mining" data-n="Profit calculator" data-u="/mining/calculator" data-t="Quantus Mining Profit Calculator: Daily Profit From Hashrate, Power and Electricity Price">
+<h1>Quantus mining profit calculator</h1>
+<p class="lead">Enter hashrate, power draw and electricity price to get QTC mined per day, profit after electricity and fees, and your break-even electricity price.</p>
+<div class="grid form wide">
+<div><label for="c-gpu">GPU preset</label><select id="c-gpu"></select></div>
+<div><label for="c-n">Quantity</label><input id="c-n" type="number" value="1" min="1"></div>
+<div><label for="c-h">Hashrate per card GH/s</label><input id="c-h" type="number" value="1.28" step="0.01"></div>
+<div><label for="c-w">Power per card W</label><input id="c-w" type="number" value="300"></div>
+<div><label for="c-e">Electricity $/kWh</label><input id="c-e" type="number" value="0.10" step="0.01"></div>
+<div><label for="c-f">Pool fee %</label><input id="c-f" type="number" value="1" step="0.1"></div>
+<div><label for="c-d">Miner dev fee %</label><input id="c-d" type="number" value="2" step="0.1"></div>
+<div><label for="c-p">Coin price $</label><input id="c-p" type="number" value="33.10" step="0.01"></div>
+<div><label for="c-y">Daily QTC per GH/s</label><input id="c-y" type="number" value="0.0732" step="0.0001"></div>
+<div><label for="c-c">Total hardware cost $ (optional)</label><input id="c-c" type="number" placeholder="for payback"></div>
+</div>
+<div class="grid wide" style="margin-top:14px">
+<div class="stat"><b id="o-qtc"></b><span>QTC per day (after fees)</span></div>
+<div class="stat"><b id="o-rev"></b><span>Daily revenue</span></div>
+<div class="stat"><b id="o-pow"></b><span>Daily electricity cost</span></div>
+<div class="stat"><b id="o-pro"></b><span>Daily profit</span></div>
+<div class="stat"><b id="o-be"></b><span>Break-even electricity $/kWh</span></div>
+<div class="stat"><b id="o-pay"></b><span>Static payback</span></div>
+</div>
+<h2>How the yield is calculated</h2>
+<p>Daily yield per GH/s = 1 billion × 86,400 ÷ difficulty × block reward. With the data of {{date}}, difficulty {{diff_t}} T and a reward of about {{reward}} QTC, that gives {{yield}} QTC. When difficulty changes, enter the new coefficient.</p>
+<p class="note">Default price and difficulty are from the data of {{date}}. A preset with 0 W means the source gave no power figure, so enter your own. Static payback assumes price and difficulty stay unchanged and is only a rough guide.</p>
+</article>
+
+<article class="pg" id="mining-profitability" data-s="mining" data-n="Current profitability" data-u="/mining/profitability" data-t="Is Quantus Mining Profitable Now: Current Earnings and How They Have Changed">
+<h1>Is Quantus mining profitable now</h1>
+<p class="lead">With the data of {{date}}, each GH/s yields about {{yield}} QTC per day, worth about ${{usd_per_gh}}. RTX 40 and 50 series cards are profitable at $0.10 per kWh, the RTX 3060 class is close to break-even, and AMD cards are mostly not worth running.</p>
+<!--GPU_PROFIT-->
+<p class="note">Hashrate and power are from public tests by 2Miners, Qelvpool and bytwork (September to December 2026). Price ${{price}}, electricity $0.10 per kWh, before pool fee and miner dev fee. The table is calculated by this site from the data of {{date}}.</p>
+<h2>How earnings have moved</h2>
+<ul>
+<li>A mid-September review put the RTX 5090 at about $6 per day and the RTX 4090 between $2.50 and $6 per day.</li>
+<li>In late October, with the price high, one pool's calculator showed about $7.20 per day for an RTX 4090 (price about $93, difficulty 411 T).</li>
+<li>In December the price fell back to around $33 while difficulty only dropped from above 400 T to about 358 T, bringing a single card back to about $3 per day.</li>
+</ul>
+<p>Unlike many new mineable coins, Quantus network hashrate has stayed broadly stable between 24 and 44 TH/s in its first three months. Earnings rise and fall mainly with the price.</p>
+</article>
+
+<article class="pg" id="mining-solo-vs-pool" data-s="mining" data-n="Solo or pool" data-u="/mining/solo-vs-pool" data-t="Quantus Solo Mining or Pool: How to Work Out Your Odds of Finding a Block">
+<h1>Solo or pool</h1>
+<p class="lead">Quantus produces about 5,800 blocks per day and each block pays only about 0.30 QTC, so the bar for solo mining is lower than on most coins: a single RTX 4090 finds a block about every three days on average. From a few cards upward, the difference between solo and pool is mainly fees and variance.</p>
+<!--SOLO-->
+<p>One block is about 0.30 QTC, about $10 on the snapshot. Expected earnings are the same solo or pooled. Only the variance differs. Most pools offer a SOLO mode, so you do not need your own node: on Kryptex add <code>solo:</code> before the address, and 2Miners uses the separate <code>solo-qtc.2miners.com:7676</code> (1.5% fee).</p>
+<p>To avoid pools entirely you can run the official node and official miner yourself, see <a href="#mining-node">solo with your own node</a>. Note that the official miner is much slower than third-party miners on Nvidia cards.</p>
+<p class="note">Table calculated by this site for an RTX 4090 at 1.28 GH/s and difficulty {{diff_t}} T.</p>
+</article>
+
+<article class="pg" id="mining-windows" data-s="mining" data-n="Detailed Windows setup" data-u="/mining/windows" data-t="Mining Quantus on Windows: SRBMiner Install, bat File Parameters, Autostart">
+<h1>Mining Quantus on Windows: detailed setup</h1>
+<p class="lead">This page breaks the Windows setup into parts: which system settings to change first, what each parameter in the start file means, how the syntax differs between pools, and how to make the PC start mining on boot. First-time miners should read the <a href="#mining-start">complete beginner guide</a> first.</p>
+
+<h2>Prepare the system</h2>
+<h3>Antivirus and Smart App Control</h3>
+<p>Open Windows Security, go to "Virus &amp; threat protection", find "Exclusions" under "Manage settings" and add the folder where the miner will live. Exclude only that folder. Do not switch off real-time protection as a whole. On Windows 11, if Smart App Control under "App &amp; browser control" is on, the miner is blocked outright and you need to turn it off.</p>
+<h3>Disable sleep</h3>
+<p>In Settings, System, Power, set Sleep to Never. The screen can still turn off.</p>
+<h3>Virtual memory</h3>
+<p>If a multi-GPU machine reports memory or CUDA errors when the miner starts, the page file is usually too small. Under "View advanced system settings", Performance settings, change virtual memory to a custom size with the same initial and maximum value, at least the combined VRAM of all cards, and restart.</p>
+<h3>Stop update restarts</h3>
+<p>Windows Update restarts the PC at night. Set active hours or pause updates under Windows Update, and configure autostart as described in the last section of this page.</p>
+
+<h2>The start file, parameter by parameter</h2>
+<pre>SRBMiner-MULTI.exe --disable-cpu --algorithm quantus --pool qtc.kryptex.network:7049 --wallet qzYOUR_ADDRESS --worker rig01
+pause</pre>
+<div class="tw wide"><table>
+<tr><th>Parameter</th><th>Meaning</th><th>What to enter</th></tr>
+<tr><td><code>--disable-cpu</code></td><td>Do not mine with the CPU</td><td class="w">Keep it. A high-end 16-core CPU manages only about 20 MH/s, under $0.10 a day, and leaving it on just makes the PC sluggish</td></tr>
+<tr><td><code>--algorithm quantus</code></td><td>Selects the Quantus algorithm</td><td class="w">Fixed. A few guides write quantis, which is a typo</td></tr>
+<tr><td><code>--pool</code></td><td>Pool server address and port</td><td class="w">Pick the server closest to you, see the table below</td></tr>
+<tr><td><code>--wallet</code></td><td>Receiving address</td><td class="w">An address starting with qz. Kryptex also accepts an account name, used for auto-exchange</td></tr>
+<tr><td><code>--worker</code></td><td>Rig name</td><td class="w">Letters and digits. On 2Miners the rig name is appended to the address after a dot</td></tr>
+<tr><td><code>--tls true</code></td><td>Encrypted connection</td><td class="w">Optional. Use the pool's SSL port with it</td></tr>
+<tr><td><code>--gpu-mclock0 810</code></td><td>Locks the memory clock of the first card at 810 MHz</td><td class="w">Optional, saves power, see <a href="#hardware-overclock">overclocking and power saving</a></td></tr>
+</table></div>
+
+<h2>Pool addresses and syntax</h2>
+<div class="tw wide"><table>
+<tr><th>Pool</th><th>Region</th><th>Address</th><th>Wallet syntax</th></tr>
+<tr><td>Kryptex</td><td>Global</td><td><code>qtc.kryptex.network:7049</code></td><td rowspan="4"><code>--wallet ADDRESS --worker RIG</code><br>SSL port 8049</td></tr>
+<tr><td>Kryptex</td><td>Europe</td><td><code>qtc-eu.kryptex.network:7049</code></td></tr>
+<tr><td>Kryptex</td><td>North America</td><td><code>qtc-us.kryptex.network:7049</code></td></tr>
+<tr><td>Kryptex</td><td>Singapore, Hong Kong, South America, Russia, Middle East</td><td><code>qtc-sg</code>, <code>qtc-hk</code>, <code>qtc-br</code>, <code>qtc-ru</code>, <code>qtc-ae</code></td></tr>
+<tr><td>2Miners</td><td>Europe</td><td><code>qtc.2miners.com:3636</code></td><td rowspan="3"><code>--wallet ADDRESS.RIG --password x</code><br>SSL port 13636</td></tr>
+<tr><td>2Miners</td><td>North America</td><td><code>us-qtc.2miners.com:3636</code></td></tr>
+<tr><td>2Miners</td><td>Asia</td><td><code>asia-qtc.2miners.com:3636</code></td></tr>
+<tr><td>HeroMiners</td><td>Germany (also Singapore, Hong Kong, Japan and others)</td><td><code>de.quantus.herominers.com:1155</code></td><td><code>--wallet ADDRESS --tls true</code></td></tr>
+</table></div>
+<p>If you are not sure which is fastest, <code>ping</code> each address from the command prompt and compare the milliseconds. Most pool sites have a command generator that produces the full line once you enter your address.</p>
+
+<h2>Solo mode</h2>
+<p>Kryptex: write the wallet as <code>--wallet solo:qzYOUR_ADDRESS</code>. 2Miners: change the pool address to <code>solo-qtc.2miners.com:7676</code> (Asia: <code>asia-solo-qtc.2miners.com:7676</code>, SSL port 17676). Whether solo makes sense is covered in <a href="#mining-solo-vs-pool">solo or pool</a>.</p>
+
+<h2>Other miner software</h2>
+<p>BzMiner, PeakMiner, WildRig and ForgeMiner also support Quantus, and some pools have their own miners. Their command syntax differs, so the pool's command generator is the safest source. Dev fees and supported cards are in the <a href="#software-compare">miner software comparison</a>. When comparing two miners, run each for a full 24 hours and go by the average hashrate on the pool dashboard.</p>
+
+<h2>Start automatically on boot</h2>
+<ol>
+<li>Right-click <code>start.bat</code> and choose "Create shortcut".</li>
+<li>Press Win + R, type <code>shell:startup</code> and press Enter to open the Startup folder.</li>
+<li>Drag the shortcut into it.</li>
+<li>Set the PC to log in automatically. If the motherboard supports it, enable power-on after AC loss in the BIOS.</li>
+</ol>
+
+<h2>Updating the software</h2>
+<p>Download the new archive, extract it to a new folder and copy your <code>start.bat</code> across. Quantus protocol upgrades happen through the on-chain runtime without hard forks, but mining parameters can still change with an upgrade, and miners are still being optimised quickly for Poseidon2. Check the release page once a week.</p>
+</article>
+
+<article class="pg" id="mining-hiveos" data-s="mining" data-n="HiveOS setup" data-u="/mining/hiveos" data-t="Mining Quantus on HiveOS: Wallet, Flight Sheet and Custom Miner">
+<h1>Mining Quantus on HiveOS</h1>
+<p class="lead">Mining Quantus on HiveOS takes three steps: add a wallet, create a flight sheet, apply it to the rig. Two things go wrong often: the coin must be entered as Quantus, not QTC, and HiveOS has no built-in Quantus miner, so SRBMiner has to be installed as a custom miner.</p>
+
+<h3>Step 1: Add a wallet</h3>
+<ol>
+<li>Log in to HiveOS, open your farm, click Wallets, then Add Wallet.</li>
+<li>In the Coin field type <b>Quantus</b>. Do not pick QTC. In the HiveOS coin list QTC refers to a different coin.</li>
+<li>Paste your address starting with <code>qz</code> into Address. If you use Kryptex auto-exchange, enter your Kryptex account name instead.</li>
+<li>Give it a name and click Create.</li>
+</ol>
+
+<h3>Step 2: Create a flight sheet</h3>
+<h3>Option one: import the pool template</h3>
+<p>The Kryptex Quantus page has a HiveOS tab. Choose the miner and region, copy the generated flight sheet, go to Flight Sheets in HiveOS, click Import from Clipboard and select the wallet you just created.</p>
+<h3>Option two: custom miner</h3>
+<ol>
+<li>On the Flight Sheets page choose the coin and wallet, and set the pool to Configure in miner.</li>
+<li>Choose Custom as the miner, click Setup Miner Config and fill it in as below.</li>
+</ol>
+<div class="tw wide"><table>
+<tr><th>Field</th><th>Value</th></tr>
+<tr><td>Miner name</td><td><code>srbminer_custom</code></td></tr>
+<tr><td>Installation URL</td><td class="w">The address of the HiveOS package on the SRBMiner release page, named like <code>srbminer_custom-VERSION.tar.gz</code></td></tr>
+<tr><td>Hash algorithm</td><td><code>quantus</code></td></tr>
+<tr><td>Wallet and worker template</td><td class="w">2Miners: <code>%WAL%.%WORKER_NAME%</code>; Kryptex: <code>%WAL%/%WORKER_NAME%</code></td></tr>
+<tr><td>Pool URL</td><td class="w"><code>qtc.2miners.com:3636</code> or <code>qtc.kryptex.network:7049</code></td></tr>
+<tr><td>Pass</td><td><code>x</code></td></tr>
+<tr><td>Extra config arguments</td><td><code>--algorithm quantus --disable-cpu</code></td></tr>
+</table></div>
+<p><code>%WAL%</code> and <code>%WORKER_NAME%</code> are placeholders. Copy them as they are. If saving fails with "data was invalid", the Pass or wallet template field is usually empty.</p>
+
+<h3>Step 3: Apply to the rig</h3>
+<p>In the Workers list tick the rig, click the rocket icon, select the flight sheet and apply. Hashrate appears on the rig's row after a minute or two.</p>
+
+<h2>Saving power in HiveOS</h2>
+<p>Open the Overclocking tab on the rig page. For Quantus, lock the memory clock at about 810 MHz and then limit power. Recent HiveOS versions can lock core and memory clocks directly. See <a href="#hardware-overclock">overclocking and power saving</a>.</p>
+
+<h2>Common problems</h2>
+<ul>
+<li><b>Rig online but hashrate is 0.</b> Read the miner log. If it reports an unknown algorithm, the custom package is too old. Use the latest installation URL.</li>
+<li><b>Rig not found on the pool.</b> Check that the separator in the wallet template matches what the pool expects.</li>
+<li><b>Coin set to QTC.</b> Earnings statistics will not match. Change it to Quantus.</li>
+</ul>
+</article>
+
+<article class="pg" id="mining-linux" data-s="mining" data-n="Linux setup" data-u="/mining/linux" data-t="Mining Quantus on Linux: Command Line Setup and Running in the Background">
+<h1>Mining Quantus on Linux</h1>
+<p class="lead">Servers and rented cloud GPUs usually run Linux. Download the Linux build of SRBMiner, start it with one command, and use tmux to keep it running in the background.</p>
+<h2>Preparation</h2>
+<p>Run <code>nvidia-smi</code>. If it lists the card model and driver version, the driver is working. The RTX 50 series needs driver 580 or newer.</p>
+<h2>Download and start</h2>
+<pre>wget DOWNLOAD_LINK
+tar -xzf SRBMiner-Multi-*-Linux.tar.gz
+cd SRBMiner-Multi-*
+./SRBMiner-MULTI --disable-cpu --algorithm quantus --pool qtc.kryptex.network:7049 --wallet YOUR_ADDRESS --worker RIG_NAME</pre>
+<p>Copy the download link from the release page of doktor83/SRBMiner-Multi on GitHub. The release page lists checksums, which careful readers can verify with <code>sha256sum</code>. Share accepted means it is working.</p>
+<h2>Run it in the background</h2>
+<pre>sudo apt install -y tmux
+tmux new-session -d -s qtc './SRBMiner-MULTI --disable-cpu --algorithm quantus --pool qtc.kryptex.network:7049 --wallet YOUR_ADDRESS --worker RIG_NAME'
+tmux attach -t qtc        view live output; press Ctrl+B then D to detach
+tmux kill-session -t qtc  stop the miner</pre>
+<h2>On rented cloud GPUs</h2>
+<p>Three points. Enter only a receiving address and never put a recovery phrase on a rented machine. Work out rent against yield for hourly instances: at current earnings an RTX 4090 makes about $3 per day, less than the daily rent on most platforms. Some platforms prohibit mining and will close accounts that do it.</p>
+<p>The same commands work inside WSL2 on Windows, provided the GPU driver is installed on Windows only and not a second time inside WSL.</p>
+</article>
+
+<article class="pg" id="mining-node" data-s="mining" data-n="Solo with your own node" data-u="/mining/solo-node" data-t="Solo Mining Quantus With Your Own Node and the Official Miner">
+<h1>Solo mining with your own node</h1>
+<p class="lead">To mine without any pool, run the official node, quantus-node, and connect the official miner, quantus-miner, to it. Rewards go to a wormhole address. The official miner has no dev fee, but on Nvidia cards it reaches only about a third of the hashrate of third-party miners, so a pool's SOLO mode pays better for most people.</p>
+<h2>Structure</h2>
+<ul>
+<li><b>quantus-node</b>: a full node that syncs the whole chain and hands work to the miner. Wait for the sync to finish before mining.</li>
+<li><b>quantus-miner</b>: an external miner that runs as a second process and connects to the local node with the <code>serve</code> subcommand (127.0.0.1:9833 by default). The node generates a miner authentication token and a certificate fingerprint file that the miner needs at start.</li>
+<li><b>Receiving address</b>: get an address starting with <code>qz</code> from the official wallet first. Mining rewards enter a wormhole address derived from it and are transferred out afterwards.</li>
+</ul>
+<p>Exact start parameters change between versions. Follow the official documentation at docs.quantus.com and the release notes on the project's GitHub. The official wallet has a "Start mining" entry that generates a command with the parameters filled in.</p>
+<h2>The speed gap</h2>
+<p>In a side-by-side test in September, the official quantus-miner reached about 324 MH/s on an RTX 5090 while third-party miners were around 1,000 MH/s on the same card. One pool published a comparison on the RTX 4090: 1,123 MH/s with its own CUDA miner, 178 MH/s with the official miner. Running your own node therefore suits people who value independence or want to add a node to the network.</p>
+<p class="note">The node and official miner steps follow the community guide 0xmoei/quantus on GitHub. This site has not yet verified them step by step on real hardware.</p>
+</article>
+
+<article class="pg" id="mining-troubleshooting" data-s="mining" data-n="Troubleshooting" data-u="/mining/troubleshooting" data-t="Quantus Mining Troubleshooting: Crashes, Zero Hashrate, Rejected Shares, Pool Connection, No Earnings">
+<h1>Mining troubleshooting</h1>
+<p class="lead">Most Quantus mining problems come from four places: a miner too old to know the quantus algorithm, an outdated GPU driver, antivirus deleting files, or wallet and rig-name syntax that does not match the pool. Check these four first, then look up the symptom below.</p>
+<h2>The miner closes as soon as it opens</h2>
+<ul>
+<li><b>Spaces or non-English characters in the path.</b> Move the folder to a plain path such as <code>D:\miner</code>.</li>
+<li><b>Driver too old.</b> The RTX 50 series needs 580 or newer.</li>
+<li><b>The executable was deleted.</b> Check whether <code>SRBMiner-MULTI.exe</code> is still there. If not, add the folder to the exclusions and extract again.</li>
+<li><b>Blocked by Smart App Control.</b> Turn it off on Windows 11.</li>
+<li><b>A mistake in the start file.</b> The command must be on one line and the extension must be .bat, not .bat.txt.</li>
+</ul>
+<h2>Unsupported algorithm</h2>
+<p>SRBMiner has the quantus algorithm from 3.6.4 onward, and some pools require 3.7.0 or later. Update to the latest version. The algorithm name is <code>quantus</code>, not quantis or poseidon2.</p>
+<h2>Cannot connect to the pool</h2>
+<ul>
+<li>Check the address and port, and that the colon is a normal ASCII colon.</li>
+<li>Try a server in another region, or the SSL port with <code>--tls true</code>.</li>
+<li>Check whether the firewall is blocking the miner.</li>
+<li>Networks in some regions cannot reach certain pools. HeroMiners offers dedicated relay endpoints for this.</li>
+</ul>
+<h2>The pool shows less hashrate than the miner</h2>
+<p>Compare against the 24-hour average. The figure in the miner does not subtract the author's dev fee (2% to 2.5% for SRBMiner on Quantus) or rejected shares. Investigate network latency and overclock stability only if the gap stays above 5%.</p>
+<h2>AMD cards are very slow</h2>
+<p>That is normal and not a configuration fault. An RX 7900 XTX reaches only about 193 MH/s, about the same as an RTX 3060. See <a href="#hardware-amd">AMD and Intel cards</a>.</p>
+<h2>Hashrate but no growing balance</h2>
+<ul>
+<li>Check that the address you search on the pool dashboard is the one in your start file.</li>
+<li>In SOLO mode the balance stays at 0 until you find a block.</li>
+<li>With PPLNS and PROP, small pools can go some time without a credit.</li>
+</ul>
+<h2>Paid out but not showing in the wallet or exchange</h2>
+<p>Look up the transaction ID from the payout record on explorer.quantus.com. If it is on chain but the exchange does not show it, either the confirmations are not yet complete or the amount is below the exchange's minimum deposit. The second case is hard to recover, so always check the minimum deposit before mining straight to an exchange.</p>
+<h2>The PC freezes or restarts</h2>
+<p>Reset the overclock to defaults first. If it still restarts at defaults, the power supply is probably too weak or a power cable is loose.</p>
+<h2>Still stuck</h2>
+<p>Ask in the pool's support channel or the official Quantus community. Include the card model, driver version, miner name and version, start command and a screenshot of the error. Anyone who asks for your recovery phrase, tells you to download a "repair tool" or wants remote control of your PC is a scammer. The project has said repeatedly that it does not send claim links by direct message and never asks for recovery phrases.</p>
+</article>
+
+<article class="pg" id="hardware-ranking" data-s="hardware" data-n="GPU hashrate ranking" data-u="/hardware/gpu-ranking" data-t="Quantus GPU Hashrate Ranking: RTX 5090, 4090, 3080 Hashrate and Efficiency Table">
+<h1>Quantus GPU hashrate and efficiency ranking</h1>
+<p class="lead">Among consumer cards the RTX 5090 and RTX 4090 are fastest at around 1.3 GH/s each, with the 4090 using less power. AMD cards of the same class reach only a fifth to a seventh of that.</p>
+<!--GPU_RANK-->
+<p class="note">QTC per day and revenue are calculated from the data of {{date}} ({{yield}} QTC per GH/s, ${{price}}), before pool fee and dev fee. An empty power cell means the source gave no figure.</p>
+<h2>Why the numbers differ between sources</h2>
+<p>For the same RTX 4090, sources give anything from 1.12 to 1.48 GH/s and from 300 W to 539 W. The differences come from the miner and its version, whether the memory clock was locked, and whether the dev fee was already subtracted. For example: 2Miners measured 1.28 GH/s at 300 W with SRBMiner. Qelvpool's real-rig figures are 1.20 GH/s at the default 450 W and 1.10 GH/s when limited to 350 W. WhatToMine uses 1.13 GH/s at 300 W. The Kryptex hardware page lists 1.48 GH/s. A September review without a power limit got 1.12 GH/s at 539 W.</p>
+<p>Miner software is still improving quickly. On the HeroMiners board the RTX PRO 6000 workstation card has reached 2.26 GH/s and the RTX 5090 D V2 2.02 GH/s, above the October figures in the table. Each card page on this site will show several sources with dates.</p>
+</article>
+
+<article class="pg" id="hardware-amd" data-s="hardware" data-n="AMD and Intel cards" data-u="/hardware/amd-intel" data-t="Can AMD and Intel Arc Cards Mine Quantus: Hashrate and Support">
+<h1>AMD and Intel cards</h1>
+<p class="lead">They can mine, but it does not pay. The RX 7900 XTX reaches about 193 MH/s and the RX 9070 XT about 178 MH/s, the level of an RTX 3060 at much higher power draw.</p>
+<ul>
+<li>AMD needs the RDNA architecture, meaning RX 6000 series and newer. Some miners run on older AMD cards with even worse efficiency.</li>
+<li>Intel Arc is supported by SRBMiner, BzMiner (Battlemage) and WildRig. Very little public hashrate data exists.</li>
+<li>2Miners puts Nvidia at roughly 5 to 7 times the hashrate of an AMD card of the same class.</li>
+<li>GTX 10 series and CMP mining cards run, but hashrate per watt is poor: a CMP 90HX does about 300 MH/s at 250 W.</li>
+</ul>
+<p>Miners with AMD cards usually earn more on other algorithms. There is no official explanation. At present the Poseidon2 optimisation in every miner is concentrated on Nvidia's CUDA.</p>
+</article>
+
+<article class="pg" id="hardware-overclock" data-s="hardware" data-n="Overclocking and power saving" data-u="/hardware/overclock" data-t="Quantus Overclock and Power Settings: How to Lock the Memory Clock at 810 MHz">
+<h1>Overclocking and power saving</h1>
+<p class="lead">Poseidon2 is a pure core workload and hardly touches GPU memory. Locking the memory clock at about 810 MHz and then limiting power cuts consumption by 30 to 40 percent with almost no hashrate loss. It is the most worthwhile ten minutes you can spend on Quantus mining.</p>
+<h2>Measured results</h2>
+<div class="tw wide"><table>
+<tr><th>Card</th><th>Default</th><th>Tuned</th><th>Source</th></tr>
+<tr><td>RTX 4090</td><td>1.20 GH/s, 450 W</td><td>1.10 GH/s, 350 W</td><td>Qelvpool</td></tr>
+<tr><td>RTX 3070</td><td>315 MH/s, 240 W</td><td>301 MH/s, 190 W</td><td>Qelvpool</td></tr>
+<tr><td>RTX 3070</td><td>about 320 MH/s, 220 W</td><td>218 to 225 MH/s, 70 to 80 W</td><td>bytwork (efficiency mode)</td></tr>
+<tr><td>RTX 5070</td><td>power limit 175 W</td><td>472 MH/s, actually drawing about 130 W</td><td>Qelvpool</td></tr>
+</table></div>
+<p>The third row deserves attention. Pushing the RTX 3070 down to 70 to 80 W costs 30 percent of the hashrate but more than doubles hashrate per watt. Where electricity is expensive, this efficiency mode earns more than full power.</p>
+<h2>Tuning approach</h2>
+<ul>
+<li><b>Memory clock:</b> lock it low. This is the main source of savings.</li>
+<li><b>Power limit:</b> reduce it 5% at a time and step back once when hashrate starts to fall noticeably.</li>
+<li><b>Core clock:</b> raise it a little within the power limit. On the RTX 3060, a higher core clock with locked voltage has given gains of 6% to 7%.</li>
+<li><b>Fans:</b> keep the core at about 65 to 70 °C.</li>
+</ul>
+<h2>Three ways to apply the settings</h2>
+<h3>In the miner command</h3>
+<p>SRBMiner can lock the memory clock from the start command. For the first card write <code>--gpu-mclock0 810</code>. It must run as administrator.</p>
+<h3>MSI Afterburner</h3>
+<ol>
+<li>Download and install it from the MSI website. It works with cards of every brand.</li>
+<li>Run for ten minutes at defaults and note hashrate, power and temperature as a baseline.</li>
+<li>Pull Memory Clock to the minimum, apply, and confirm the hashrate has not changed.</li>
+<li>Lower Power Limit step by step from 100% to about 70% while watching the hashrate.</li>
+<li>Raise Core Clock by 25 to 50 at a time. Step back if invalid shares or crashes appear.</li>
+<li>Run for 24 hours to confirm stability, save the profile and enable apply at startup.</li>
+</ol>
+<h3>HiveOS</h3>
+<p>In the Overclocking tab, lock the memory clock at 810 and set a power limit in watts. Some miners use a power limit of 200 with the core clock locked at 1,410 MHz in HiveOS, which you can take as a starting point.</p>
+<h2>Safe ranges</h2>
+<ul>
+<li>Keep the core below 70 °C over the long term and never above 80 °C.</li>
+<li>Lowering power and memory clock carries no risk. The worst case is lower hashrate. Only raising the core clock can cause instability.</li>
+<li>Do not flash modified GPU firmware.</li>
+</ul>
+<p class="note">Kryptex states that the overclock settings it compiled for the KHeavyHash algorithm can be used directly for Quantus, since both are pure core algorithms.</p>
+</article>
+
+<article class="pg" id="software-compare" data-s="software" data-n="Miner software comparison" data-u="/software/compare" data-t="Quantus Miner Software Compared: SRBMiner, BzMiner, PeakMiner and the Official Miner">
+<h1>Quantus miner software compared</h1>
+<p class="lead">The general first choice is SRBMiner-MULTI, which every pool supports. For more hashrate you can try the miners that pools publish themselves, but dev fees range from 0 to 5%, so compare hashrate after the fee. The official miner has no fee and is much slower on Nvidia.</p>
+<div class="tw wide"><table>
+<tr><th>Software</th><th>Dev fee</th><th>Supported cards</th><th>Notes</th></tr>
+<tr><td>SRBMiner-MULTI</td><td>2% to 2.5%</td><td>Nvidia, AMD, Intel</td><td class="w">Supported since 3.6.4, 3.7.0 or later recommended. Works with every pool</td></tr>
+<tr><td>BzMiner</td><td>2%</td><td>Nvidia, AMD, Intel Battlemage</td><td class="w">Built-in web dashboard</td></tr>
+<tr><td>PeakMiner</td><td>2%</td><td>Nvidia, some AMD</td><td class="w">Supports several failover pools</td></tr>
+<tr><td>WildRig</td><td>2%</td><td>Nvidia, AMD, Intel Arc</td><td class="w">Supports older cards</td></tr>
+<tr><td>ForgeMiner</td><td>1%</td><td>Nvidia, AMD</td><td class="w">Built-in overclock and fan control</td></tr>
+<tr><td>lpminer (LuckyPool)</td><td>0%</td><td>Nvidia</td><td class="w">The pool's own miner</td></tr>
+<tr><td>Quanpool miner</td><td>5%</td><td>Nvidia</td><td class="w">The pool's own miner. High gross hashrate and the highest fee</td></tr>
+<tr><td>AriaMiner</td><td>3%</td><td>Nvidia, plus a CPU build</td><td class="w"></td></tr>
+<tr><td>Qelvminer</td><td>optional 1%</td><td>Nvidia</td><td class="w">Qelvpool's own miner, connects over QUIC</td></tr>
+<tr><td>quantus-miner (official)</td><td>0%</td><td>GPU, CPU</td><td class="w">Open source, used with your own node, see <a href="#mining-node">solo with your own node</a></td></tr>
+</table></div>
+<h2>Side-by-side test on one RTX 5090</h2>
+<div class="tw wide"><table>
+<tr><th>Software and version</th><th class="n">Gross MH/s</th><th class="n">MH/s after dev fee</th></tr>
+<tr><td>Quanpool miner v6.0.0</td><td class="n">1,160</td><td class="n">1,090</td></tr>
+<tr><td>lpminer</td><td class="n">1,071</td><td class="n">1,060</td></tr>
+<tr><td>AriaMiner-QTC v1.6.0</td><td class="n">1,098</td><td class="n">1,054</td></tr>
+<tr><td>SRBMiner-MULTI v3.6.4</td><td class="n">972</td><td class="n">938</td></tr>
+<tr><td>quantus-miner-perf v4.0.2</td><td class="n">680</td><td class="n">653</td></tr>
+<tr><td>quantus-miner v4.1.1 (official)</td><td class="n">324</td><td class="n">321</td></tr>
+</table></div>
+<p class="note">Data from the bytwork review of September 2026. Every miner has been updated since, and in October tests SRBMiner reached about 1,310 MH/s on the RTX 5090. The table shows the relative picture: look at the figure after the fee and retest regularly.</p>
+<p>Most third-party miners are closed source. Download only from the author's official release page and run them on a machine that holds no wallet and no exchange login.</p>
+</article>
+
+<article class="pg" id="pools-compare" data-s="pools" data-n="Pool comparison" data-u="/pools/compare" data-t="Quantus Mining Pools Compared: Fees, Minimum Payout, Reward Schemes, Auto-Exchange">
+<h1>Quantus mining pools compared</h1>
+<p class="lead">Most pools charge 1% and pay out from 0.1 QTC. Choose by reward scheme, the server nearest to you, and whether you need automatic conversion to USDT or BTC.</p>
+<div class="tw wide"><table>
+<tr><th>Pool</th><th>Fee</th><th>Scheme</th><th>Minimum and payout</th><th>Notes</th></tr>
+<tr><td>Kryptex</td><td>1%</td><td>Pool home page says PPS+, its guide says PROP. SOLO also offered</td><td>0.1 QTC, hourly</td><td class="w">Eight regional servers including Europe, North America and Asia. Auto-exchange to BTC or USDT. About 15 TH/s and about 6,400 miners on December 12. Partner pool of BigONE</td></tr>
+<tr><td>2Miners</td><td>PPLNS 1%, SOLO 1.5%</td><td>PPLNS, SOLO</td><td>0.1 QTC, every 2 hours</td><td class="w">Servers in Europe, North America and Asia. Launched October 24</td></tr>
+<tr><td>HeroMiners</td><td>to be confirmed</td><td>Pool, SOLO</td><td>to be confirmed</td><td class="w">Servers in Germany, Singapore, Hong Kong, Japan, the US and elsewhere. Port 1155. Relay endpoints for restricted regions</td></tr>
+<tr><td>Quanpool</td><td>1%</td><td>PPLNS, SOLO</td><td>to be confirmed</td><td class="w">Largest pool by hashrate in September. Its own miner has a 5% dev fee</td></tr>
+<tr><td>LuckyPool</td><td>1%</td><td>PPLNS, SOLO</td><td>to be confirmed</td><td class="w">Its own miner, lpminer, has no dev fee</td></tr>
+<tr><td>Qelvpool</td><td>1%</td><td>to be confirmed</td><td>to be confirmed</td><td class="w">Publishes real-rig hashrate tables and a live calculator</td></tr>
+</table></div>
+<p class="note warn">Kryptex describes its reward scheme differently on two of its own pages. Go by the pool dashboard. Items marked "to be confirmed" will be checked pool by pool and dated.</p>
+<h2>Hashrate concentration</h2>
+<p>Kryptex alone has about 15 TH/s in its pool. With network hashrate at about 24 TH/s when measured by real block time, that is more than half. In October 2Miners pointed out that a single block-producing address had mined more than half of recent blocks and asked miners to spread out. Quantus caps reorganisations at 100 blocks and the network is small, so one pool above half is a practical risk. At equal fees, choosing a smaller pool is healthier for the network and does not change expected earnings.</p>
+<h2>One more small fee pools pass on</h2>
+<p>On chain, mining rewards first land in a wormhole address, and a pool pays a 0.04% protocol fee when moving them out to miners. Some pools list it separately and some include it in their fee. The amount is small.</p>
+</article>
+
+<article class="pg" id="pools-connect" data-s="pools" data-n="Connecting and checking earnings" data-u="/pools/how-to-connect" data-t="How to Use a Quantus Pool: Connect, Check Hashrate and Earnings, Set the Payout Threshold">
+<h1>Connecting to a pool, checking earnings and setting payouts</h1>
+<p class="lead">Pools need no registration. Your wallet address is your account. Put the pool address and wallet address into the start command, mine for ten minutes or so, then search for your address on the pool site to see hashrate, balance and payout history.</p>
+<h2>Reward schemes</h2>
+<div class="tw wide"><table>
+<tr><th>Scheme</th><th>How it works</th><th>Character</th></tr>
+<tr><td>PPS+</td><td class="w">Every valid share is credited at a fixed price and the pool carries the luck</td><td class="w">Steadiest earnings</td></tr>
+<tr><td>PPLNS</td><td class="w">When the pool finds a block it is split by each miner's shares over a recent window</td><td class="w">Starting and stopping often costs you</td></tr>
+<tr><td>PROP</td><td class="w">Split by shares within each round between blocks</td><td class="w">Similar to PPLNS</td></tr>
+<tr><td>SOLO</td><td class="w">You earn only when you find a block yourself, and you keep the whole block</td><td class="w">Quantus blocks are fast, so a few cards find blocks regularly</td></tr>
+</table></div>
+<p>Quantus produces a block every 12 to 15 seconds and large pools find blocks every minute, so PPLNS and PROP fluctuate far less than on slow chains. The schemes differ less in practice than you might expect.</p>
+<h2>Reading the dashboard</h2>
+<div class="tw wide"><table>
+<tr><th>Item</th><th>Meaning</th><th>How to read it</th></tr>
+<tr><td>Current hashrate</td><td>Estimated from the last few minutes of shares</td><td class="w">Jumping up and down is normal</td></tr>
+<tr><td>24-hour average hashrate</td><td>The average over a full day</td><td class="w">Should be close to the miner's figure. Earnings follow it</td></tr>
+<tr><td>Invalid shares</td><td>Rejected submissions</td><td class="w">Investigate if it stays above 2%</td></tr>
+<tr><td>Unconfirmed balance</td><td>From blocks that have not matured</td><td class="w">Becomes payable a little later</td></tr>
+<tr><td>Worker list</td><td>Status of each rig</td><td class="w">A rig offline for long has stopped</td></tr>
+</table></div>
+<h2>Setting the payout threshold</h2>
+<p>On Kryptex the threshold can be changed in the dashboard settings, with a minimum of 0.1 QTC. The pool asks for the rig's IP address to verify identity. If you are paid to an exchange, the threshold must be above the exchange's minimum deposit.</p>
+<h2>Auto-exchange</h2>
+<p>Kryptex can sell your mined QTC for you and pay BTC or USDT. For this you mine with a Kryptex account name (or email) in place of a wallet address, and you can withdraw from a balance of $1. You skip the wallet and the selling. The cost is that the pool decides the price and timing. People who want to choose when to sell should receive QTC and sell it on an exchange such as <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a>.</p>
+<h2>Confirming receipt</h2>
+<p>After a payout, find the transaction ID in the pool's payout history and paste it into explorer.quantus.com. Before you stop mining, mine enough to reach the threshold so the pool pays out. Most pools clear small balances of addresses that stay inactive for a long time.</p>
+</article>
+
+<article class="pg" id="network-stats" data-s="network" data-n="Hashrate, difficulty, block reward" data-u="/network/hashrate" data-t="Quantus Network Hashrate, Difficulty and Block Reward">
+<h1>Network hashrate, difficulty, block reward</h1>
+<p class="lead">Data of {{date}}: difficulty about {{diff_t}} T, block reward about {{reward}} QTC, actual block time about {{block_time}} seconds, about {{emission}} new QTC per day. Kryptex shows network hashrate as {{nethash}} TH/s, which is about {{nethash_real}} TH/s when calculated from real block time.</p>
+<div class="tw wide"><table>
+<tr><th>Date</th><th class="n">Hashrate TH/s</th><th class="n">Difficulty</th><th class="n">Price $</th><th>Source</th></tr>
+<tr><td>2026-09-09</td><td class="n">n/a</td><td class="n">n/a</td><td class="n">not yet traded</td><td>Mainnet launch. The team reported more than 7,000 GPUs mining at once</td></tr>
+<tr><td>2026-09-30</td><td class="n">about 24</td><td class="n">n/a</td><td class="n">n/a</td><td>Project team</td></tr>
+<tr><td>2026-10-11</td><td class="n">about 44</td><td class="n">n/a</td><td class="n">n/a</td><td>Kryptex</td></tr>
+<tr><td>Late October 2026</td><td class="n">about 28</td><td class="n">411 T</td><td class="n">93.47</td><td>Qelvpool, 2Miners</td></tr>
+<tr><td>2026-12-12</td><td class="n">29.9</td><td class="n">358.5 T</td><td class="n">33.10</td><td>Kryptex</td></tr>
+</table></div>
+<h2>Basic parameters</h2>
+<ul>
+<li>Target block time is 12 seconds and difficulty adjusts every block. The real average has stayed between 13 and 15 seconds.</li>
+<li>There is no finality mechanism. Reorganisations are capped at 100 blocks, about 20 minutes.</li>
+<li>Hashrate units are MH/s, GH/s and TH/s. They compare only within Poseidon2 and not with the same units on other algorithms.</li>
+<li>Sites calculate "network hashrate" differently. Some divide difficulty by 12 seconds and some by real block time, a gap of about 20 percent. For earnings, use difficulty directly.</li>
+</ul>
+</article>
+
+<article class="pg" id="network-emission" data-s="network" data-n="Emission curve" data-u="/network/emission" data-t="Quantus Emission Curve: How the Block Reward Declines, Coins Mined So Far, Future Output">
+<h1>Quantus emission curve</h1>
+<p class="lead">Quantus has no halving. Each block's reward = (21 million − current total supply) ÷ 50 million. The first block paid about 0.3066 QTC and every block after pays slightly less. Half of the 15.33 million mineable coins will have been mined around block 34.66 million, about 13 years at 12-second blocks or about 16 years at the current real block time.</p>
+<div class="grid form wide">
+<div><label for="e-t">Block height</label><input id="e-t" type="number" value="600000"></div>
+</div>
+<div class="grid wide" style="margin-top:12px">
+<div class="stat"><b id="e-r"></b><span>Block reward at this height, QTC</span></div>
+<div class="stat"><b id="e-s"></b><span>Cumulative QTC mined</span></div>
+<div class="stat"><b id="e-p"></b><span>Share of the 15.33 million mineable</span></div>
+<div class="stat"><b id="e-d"></b><span>New QTC per day at 12 s blocks</span></div>
+</div>
+<!--EMI-->
+<p>Explorers show the reward alternating between 0.30 and 0.31 because the protocol rounds the reward and carries the remainder into the next block.</p>
+<p class="note">Table calculated by this site from the formula. About 785,000 coins are mined in the first year, which matches public material. The current height of about 600,000 is an estimate derived from circulating supply. Emission parameters can be changed by an on-chain upgrade, which is a difference from Bitcoin.</p>
+</article>
+
+<article class="pg" id="network-explorers" data-s="network" data-n="Explorers and official links" data-u="/network/explorers" data-t="Quantus Block Explorer, Website, Docs and Other Official Links">
+<h1>Block explorers and official links</h1>
+<p class="lead">Use these addresses. Do not download wallets or miners from search ads or links posted in groups.</p>
+<ul>
+<li>Website: quantus.com. Wallet: quantus.com/wallet. Blog: quantus.com/blog</li>
+<li>Whitepaper: quantus.com/whitepaper (v0.4.1, 2026-09-09)</li>
+<li>Documentation: docs.quantus.com</li>
+<li>Block explorer: explorer.quantus.com. The community explorer qtcscan has a page for vesting unlocks</li>
+<li>X: @QuantusNetwork</li>
+</ul>
+<p>Native QTC has no Ethereum or Solana contract address. On NEAR there is a token bridged by NEAR Intents, <code>qtc.omft.near</code>, used for cross-chain swaps. It is not the native coin that pools pay out.</p>
+</article>
+
+<article class="pg" id="wallet-create" data-s="wallet" data-n="Create a wallet" data-u="/wallet/create" data-t="How to Create a Quantus Wallet: Official Mobile Wallet, 24-Word Backup, qz Address">
+<h1>Create a Quantus wallet: install, back up, get your address</h1>
+<p class="lead">The official Quantus wallet is a mobile app called Quantus Wallet for iOS and Android, currently in public beta. Install it, create a wallet, write down the 24 recovery words and you have a receiving address starting with <code>qz</code>. There is no official desktop wallet with a graphical interface.</p>
+<h2>Address, recovery phrase and wallet app</h2>
+<p>The <b>address</b> is like an account number. It can be public and it is where the pool sends coins. Quantus addresses start with <code>qz</code>. The <b>recovery phrase</b> is 24 English words and amounts to full control: whoever has it can move the coins. The <b>wallet app</b> is only a tool for viewing balances and sending transfers. Losing the phone does not matter as long as you still have the phrase.</p>
+<h3>Step 1: Install</h3>
+<p>Open quantus.com/wallet in your phone's browser and follow the links to the App Store or Google Play. Do not search for the name in the app store. Fake wallets are the main way recovery phrases are stolen.</p>
+<h3>Step 2: Create the wallet</h3>
+<ol>
+<li>Open the app and choose Create New Wallet.</li>
+<li>The screen shows 24 recovery words. Write them on paper in order and check the spelling.</li>
+<li>Complete the verification and go to the main screen.</li>
+</ol>
+<h3>Step 3: Find your receiving address</h3>
+<p>Tap Receive on the main screen and copy the address starting with <code>qz</code> into the miner's start command. The wallet does not need to be online for mining.</p>
+<h2>Keeping the recovery phrase safe</h2>
+<ul>
+<li>Write it on paper, at least two copies, kept in two different places.</li>
+<li>No photos, no screenshots, and nothing in cloud storage, notes apps, email or chat history.</li>
+<li>Never type it into a web page. Quantus has stated plainly that there is no web claim portal, that it does not email asking for wallet addresses, does not send claim links by direct message and never asks for recovery phrases.</li>
+</ul>
+<h2>Features specific to this wallet</h2>
+<ul>
+<li><b>Check phrase.</b> Each address maps to a short string of words. Reading it aloud between two people reveals a tampered or mistyped address. Use it before depositing to an exchange.</li>
+<li><b>Reversible transfers.</b> A delay can be attached when sending, and the transfer can be cancelled before the delay ends.</li>
+<li><b>High-security accounts.</b> An account can be given a mandatory outgoing delay and a guardian. The guardian can cancel a transfer and rescue the coins to a safe address but cannot spend them. Cancelling burns 1% of the amount, and the settings cannot be changed afterwards.</li>
+<li><b>Multisig.</b> Up to 100 signers with a fixed threshold.</li>
+</ul>
+<h2>Cold storage and hardware wallets</h2>
+<ul>
+<li>Quantus Cold Wallet is an Android app that turns an offline phone into an air-gapped signer.</li>
+<li>One source says a Keystone 3 can be used with Quantus firmware, while an independent guide considers hardware wallet support on mainnet unconfirmed. Verify before relying on it.</li>
+<li>We have seen no announcement of native QTC support from Ledger or Trezor.</li>
+<li>For institutional custody, Project Eleven's Strongpoint plans support in the first quarter of 2027. It is not live yet.</li>
+</ul>
+<h2>If you prefer not to hold your own keys: an exchange address</h2>
+<p>If you sell as you mine, you can skip the wallet and receive coins at an exchange's QTC deposit address, see <a href="#trade-sell-guide">Selling QTC on BigONE</a>. The trade-off is that the exchange holds the coins. Check the minimum deposit before mining straight to an exchange.</p>
+</article>
+
+<article class="pg" id="wallet-security" data-s="wallet" data-n="Security and scams" data-u="/wallet/security" data-t="Quantus Wallet Security: Same-Ticker Coins, Fake Wallets, Fake Airdrops and Common Scams">
+<h1>Security and common scams</h1>
+<p class="lead">The risks around Quantus fall into four groups: other coins with a similar ticker or name, fake wallets and infected miners, fake airdrop claim pages, and direct messages pretending to be official.</p>
+<ul>
+<li><b>Same ticker:</b> Qubitcoin also uses the ticker QTC. It is a different chain with a different algorithm. See the <a href="#trade-ticker">ticker guide</a>.</li>
+<li><b>Similar names:</b> Quant (QNT) is an enterprise interoperability project on Ethereum and has nothing to do with Quantus. There are also assorted tokens with Quantum or Quanto in their names.</li>
+<li><b>Fake airdrops:</b> the airdrop for testnet miners closed on December 1, 2026 and could only be claimed inside the official mobile wallet. Any web page offering a late claim now is a scam.</li>
+<li><b>Miner software:</b> mostly closed source. Download only from the author's release page and run it on a machine with no wallet.</li>
+<li><b>Bridged token:</b> <code>qtc.omft.near</code> on NEAR is the NEAR Intents bridged token. Holding it carries bridge risk, and it cannot be deposited directly to an exchange that supports only the native Quantus network.</li>
+</ul>
+</article>
+
+<article class="pg" id="trade-where-to-sell" data-s="trade" data-n="Where to sell / buy" data-u="/trade/where-to-sell" data-t="Where to Sell Mined Quantus (QTC): Coinbase, Kraken and BigONE Status">
+<h1>Where to sell the QTC you mine</h1>
+<p class="lead">This site lists only Coinbase, Kraken and BigONE. We recommend <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a>: it is the only one of the three that lists QTC, the pair is QTC/USDT, it listed first, and its minimum deposit is only 0.00000001 QTC, so every pool payout is credited. As of December 13, 2026 neither Coinbase nor Kraken has listed QTC. People who prefer not to use an exchange can use NEAR Intents, the on-chain swap route chosen by the project.</p>
+<div class="tw wide"><table>
+<tr><th>Venue</th><th>Ticker</th><th>Pairs</th><th>Listed</th><th>Suits</th></tr>
+<tr><td><b><a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> (recommended)</b></td><td>QTC</td><td>QTC/USDT, plus Convert</td><td>2026-10-05</td><td class="w">Miners who sell as they mine and want stablecoins</td></tr>
+<tr><td>Kraken</td><td>not listed</td><td>none</td><td>none</td><td class="w">This page will be updated if it lists</td></tr>
+<tr><td>Coinbase</td><td>not listed</td><td>none</td><td>none</td><td class="w">This page will be updated if it lists</td></tr>
+<tr><td>NEAR Intents (near.com)</td><td>QTC</td><td>Swaps with BTC, ETH, USDC, ZEC and more than 180 other assets</td><td>2026-10-06</td><td class="w">People who hold their own assets and do not want an exchange account</td></tr>
+</table></div>
+<p class="cta"><a href="{{bigone_qtc_url}}" rel="sponsored noopener">Trade QTC/USDT on BigONE</a></p>
+<h2>Why BigONE</h2>
+<ul>
+<li><b>Early listing.</b> <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> opened QTC/USDT on October 5, 2026, one day before the project's own public trading launch.</li>
+<li><b>Volume.</b> Price trackers list it as the centralised exchange with the most QTC volume. In early December CoinMarketCap showed about $200,000 of 24-hour volume on BigONE's QTC/USDT pair.</li>
+<li><b>Recognised by a pool.</b> The Kryptex pool's Quantus page lists BigONE as an exchange venue, and its guide states that a BigONE QTC deposit address can be used.</li>
+<li><b>Campaigns.</b> It has run a QTC deposit and trading campaign with zero maker fees and a shared reward pool of up to 30 QTC. For current campaigns see BigONE's announcements.</li>
+<li><b>Direct pool payouts.</b> The minimum deposit is 0.00000001 QTC, far below the 0.1 QTC payout threshold of the pools, so you can put your BigONE QTC deposit address straight into the miner without worrying about small payouts not being credited. Some exchanges have a 0.1 QTC minimum, and deposits below it are lost.</li>
+<li><b>Deposit and withdrawal terms.</b> Deposits are credited after 101 confirmations, about 25 minutes at the current block time. Minimum deposit 0.00000001 QTC. Withdrawal fee 0.01 QTC.</li>
+<li><b>Spot only for now.</b> BigONE has no QTC futures or earn products.</li>
+</ul>
+<h2>Three checks before you sell</h2>
+<ol>
+<li>The coin: confirm the page says Quantus, website quantus.com, supply 21 million. QTC on other exchanges may be Qubitcoin.</li>
+<li>The network: use only the native Quantus network, with addresses starting with <code>qz</code>.</li>
+<li>Send a small test deposit first and the rest once it arrives.</li>
+</ol>
+<h2>A note on depth</h2>
+<p>Only about 400,000 QTC are in circulation and every order book is thin. On BigONE the depth within 2% of the mid price is in the hundreds of dollars, so selling even a few coins can take out several levels. Sell in parts with limit orders.</p>
+<p class="note">This site is run by an independent hashrate enthusiast. BigONE is the site's sponsor. Content is independent.</p>
+</article>
+
+<article class="pg" id="trade-sell-guide" data-s="trade" data-n="Selling QTC on BigONE" data-u="/trade/how-to-sell-on-bigone" data-t="How to Sell Mined Quantus: BigONE Deposit, Selling QTC/USDT and Withdrawing, Step by Step">
+<h1>Selling the QTC you mined: the full BigONE process</h1>
+<p class="lead">From pool payout to USDT takes five steps: register and verify, get your QTC deposit address, move the coins in, sell on the spot market, withdraw the USDT.</p>
+<h2>The numbers first</h2>
+<div class="tw wide"><table>
+<tr><th>Item</th><th>BigONE terms</th></tr>
+<tr><td>Ticker and network</td><td>QTC, Quantus network</td></tr>
+<tr><td>Spot pair</td><td>QTC/USDT</td></tr>
+<tr><td>Deposit credited after</td><td>101 network confirmations, about 25 minutes</td></tr>
+<tr><td>Minimum deposit</td><td>0.00000001 QTC</td></tr>
+<tr><td>Withdrawal fee</td><td>0.01 QTC</td></tr>
+</table></div>
+<p class="note">Confirmed on 2026-12-13.</p>
+<h3>Step 1: Register and secure the account</h3>
+<ol>
+<li>Register on the <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> website or app with an email address or phone number and complete identity verification.</li>
+<li>Turn on two-factor authentication (2FA) in the security settings.</li>
+</ol>
+<p>Check the domain before you log in, save the correct address as a bookmark and always enter through the bookmark.</p>
+<h3>Step 2: Get your QTC deposit address</h3>
+<ol>
+<li>After logging in, open Assets and click Deposit.</li>
+<li>Search for QTC and confirm the full name is Quantus.</li>
+<li>Select the Quantus network. The page shows a deposit address starting with <code>qz</code>. Click copy.</li>
+</ol>
+<p>This address accepts only QTC, and any other asset sent to it cannot be recovered. BigONE's minimum deposit is 0.00000001 QTC, so every pool payout from the 0.1 QTC threshold is credited and you can put this address straight into the miner software to have the pool pay to the exchange. Let the pool make one payout first to confirm.</p>
+<h3>Step 3: Move the coins in</h3>
+<p>If the coins are in the official mobile wallet: open the app, tap Send, paste the deposit address, enter the amount and confirm. You can verify the address with the check phrase. Send a small amount the first time. An ordinary transfer costs about 0.0062 QTC.</p>
+<p>Quantus produces a block about every 12 to 15 seconds. BigONE requires 101 confirmations, so deposits arrive in about 20 to 25 minutes, and the deposit history shows the current confirmation count. If nothing has arrived after an hour, check on explorer.quantus.com whether the transfer is on chain, then contact support with the transaction ID.</p>
+<h3>Step 4: Sell</h3>
+<ol>
+<li>Open Spot Trading and the QTC/USDT pair.</li>
+<li>Choose Sell. A <b>limit order</b> sets your own price and fills only when the market reaches it. A <b>market order</b> fills immediately against current bids.</li>
+<li>Enter the amount and confirm.</li>
+</ol>
+<p>QTC has a high unit price and a thin book, so a market order can easily eat through the bids. For small amounts use a limit order near the best bid. Split larger amounts into several orders. Small amounts can also go through Convert.</p>
+<p class="cta"><a href="{{bigone_qtc_url}}" rel="sponsored noopener">Trade QTC/USDT on BigONE</a></p>
+<h3>Step 5: Withdraw the USDT</h3>
+<p>Open Assets, click Withdraw, choose USDT and a network, enter the destination address and amount, pass two-factor verification and submit. The network must be one the recipient supports. Choosing the wrong network loses the coins.</p>
+<p class="note">This site is run by an independent hashrate enthusiast. BigONE is the site's sponsor. Content is independent. Trading carries risk and this page is not investment advice.</p>
+</article>
+
+<article class="pg" id="trade-near" data-s="trade" data-n="NEAR Intents swaps" data-u="/trade/near-intents" data-t="Buying and Selling Quantus (QTC) With NEAR Intents: How the near.com Cross-Chain Swap Works">
+<h1>NEAR Intents: the on-chain swap route chosen by the project</h1>
+<p class="lead">Quantus did not launch on a centralised exchange first. It opened trading on October 6, 2026 through NEAR Intents on near.com. People holding BTC, ETH, USDC, ZEC or any of more than 180 assets across over 30 chains can swap directly into QTC without first depositing to an exchange.</p>
+<ul>
+<li>Quantus integrated the NEAR Intents 1Click Swap API, so any wallet or app that uses that API can offer QTC swaps.</li>
+<li>The circulating part of the genesis allocation was available only through this route on launch day.</li>
+<li>Price trackers record the NEAR-side token as <code>qtc.omft.near</code>. There is also a market on Rhea Finance, a decentralised exchange in the NEAR ecosystem.</li>
+<li>The entry in the official wallet for swapping other coins directly into QTC is marked as coming soon.</li>
+<li>Bridges from Quantus to other chains are still in development.</li>
+</ul>
+<h2>What this means for miners</h2>
+<p>Pools pay out QTC on the native Quantus network. Selling through NEAR Intents means starting a swap from your own wallet, which takes a few more steps than depositing to an exchange and placing an order, and the quote includes the market maker's spread. The advantage is that you hold your own assets throughout. For larger amounts, compare its quote with the <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> order book and use whichever leaves you with more.</p>
+</article>
+
+<article class="pg" id="trade-perps" data-s="trade" data-n="Perpetual futures" data-u="/trade/perpetual-futures" data-t="Are There Quantus (QTC) Perpetual Futures: BigONE and On-Chain Status, Hedging Options for Miners">
+<h1>QTC perpetual futures: current status</h1>
+<p class="lead">As of December 12, 2026 this site has found no live QTC perpetual contract, either on centralised exchanges or on on-chain venues such as Hyperliquid, Lighter and Aster. Miners have no instrument for hedging future output for now and can only manage price risk through the pace of their selling.</p>
+<h2>BigONE</h2>
+<p><a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> currently offers QTC/USDT spot only. It has no QTC perpetual contract and no QTC earn product (confirmed 2026-12-13). If a contract launches, this page will list its terms from the contract specification: contract size, initial and maintenance margin, funding interval, mark price method and risk limits.</p>
+<h2>On-chain venues</h2>
+<div class="tw wide"><table>
+<tr><th>Venue</th><th>QTC market</th><th>Notes</th></tr>
+<tr><td>Hyperliquid</td><td>none found</td><td class="w">New coins usually appear as third-party HIP-3 markets</td></tr>
+<tr><td>Lighter</td><td>none found</td><td></td></tr>
+<tr><td>Aster</td><td>none found</td><td></td></tr>
+</table></div>
+<p class="note warn">When searching for contracts, note that QNT contracts on these platforms are Quant and QNTX is an index contract on quantum computing stocks. Neither is Quantus.</p>
+<h2>Managing price risk without futures</h2>
+<ul>
+<li><b>Sell on a schedule.</b> After each pool payout sell a fixed share, for example enough to cover electricity, and decide for yourself how long to keep the rest.</li>
+<li><b>Use the pool's auto-exchange.</b> Kryptex can pay USDT or BTC directly, which amounts to selling as you mine.</li>
+<li><b>Put the unlock date in your calendar.</b> The genesis allocation starts unlocking in September 2027, see <a href="#wiki-tokenomics">tokenomics</a>.</li>
+</ul>
+</article>
+
+<article class="pg" id="trade-ticker" data-s="trade" data-n="Ticker clash: QTC, QUAN, QNT" data-u="/trade/ticker-qtc-confusion" data-t="Which Coin Is QTC: Quantus, Qubitcoin and Quant (QNT) Explained, and How Each Platform Labels Them">
+<h1>Ticker clash: which QTC is Quantus</h1>
+<p class="lead">The Quantus ticker is QTC, but QTC is also the ticker of an unrelated coin, Qubitcoin. To avoid the clash, a few exchanges and tools label Quantus as QUANTUS or QUAN. Quant (QNT) is a different project altogether. Make sure you know which one you are looking at before trading or configuring anything.</p>
+<div class="tw wide"><table>
+<tr><th>What you see</th><th>What it is</th><th>How to tell</th></tr>
+<tr><td>QTC (BigONE, Kryptex, 2Miners, CoinMarketCap)</td><td>Quantus</td><td class="w">Website quantus.com, algorithm Poseidon2, addresses start with qz, supply 21 million</td></tr>
+<tr><td>QUANTUS, QUAN</td><td>Quantus</td><td class="w">Used by a few exchanges and by WhatToMine</td></tr>
+<tr><td>QTC in the HiveOS coin list</td><td>A different coin</td><td class="w">Enter Quantus as the coin when mining Quantus</td></tr>
+<tr><td>QTC elsewhere</td><td>Possibly Qubitcoin</td><td class="w">Different algorithm, nothing to do with quantum-safe signatures</td></tr>
+<tr><td>QNT</td><td>Quant</td><td class="w">Enterprise interoperability software from a UK company founded in 2015, an ERC-20 token on Ethereum</td></tr>
+<tr><td>qtc.omft.near</td><td>The NEAR bridged token for Quantus</td><td class="w">Used for NEAR Intents swaps. Not the native coin</td></tr>
+</table></div>
+<h2>Three checks that do not fail</h2>
+<ol>
+<li>The address: native Quantus addresses start with <code>qz</code>.</li>
+<li>The supply: 21 million coins.</li>
+<li>The price range: in mid-December Quantus traded at around $30.</li>
+</ol>
+<p>Price trackers disagree with each other too. Some include only one small exchange, so the all-time high, low and volume they show differ widely from other sites. Compare at least two.</p>
+</article>
+
+<article class="pg" id="trade-deposit" data-s="trade" data-n="Deposits and withdrawals" data-u="/trade/deposit-withdraw" data-t="Quantus Deposits and Withdrawals: Confirmations, Arrival Time, Fees, Minimum Deposit">
+<h1>Deposits and withdrawals</h1>
+<p class="lead">Quantus targets a 12-second block and in practice runs at 13 to 15 seconds. A deposit to <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> needs 101 confirmations and arrives in about 25 minutes. The minimum deposit is 0.00000001 QTC and the withdrawal fee is 0.01 QTC. An ordinary on-chain transfer costs about 0.0062 QTC.</p>
+<div class="tw wide"><table>
+<tr><th>Exchange</th><th class="n">Confirmations</th><th class="n">Approx. arrival</th><th class="n">Minimum deposit</th><th class="n">Withdrawal fee</th></tr>
+<tr><td>BigONE</td><td class="n">101</td><td class="n">about 25 minutes</td><td class="n">0.00000001 QTC</td><td class="n">0.01 QTC</td></tr>
+<tr><td>Kraken</td><td class="n">not listed</td><td class="n">not listed</td><td class="n">not listed</td><td class="n">not listed</td></tr>
+<tr><td>Coinbase</td><td class="n">not listed</td><td class="n">not listed</td><td class="n">not listed</td><td class="n">not listed</td></tr>
+</table></div>
+<ul>
+<li>101 confirmations is one more than the chain's 100-block reorganisation cap. Past that point a transaction can no longer be rolled back. That is about 20 minutes at the 12-second target and about 25 minutes at the current real block time of roughly 14.8 seconds.</li>
+<li>BigONE's minimum deposit is low enough to ignore, so any normal pool payout is credited. Other exchanges may differ. Some have a 0.1 QTC minimum and neither credit nor return smaller deposits, so check before mining straight to them.</li>
+<li>Do not send any other asset to a QTC deposit address.</li>
+<li>There are two kinds of on-chain transfer. A transparent transfer costs about 0.0062 QTC, all of which goes to miners. An encrypted (wormhole) transfer costs 0.04% of the amount with a minimum of 0.01 QTC, half to miners and half burned. Use a transparent transfer for exchange deposits.</li>
+<li>QTC has 12 decimal places.</li>
+</ul>
+<p class="note">BigONE figures confirmed on 2026-12-13.</p>
+</article>
+
+<article class="pg" id="trade-price" data-s="trade" data-n="Price and market cap" data-u="/trade/price" data-t="Quantus (QTC) Price, Market Cap, Circulating Supply and Historical Highs and Lows">
+<h1>Price and market cap</h1>
+<p class="lead">On December 12 QTC traded at about $33 with about $170,000 of 24-hour volume. Circulating supply is about 395,000 coins (self-reported by the project), giving a circulating market cap of about $13 million. The fully diluted valuation on the 21 million cap is about $690 million. The two figures differ by a factor of more than fifty, so be clear which one a valuation refers to.</p>
+<div class="tw wide"><table>
+<tr><th>Date</th><th>Event</th><th class="n">Price $</th></tr>
+<tr><td>September 2026</td><td>First trading on a small exchange, falling from about 52 to about 10 within a day</td><td class="n">52 to 10</td></tr>
+<tr><td>2026-09-27 to 10-02</td><td>CoinGecko closing price up 462% in five days</td><td class="n">n/a</td></tr>
+<tr><td>2026-10-21</td><td>All-time high recorded by CoinMarketCap</td><td class="n">97.22</td></tr>
+<tr><td>2026-12-01</td><td>All-time low recorded by CoinMarketCap</td><td class="n">23.63</td></tr>
+<tr><td>2026-12-12</td><td>Snapshot</td><td class="n">33.10</td></tr>
+</table></div>
+<p class="note warn">Data sources differ widely. An independent guide reports prices above $120 and even above $180 in October, while the CoinGecko page shows an all-time high of only $51.87. Each site includes different venues, and every venue is shallow. Treat historical highs and lows as orders of magnitude only.</p>
+<h2>The supply side</h2>
+<ul>
+<li>Circulating coins come from two places: 210,000 coins made liquid at genesis for market making, plus about 180,000 mined in three months.</li>
+<li>About 1,776 new coins per day, about $59,000 at the current price, roughly a third of daily volume.</li>
+<li>5.46 million genesis coins are locked until September 2027 and then released linearly over 36 months. See <a href="#wiki-tokenomics">tokenomics</a>.</li>
+</ul>
+</article>
+
+<article class="pg" id="wiki-what-is" data-s="wiki" data-n="What is Quantus" data-u="/wiki/what-is-quantus" data-t="What Is Quantus: QTC and the Post-Quantum Proof-of-Work Blockchain Explained">
+<h1>What is Quantus</h1>
+<p class="lead">Quantus is a Layer 1 blockchain built on the Substrate framework. Blocks are produced by proof of work, and every account has used the post-quantum signature scheme ML-DSA since the first block. It does one thing: storing and transferring value. There are no smart contracts, no layer 2 and no DeFi, and that is deliberate.</p>
+<div class="tw wide"><table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Mainnet launch</td><td>2026-09-09</td></tr>
+<tr><td>Consensus</td><td>Proof of work, which the project calls QPoW, with the Poseidon2 hash function</td></tr>
+<tr><td>Signatures</td><td>ML-DSA (NIST FIPS 204, formerly Dilithium)</td></tr>
+<tr><td>Supply</td><td>21 million, no halving, reward declines every block</td></tr>
+<tr><td>Allocation</td><td>73% mining, 27% genesis allocation</td></tr>
+<tr><td>Block time</td><td>12-second target</td></tr>
+<tr><td>Framework</td><td>Substrate (Polkadot SDK), upgradable without forks</td></tr>
+<tr><td>Developer</td><td>Quantus Labs</td></tr>
+<tr><td>Ticker</td><td>QTC (<a href="#trade-ticker">shared with another coin</a>)</td></tr>
+</table></div>
+<p>Continue with <a href="#wiki-pq">post-quantum signatures</a>, <a href="#wiki-wormhole">wormhole encrypted transfers</a>, <a href="#wiki-tokenomics">tokenomics</a> and <a href="#wiki-risks">risks and controversies</a>.</p>
+</article>
+
+<article class="pg" id="wiki-pq" data-s="wiki" data-n="Post-quantum signatures and Poseidon2" data-u="/wiki/post-quantum" data-t="Quantus Post-Quantum Technology: ML-DSA Signatures, ML-KEM Encryption and Poseidon2 Mining">
+<h1>Post-quantum signatures and Poseidon2</h1>
+<p class="lead">Bitcoin and Ethereum use elliptic curve signatures, and a large enough quantum computer could in theory derive a private key from a public key. Quantus replaces the signatures with ML-DSA, a lattice scheme standardised by NIST, and encrypts connections between nodes with ML-KEM. The cost is size: a transfer is about 5 to 7 KB, tens of times larger than on Bitcoin.</p>
+<h2>Signatures</h2>
+<ul>
+<li>ML-DSA comes in several security levels. The whitepaper says wallets default to ML-DSA-65 and also support ML-DSA-87, while some documentation describes 87 as the standard. The project's documents are inconsistent here.</li>
+<li>An ML-DSA-65 signature is 3,309 bytes and a public key is 1,952 bytes.</li>
+<li>Node identities use ML-DSA-87 and connections are encrypted with ML-KEM-768.</li>
+<li>Wallets derive keys from 24 recovery words using a scheme called HD-Lattice.</li>
+</ul>
+<h2>Why mining uses Poseidon2</h2>
+<p>Poseidon2 is a hash function designed for zero-knowledge proofs and is cheap to compute inside a proof circuit. Quantus encrypted transfers need to verify block-related data inside zero-knowledge proofs, so the consensus layer uses the same hash. The switch from another hash was made during the testnet phase, on the Dirac testnet in November 2025.</p>
+<p>For miners, Poseidon2 is a pure compute algorithm that does not use GPU memory. The stronger the GPU core, the faster it runs. The project did not make ASIC resistance a goal. No ASIC or FPGA miners exist at present, and their arrival cannot be ruled out.</p>
+<h2>Throughput</h2>
+<p>Large signatures directly limit how many transactions fit in a block. The project estimates 43 to 58 transparent transfers per second and about 430 per second through the aggregated proof path. These are estimates and not measured results.</p>
+<h2>Is mining itself exposed to quantum computers</h2>
+<p>Quantum algorithms give only a quadratic speed-up against hash-based mining, a much smaller threat than the one against elliptic curve signatures. This is one of the reasons Quantus kept proof of work.</p>
+</article>
+
+<article class="pg" id="wiki-wormhole" data-s="wiki" data-n="Wormhole encrypted transfers" data-u="/wiki/wormhole-addresses" data-t="What Is a Quantus Wormhole Address: How Encrypted Transfers Work, Fees and Privacy Limits">
+<h1>Wormhole addresses and encrypted transfers</h1>
+<p class="lead">Wormhole is the privacy and scaling mechanism in Quantus. Coins are sent to an address that is derived from a secret and has no private key, which amounts to burning them. A zero-knowledge proof of knowing the secret then lets the chain mint the same amount to a new address. The on-chain link between sender and recipient is broken, but the amount stays visible.</p>
+<ul>
+<li>The idea comes from Ethereum's EIP-7503. The proof system is Plonky2, which needs no trusted setup.</li>
+<li>A wallet bundles up to 7 proofs at once and an aggregator can merge up to 53 more, so the chain verifies a single proof. This also eases the size problem of post-quantum signatures.</li>
+<li>Nullifiers prevent the same coins from being claimed twice.</li>
+<li>The fee is 0.04% of the amount with a minimum of 0.01 QTC. Half goes to miners and half is burned.</li>
+<li>Privacy is probabilistic. The more people use it, the harder tracing becomes. Amounts are not hidden.</li>
+</ul>
+<h2>How it relates to mining</h2>
+<p>When you mine with your own node, block rewards enter a wormhole address derived from your address, and you pay the 0.04% fee when moving them out. With a pool, the pool handles this and you receive coins at an ordinary <code>qz</code> address.</p>
+<h2>Risk</h2>
+<p>The most serious risk in a design like this is a circuit bug. If the proof system is wrong, coins could be minted from nothing and be hard to detect. The project reports several rounds of external audits and one internal formal verification using Lean, see <a href="#wiki-risks">risks and controversies</a>.</p>
+</article>
+
+<article class="pg" id="wiki-tokenomics" data-s="wiki" data-n="Tokenomics" data-u="/wiki/tokenomics" data-t="Quantus Tokenomics: 21 Million Supply, 27% Genesis Allocation, Unlock Schedule and Miner Output">
+<h1>Tokenomics</h1>
+<p class="lead">The supply cap is 21 million. 73% (15.33 million) can only be produced by mining. 27% (5.67 million) was minted at genesis and allocated to investors, founders, team and the company, of which 5.46 million is locked until September 2027 and then released linearly over 36 months. "Fair launch" holds for the mined portion and not for the total supply.</p>
+<div class="tw wide"><table>
+<tr><th>Portion</th><th class="n">Share</th><th class="n">Amount QTC</th><th>Terms</th></tr>
+<tr><td>Mining rewards</td><td class="n">73%</td><td class="n">15,330,000</td><td class="w">Declines every block, no halving, no developer cut in the block reward</td></tr>
+<tr><td>Investors, founders, team</td><td class="n">23%</td><td class="n">4,830,000</td><td class="w">Locked 1 year, then released linearly over 36 months</td></tr>
+<tr><td>Company</td><td class="n">3%</td><td class="n">630,000</td><td class="w">Same terms</td></tr>
+<tr><td>Company (market making)</td><td class="n">1%</td><td class="n">210,000</td><td class="w">Liquid at genesis</td></tr>
+</table></div>
+<h2>The numbers miners should care about most</h2>
+<ul>
+<li>About 1,776 coins are mined per day now, about 53,000 per month.</li>
+<li>From September 2027 the locked portion releases about 152,000 coins per month (5.46 million ÷ 36), nearly three times monthly miner output.</li>
+<li>By then miners will have produced about 700,000 coins in total, against 5.46 million unlocking. One analysis estimates that by year four insiders will hold about 4.8 million coins while miners will have mined about 2.9 million in total.</li>
+</ul>
+<p>In other words, nearly everything circulating today is miners' coins plus the 210,000 market-making coins, and the price is formed on a very small float. The supply structure will look completely different once unlocks begin.</p>
+<h2>Fees and burning</h2>
+<ul>
+<li>A transparent transfer costs about 0.0062 QTC, all to miners.</li>
+<li>An encrypted transfer costs 0.04%, half of it burned.</li>
+<li>When a guardian cancels a transfer on a high-security account, 1% is burned.</li>
+</ul>
+<h2>Parameters can change</h2>
+<p>Quantus upgrades happen through the on-chain runtime without hard forks. Emission parameters can in principle be changed by an upgrade. In the early period a selected technical committee can fast-track changes. The company says it intends to remove it later.</p>
+<p class="note">Monthly figures calculated by this site from public parameters. For the output table see the <a href="#network-emission">emission curve</a>.</p>
+</article>
+
+<article class="pg" id="wiki-team" data-s="wiki" data-n="Team and funding" data-u="/wiki/team" data-t="Who Is Behind Quantus: Quantus Labs, Christopher Smith, Funding and Investors">
+<h1>Team and funding</h1>
+<p class="lead">Quantus is developed by Quantus Labs. The co-founder and CEO is Christopher Smith, who previously worked on BitMesh, Lunyr and FactoryDAO and is also editor-in-chief of the quantum security publication Quantum Canary and host of the QDay podcast.</p>
+<ul>
+<li>Joseph Mattia was named as a co-founder in a November 2025 press release.</li>
+<li>The whitepaper is co-written by Christopher Smith and Jonathan Angle.</li>
+<li>Industry databases describe the company as US-based with 1 to 10 people. Press releases are datelined Sheridan, Wyoming.</li>
+<li>Funding (media reports, not confirmed by the project): one round of $1.65 million at a $20 million token valuation and one of $770,000 at a $100 million valuation. One report says the second round was led by Balaji Srinivasan, with Babak Nivi and Mert Mumtaz among the investors.</li>
+<li>The project has not published an investor list or round sizes.</li>
+</ul>
+<h2>Audits (as reported by the project)</h2>
+<ul>
+<li>Eiger: proof of work and Poseidon2, the wormhole circuits, runtime and node (October 2025, March and May 2026).</li>
+<li>Neodyme: ML-DSA and wallet key derivation code (December 2025).</li>
+<li>Hashcloak: threshold ML-DSA for the NEAR bridge (2026).</li>
+<li>A public Immunefi contest with a $20,000 prize pool, which ended on August 25, 2026.</li>
+</ul>
+</article>
+
+<article class="pg" id="wiki-history" data-s="wiki" data-n="Timeline" data-u="/wiki/history" data-t="Quantus Timeline: From Project Start Through Testnets to Mainnet">
+<h1>Timeline</h1>
+<p class="lead">From the project start in December 2024 to mainnet in September 2026, Quantus took 21 months and four testnets. Mainnet arrived about half a year later than first planned.</p>
+<div class="tw wide"><table>
+<tr><th>Date</th><th>Event</th></tr>
+<tr><td>December 2024</td><td class="w">Project starts under the internal name Heisenberg and chooses Substrate</td></tr>
+<tr><td>July 2025</td><td class="w">Resonance testnet</td></tr>
+<tr><td>October 2025</td><td class="w">Schrödinger testnet</td></tr>
+<tr><td>November 2025</td><td class="w">Dirac testnet, mining algorithm switched to Poseidon2. A press release announces mainnet for Q1 2026</td></tr>
+<tr><td>April 2026</td><td class="w">Planck testnet</td></tr>
+<tr><td>2026-09-09</td><td class="w">Mainnet genesis. The team reports more than 7,000 GPUs mining at once</td></tr>
+<tr><td>September 2026</td><td class="w">Trading begins on a small exchange</td></tr>
+<tr><td>2026-10-05</td><td class="w">BigONE lists QTC/USDT</td></tr>
+<tr><td>2026-10-06</td><td class="w">Trading opens through NEAR Intents on near.com</td></tr>
+<tr><td>2026-10-08</td><td class="w">Custody support through Project Eleven's Strongpoint announced, targeted for Q1 2027</td></tr>
+<tr><td>2026-10-21</td><td class="w">All-time high of $97.22 recorded by CoinMarketCap</td></tr>
+<tr><td>2026-10-24</td><td class="w">2Miners launches a Quantus pool</td></tr>
+<tr><td>2026-12-01</td><td class="w">Claim deadline for the testnet miner airdrop. All-time low of $23.63 recorded by CoinMarketCap</td></tr>
+<tr><td>September 2027</td><td class="w">Genesis allocation starts unlocking</td></tr>
+</table></div>
+</article>
+
+<article class="pg" id="wiki-risks" data-s="wiki" data-n="Risks and controversies" data-u="/wiki/risks" data-t="Quantus Risks and Controversies: Genesis Allocation, Hashrate Concentration, Quantum Timeline, Cryptographic Maturity">
+<h1>Risks and controversies</h1>
+<p class="lead">There are five main issues around Quantus: the 27% genesis allocation and the 2027 unlocks, hashrate concentrated in one or two pools, a project that is a bet on the timeline of the quantum threat, cryptography that is all very new, and centralised early governance.</p>
+<h2>Genesis allocation</h2>
+<p>The messaging stresses open mining with no head start for the company, which is accurate for the mined portion. But 27% of the supply was allocated to insiders at genesis, and only about 1.9% of the total supply circulates today. See <a href="#wiki-tokenomics">tokenomics</a>.</p>
+<h2>Hashrate concentration</h2>
+<p>In October a single address mined more than half of the blocks. In December Kryptex alone still has more than half of the hashrate. With a small network and a 100-block reorganisation cap, attacking with rented hashrate would not cost much.</p>
+<h2>The quantum timeline</h2>
+<p>The value of Quantus rests on the judgement that quantum computers will threaten current signatures within a foreseeable time. If that day comes late, or if Bitcoin and other major chains complete their own post-quantum migrations smoothly, the differentiation shrinks. Some commentators note that the project's messaging leans on urgency.</p>
+<h2>Cryptographic maturity</h2>
+<p>ML-DSA became a formal standard only in 2024, and Poseidon2 and Plonky2 have little time in production. A bug in the wormhole circuits could allow forged minting. All audit information so far is self-reported.</p>
+<h2>Governance and documentation</h2>
+<p>In the early period a technical committee can fast-track on-chain upgrades. Emission parameters can be changed. The documentation is inconsistent on basic points such as the signature security level. The privacy feature does not hide amounts, and the only uses are transfers and storing value.</p>
+<h2>Market</h2>
+<p>Mainnet is three months old, volume is concentrated in a few venues, depth is shallow, and the price has ranged from $10 to $97 (higher by some accounts) within those three months.</p>
+</article>
+
+<article class="pg" id="wiki-vs" data-s="wiki" data-n="Compared with other coins" data-u="/wiki/vs/bitcoin-qrl" data-t="Quantus vs Bitcoin and QRL, and How It Relates to Quant (QNT)">
+<h1>Quantus compared with other coins</h1>
+<p class="lead">Quantus positions itself as a quantum-resistant Bitcoin: the same 21 million cap and the same proof of work, differing in signature algorithm, emission schedule and the 27% genesis allocation. It has no connection to Quant (QNT).</p>
+<div class="tw wide"><table>
+<tr><th></th><th>Quantus (QTC)</th><th>Bitcoin</th><th>QRL</th></tr>
+<tr><td>Signatures</td><td>ML-DSA (lattice)</td><td>Elliptic curve</td><td>XMSS (hash-based)</td></tr>
+<tr><td>Mining</td><td>GPU, Poseidon2</td><td>ASIC, SHA-256</td><td>CPU, RandomX</td></tr>
+<tr><td>Supply</td><td>21 million</td><td>21 million</td><td>about 105 million</td></tr>
+<tr><td>Emission</td><td>Smooth decline every block</td><td>Halving every four years</td><td>Exponential decay</td></tr>
+<tr><td>Pre-allocation</td><td>27%</td><td>None</td><td>Genesis allocation</td></tr>
+<tr><td>Block time</td><td>about 12 seconds</td><td>about 10 minutes</td><td>about 1 minute</td></tr>
+<tr><td>Transfer size</td><td>about 5 to 7 KB</td><td>about 100 to 250 bytes</td><td>about 2.5 KB or more</td></tr>
+<tr><td>Mainnet</td><td>September 2026</td><td>2009</td><td>2018</td></tr>
+</table></div>
+<p class="note">The QRL column is compiled from public material and still needs to be checked item by item. Earnings comparisons with other recent GPU coins such as Pearl and Nockchain will be added.</p>
+</article>
+
+<article class="pg" id="wiki-glossary" data-s="wiki" data-n="Glossary" data-u="/wiki/glossary" data-t="Quantus Mining Glossary">
+<h1>Glossary</h1>
+<p class="lead">Terms you will meet in guides and on pool pages.</p>
+<div class="tw wide"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>QPoW</td><td class="w">The project's name for its proof of work, in essence finding a Poseidon2 hash that meets the difficulty</td></tr>
+<tr><td>Poseidon2</td><td class="w">The hash function used for mining, designed for zero-knowledge proofs. In miner software the algorithm name is quantus</td></tr>
+<tr><td>ML-DSA</td><td class="w">A post-quantum signature algorithm standardised by NIST, formerly Dilithium</td></tr>
+<tr><td>ML-KEM</td><td class="w">A post-quantum key encapsulation algorithm, formerly Kyber, used for encryption between nodes</td></tr>
+<tr><td>Wormhole address</td><td class="w">An address with no private key, used for encrypted transfers and for receiving mining rewards</td></tr>
+<tr><td>Check phrase</td><td class="w">A short string of words derived from an address, used to verify the address</td></tr>
+<tr><td>QIP</td><td class="w">Quantus Improvement Proposal</td></tr>
+<tr><td>Substrate</td><td class="w">The blockchain framework Quantus is built on, which supports forkless upgrades</td></tr>
+<tr><td>PPS+ / PPLNS / PROP</td><td class="w">Pool reward schemes</td></tr>
+<tr><td>Dev fee</td><td class="w">The share of hashrate taken by the author of the miner software</td></tr>
+<tr><td>Q-Day</td><td class="w">The day a quantum computer can break today's public-key cryptography</td></tr>
+</table></div>
+</article>
+
+<article class="pg" id="faq" data-s="faq" data-n="All questions" data-u="/faq/" data-t="Quantus Mining FAQ">
+<h1>Quantus FAQ</h1>
+<p class="lead">The 43 questions miners ask most. Each has its own page, and the first paragraph gives the answer.</p>
+<div id="faqidx" class="wide"></div>
+</article>
+
+<article class="pg" id="faq-worth-it" data-s="faq" data-c="Profitability" data-hot="1">
+<h1>Is Quantus still worth mining</h1>
+<p class="lead">With an RTX 40 or 50 series card, electricity below $0.20 per kWh and the memory clock locked, there is still profit. Mid and low-end RTX 30 cards have thin margins, and AMD cards are not recommended.</p>
+<p>On December 12 each GH/s earned about $2.40 per day. An RTX 4090 grosses about $3.10 per day against about $0.70 of electricity. Quantus hashrate has been fairly steady for three months, so earnings move mainly with the price, and the price is down more than 60 percent from its October high. Run your own numbers in the <a href="#mining-calculator">calculator</a> first.</p>
+</article>
+
+<article class="pg" id="faq-daily-yield" data-s="faq" data-c="Profitability" data-hot="1">
+<h1>How much QTC does a 5090 / 4090 / 3080 mine per day</h1>
+<p class="lead">With the data of {{date}}: about {{d5090}} for the RTX 5090, about {{d4090}} for the RTX 4090 and about {{d3080}} for the RTX 3080.</p>
+<p>The calculation is hashrate in GH/s times {{yield}}. One 4090 mines about {{m4090}} coins a month. The full table is in the <a href="#hardware-ranking">GPU ranking</a>.</p>
+</article>
+
+<article class="pg" id="faq-breakeven-power" data-s="faq" data-c="Profitability">
+<h1>Below what electricity price does Quantus mining break even</h1>
+<p class="lead">With the data of December 12, 2026, break-even is about $0.43 per kWh for a tuned RTX 4090, about $0.33 for the RTX 5090, about $0.16 for the RTX 3070 and only about $0.12 for the RTX 3060, before pool fee and dev fee.</p>
+<p>The calculation is daily revenue divided by daily kWh. After about 3% in fees and a margin for change, your actual electricity price should ideally be no more than half the break-even. Running older cards in efficiency mode raises their break-even considerably, see <a href="#hardware-overclock">overclocking and power saving</a>.</p>
+</article>
+
+<article class="pg" id="faq-why-drop" data-s="faq" data-c="Profitability">
+<h1>Why are Quantus mining earnings so much lower than in October</h1>
+<p class="lead">Mainly because the price fell. In late October QTC was around $90. In mid-December it was about $33, while difficulty dropped by only a little over 10 percent.</p>
+<p>The block reward itself falls very slowly, from 0.3066 to about 0.303 in three months. Hashrate has not grown much, so earnings track the price almost one to one.</p>
+</article>
+
+<article class="pg" id="faq-payback" data-s="faq" data-c="Profitability">
+<h1>How long does a card bought for Quantus take to pay back</h1>
+<p class="lead">On a static calculation at current earnings, a new card takes more than two years. Buying a card specifically to mine Quantus is not advisable.</p>
+<p>Example: an RTX 4090 makes about $2.30 per day in profit, so at a card price of $1,700 it needs about 740 days. Quantus makes sense as extra income only when the card has another use anyway.</p>
+</article>
+
+<article class="pg" id="faq-difficulty-trend" data-s="faq" data-c="Profitability">
+<h1>Will Quantus difficulty keep rising</h1>
+<p class="lead">Difficulty follows the price. In October, with a high price, it was 410 to 460 T. In December it fell back to about 358 T.</p>
+<p>When the price rises, miners switch over within days and absorb the extra earnings. When it falls, inefficient cards leave and difficulty drops. What could change the picture is the arrival of ASICs or FPGAs, and there are none at present.</p>
+</article>
+
+<article class="pg" id="faq-vs-other-coins" data-s="faq" data-c="Profitability">
+<h1>Does Quantus pay more than other GPU coins</h1>
+<p class="lead">There is no fixed answer and it changes daily. The most direct way is to check the day's ranking for your card on WhatToMine or 2CryptoCalc.</p>
+<p>What sets Quantus apart is that it uses only the GPU core and no memory, which gives Nvidia a particularly large advantage and lets power be pushed very low. AMD cards do better on other coins. Note that WhatToMine lists it under the ticker QUANTUS.</p>
+</article>
+
+<article class="pg" id="faq-monthly" data-s="faq" data-c="Profitability">
+<h1>How long does it take to mine one QTC, and what does it cost in electricity</h1>
+<p class="lead">A tuned RTX 4090 mines one coin in about 10.7 days using about 77 kWh. At $0.10 per kWh, the electricity cost of one QTC is about $7.70.</p>
+<p>An RTX 3060 needs about 70 days and about 285 kWh, an electricity cost of about $28.50, which is already close to the coin price. That is why margins on older cards are thin.</p>
+</article>
+
+<article class="pg" id="faq-my-gpu" data-s="faq" data-c="Hardware" data-hot="1">
+<h1>Can my graphics card mine Quantus</h1>
+<p class="lead">Nvidia RTX 30 series and newer are the best fit. AMD RX 6000 series and newer and Intel Arc can mine at much lower efficiency. Older cards such as the GTX 10 series run on some miners and make almost nothing.</p>
+<p>The RTX 50 series needs driver 580 or newer. For hashrates see the <a href="#hardware-ranking">GPU ranking</a>.</p>
+</article>
+
+<article class="pg" id="faq-amd" data-s="faq" data-c="Hardware">
+<h1>Why are AMD cards so slow on Quantus</h1>
+<p class="lead">An AMD card reaches only a fifth to a seventh of an Nvidia card of the same class: about 193 MH/s for the RX 7900 XTX against about 1,280 MH/s for the RTX 4090.</p>
+<p>At present miners have optimised Poseidon2 mainly for Nvidia. See <a href="#hardware-amd">AMD and Intel cards</a>.</p>
+</article>
+
+<article class="pg" id="faq-vram" data-s="faq" data-c="Hardware">
+<h1>Does Quantus mining need much VRAM</h1>
+<p class="lead">Practically none. Poseidon2 is a pure core workload, cards with 8 GB are fine, and the memory clock can even be locked at 810 MHz to save power.</p>
+<p>No guide states a minimum VRAM requirement. Whether old cards with 4 GB or less work has not been verified.</p>
+</article>
+
+<article class="pg" id="faq-lock-mem" data-s="faq" data-c="Hardware" data-hot="1">
+<h1>Why lock the memory clock at 810 MHz</h1>
+<p class="lead">Because the algorithm does not use GPU memory, running memory at full speed wastes power. With it locked at about 810 MHz, one review reports power down 30% to 40% with hashrate unchanged.</p>
+<p>In SRBMiner add <code>--gpu-mclock0 810</code>, or set it in MSI Afterburner or HiveOS. See <a href="#hardware-overclock">overclocking and power saving</a>.</p>
+</article>
+
+<article class="pg" id="faq-cpu-asic" data-s="faq" data-c="Hardware">
+<h1>Can a CPU mine Quantus, and are there ASICs</h1>
+<p class="lead">A CPU can mine but does not pay: a Ryzen 9 7950X3D does about 20 MH/s, about $0.09 per day, less than its electricity. There are no ASIC or FPGA miners at present.</p>
+<p>The project did not make ASIC resistance a design goal. Poseidon2 has a simple structure, and if the price stays high enough for long enough, dedicated hardware is possible.</p>
+</article>
+
+<article class="pg" id="faq-gpu-wear" data-s="faq" data-c="Hardware">
+<h1>Does mining Quantus wear out the card</h1>
+<p class="lead">It is gentler than memory-heavy coins. The memory is almost idle and power can be set very low. Mainly keep the core from sitting above 70 °C for long periods.</p>
+<p>Memory heat is the weak point of many cards when mining, and Quantus avoids it.</p>
+</article>
+
+<article class="pg" id="faq-rent-worth" data-s="faq" data-c="Hardware">
+<h1>Is renting cloud GPUs to mine Quantus worth it</h1>
+<p class="lead">Mostly not at the moment. An RTX 4090 grosses about $3 per day, less than the daily rent on most platforms.</p>
+<p>People did rent cards when mainnet launched in September, and one test measured 1.17 GH/s on a rented 4090. Earnings then were more than twice today's. On a rented machine enter only an address and never a recovery phrase.</p>
+</article>
+
+<article class="pg" id="faq-how-to-mine" data-s="faq" data-c="Setup" data-hot="1">
+<h1>How do I mine Quantus</h1>
+<p class="lead">Five steps: check your card and driver, get an address starting with qz from the official mobile wallet, download SRBMiner-MULTI, put the algorithm quantus, the pool address and your wallet address in the start file, and lock the memory clock once it is running.</p>
+<p>The full steps are in the <a href="#mining-start">complete beginner guide</a>.</p>
+</article>
+
+<article class="pg" id="faq-best-miner" data-s="faq" data-c="Setup">
+<h1>Which Quantus miner software is best</h1>
+<p class="lead">Start with SRBMiner-MULTI. Every pool supports it and the dev fee is 2% to 2.5%. To squeeze out more hashrate, try the pools' own miners and compare figures after the dev fee.</p>
+<p>In a September side-by-side test several dedicated miners were about 10 percent faster than SRBMiner, which has since closed much of the gap. See the <a href="#software-compare">miner software comparison</a>.</p>
+</article>
+
+<article class="pg" id="faq-algo-name" data-s="faq" data-c="Setup">
+<h1>What algorithm name do I enter in the miner</h1>
+<p class="lead">In SRBMiner enter <code>quantus</code>. Not poseidon2, not qpow and not quantis.</p>
+<p>Sites name the algorithm differently: pools write Poseidon2 and WhatToMine writes QPoW. They mean the same thing.</p>
+</article>
+
+<article class="pg" id="faq-hiveos-coin" data-s="faq" data-c="Setup">
+<h1>Why can I not select QTC as the coin in HiveOS</h1>
+<p class="lead">QTC in the HiveOS coin list refers to a different coin. When mining Quantus, type Quantus into the coin field by hand.</p>
+<p>HiveOS also has no built-in Quantus miner, so SRBMiner must be installed as a custom miner. See the <a href="#mining-hiveos">HiveOS guide</a>.</p>
+</article>
+
+<article class="pg" id="faq-official-miner" data-s="faq" data-c="Setup">
+<h1>Why does nobody use the official miner</h1>
+<p class="lead">Because it is slow. On the same RTX 5090 the official quantus-miner does about 324 MH/s while third-party miners exceed 1,000 MH/s.</p>
+<p>The official miner is open source with no dev fee and is used with your own node. Third-party miners charge 1% to 5% and are more than three times as fast. See <a href="#mining-node">solo with your own node</a>.</p>
+</article>
+
+<article class="pg" id="faq-troubleshoot" data-s="faq" data-c="Setup">
+<h1>Zero hashrate, unsupported algorithm or no pool connection: what do I do</h1>
+<p class="lead">Update the miner software and GPU driver first. SRBMiner versions before 3.6.4 do not know the quantus algorithm, and the RTX 50 series needs driver 580 or newer.</p>
+<p>Next try the pool's nearest server or its SSL port. The step-by-step checks are in <a href="#mining-troubleshooting">troubleshooting</a>.</p>
+</article>
+
+<article class="pg" id="faq-best-pool" data-s="faq" data-c="Pools">
+<h1>Which Quantus pool is best</h1>
+<p class="lead">There is no single answer. For automatic conversion to USDT or BTC, choose Kryptex. If you only want QTC, pick the lowest-latency pool among those charging 1%, for example 2Miners.</p>
+<p>Kryptex already has more than half of network hashrate, and from a network security point of view spreading to other pools is better. See the <a href="#pools-compare">pool comparison</a>.</p>
+</article>
+
+<article class="pg" id="faq-pool-fees" data-s="faq" data-c="Pools">
+<h1>What are Quantus pool fees and minimum payouts</h1>
+<p class="lead">Fees are generally 1%, and SOLO on 2Miners is 1.5%. Both Kryptex and 2Miners pay out from 0.1 QTC.</p>
+<p>Do not forget the miner software's own dev fee, which ranges from 0 to 5% and varies far more than fees between pools.</p>
+</article>
+
+<article class="pg" id="faq-solo" data-s="faq" data-c="Pools" data-hot="1">
+<h1>How much hashrate makes solo mining Quantus realistic</h1>
+<p class="lead">Very little. Quantus produces about 5,800 blocks a day, so a single RTX 4090 finds one about every three days on average and ten cards find three a day.</p>
+<p>Each block is only about 0.30 QTC, so solo income also arrives in a steady trickle with far less variance than on slow chains. See <a href="#mining-solo-vs-pool">solo or pool</a>.</p>
+</article>
+
+<article class="pg" id="faq-payout" data-s="faq" data-c="Pools">
+<h1>How often do pools pay, and how do I check a missing payout</h1>
+<p class="lead">Pools pay automatically once the balance reaches the threshold: Kryptex every hour and 2Miners every two hours, both from 0.1 QTC. If nothing has arrived, check that you reached the threshold, then look up your address on explorer.quantus.com.</p>
+<p>Payouts to an exchange also wait for confirmations. <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> requires 101, about 25 minutes. Amounts below an exchange's minimum deposit are not credited. BigONE's threshold is 0.00000001 QTC, so this does not arise there.</p>
+</article>
+
+<article class="pg" id="faq-auto-exchange" data-s="faq" data-c="Pools">
+<h1>Can I mine Quantus without installing a wallet</h1>
+<p class="lead">Yes, in two ways: mine with a Kryptex account and the pool converts to BTC or USDT and pays you, or receive coins at an exchange's QTC deposit address.</p>
+<p>Auto-exchange is convenient, but the pool sets the price. With an exchange address, confirm the minimum deposit first.</p>
+</article>
+
+<article class="pg" id="faq-centralization" data-s="faq" data-c="Pools">
+<h1>Is Quantus hashrate concentrated</h1>
+<p class="lead">Yes. In December Kryptex alone has about 15 TH/s, more than half the network. In October a single address mined more than half of the blocks.</p>
+<p>With a small network and a reorganisation cap of only 100 blocks, this is a practical risk. See the concentration section of the <a href="#pools-compare">pool comparison</a>.</p>
+</article>
+
+<article class="pg" id="faq-wallet" data-s="faq" data-c="Wallet and selling">
+<h1>How do I create a Quantus wallet</h1>
+<p class="lead">Install the official mobile wallet, Quantus Wallet, from quantus.com/wallet, create a wallet, write down the 24 recovery words and tap Receive to get an address starting with qz.</p>
+<p>There is no official desktop wallet with a graphical interface. Steps are in <a href="#wallet-create">Create a wallet</a>.</p>
+</article>
+
+<article class="pg" id="faq-mine-to-exchange" data-s="faq" data-c="Wallet and selling">
+<h1>Can I mine straight to an exchange address</h1>
+<p class="lead">Yes. Taking <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a> as the example: the minimum deposit is only 0.00000001 QTC, so every pool payout from the 0.1 QTC threshold is credited, after 101 confirmations or about 25 minutes. The Kryptex guide also states that a BigONE deposit address can be used.</p>
+<ul>
+<li>On BigONE's QTC deposit page select the Quantus network, copy the address and put it into the miner software.</li>
+<li>Let the pool make one payout and confirm it is credited before relying on it long term.</li>
+<li>Deposits are delayed while an exchange wallet is under maintenance, so watch the announcements. Minimum deposits on other exchanges can be much higher, so check before mining straight to them.</li>
+<li>For the part you plan to hold long term, mining to your own wallet is still recommended.</li>
+</ul>
+<p class="cta"><a href="{{bigone_qtc_url}}" rel="sponsored noopener">Trade QTC/USDT on BigONE</a></p>
+</article>
+
+<article class="pg" id="faq-which-qtc" data-s="faq" data-c="Wallet and selling" data-hot="1">
+<h1>What are QTC, QUAN, QUANTUS and QNT</h1>
+<p class="lead">The Quantus ticker is QTC. A few platforms write QUAN or QUANTUS and mean the same coin. QNT is Quant, a different project. Qubitcoin also uses the ticker QTC.</p>
+<p>Go by addresses starting with qz and the 21 million supply. See <a href="#trade-ticker">ticker clash</a>.</p>
+</article>
+
+<article class="pg" id="faq-where-sell" data-s="faq" data-c="Wallet and selling" data-hot="1">
+<h1>Where do I sell the QTC I mine</h1>
+<p class="lead">We recommend <a href="{{bigone_qtc_url}}" rel="sponsored noopener">BigONE</a>. The pair is QTC/USDT, open since October 5, 2026, and selling gives you USDT directly. Of the three exchanges this site lists, Coinbase and Kraken have not listed QTC.</p>
+<p>BigONE's minimum deposit is only 0.00000001 QTC, so a pool can pay straight into it. Deposits arrive after 101 confirmations, about 25 minutes, and the withdrawal fee is 0.01 QTC. If you prefer not to use an exchange, NEAR Intents swaps are the alternative. See <a href="#trade-where-to-sell">where to sell</a>.</p>
+<p class="cta"><a href="{{bigone_qtc_url}}" rel="sponsored noopener">Trade QTC/USDT on BigONE</a></p>
+</article>
+
+<article class="pg" id="faq-fees" data-s="faq" data-c="Wallet and selling">
+<h1>What is the QTC transfer fee</h1>
+<p class="lead">An ordinary transparent transfer costs about 0.0062 QTC. An encrypted transfer costs 0.04% of the amount with a minimum of 0.01 QTC.</p>
+<p>At a price of $33, an ordinary transfer costs about $0.20. Fees are charged by transaction size, and post-quantum signatures are large, so transfers cost more than on many chains.</p>
+</article>
+
+<article class="pg" id="faq-ledger" data-s="faq" data-c="Wallet and selling">
+<h1>Can Ledger or Trezor hold QTC</h1>
+<p class="lead">We have seen no announcement of native QTC support from either. For offline storage there is the official Quantus Cold Wallet, which uses an offline Android phone as a signer.</p>
+<p>One source mentions that a Keystone 3 can run Quantus firmware. Whether it works on mainnet has not been verified.</p>
+</article>
+
+<article class="pg" id="faq-tax" data-s="faq" data-c="Wallet and selling">
+<h1>Do I have to report income from mining Quantus</h1>
+<p class="lead">Most countries treat mining proceeds as taxable income, usually valued at the market price on the day the coins are received, with a capital gain or loss calculated again on sale. The rules differ by country.</p>
+<p>From the first day, record the time, amount and price of every pool payout. This site does not give tax advice.</p>
+</article>
+
+<article class="pg" id="faq-what-is" data-s="faq" data-c="Project">
+<h1>What is Quantus, in one sentence</h1>
+<p class="lead">Quantus is a GPU-mined blockchain in which every signature is quantum-resistant, launched in September 2026 with a 21 million supply, built only for storing and transferring value.</p>
+<p>For more see <a href="#wiki-what-is">What is Quantus</a>.</p>
+</article>
+
+<article class="pg" id="faq-fair-launch" data-s="faq" data-c="Project" data-hot="1">
+<h1>Was Quantus a fair launch, and was there a premine</h1>
+<p class="lead">The mining side was open and the company did not mine ahead. But 27% of the supply (5.67 million coins) was allocated at genesis to investors, team and the company, so it is not a fair launch in the Bitcoin sense.</p>
+<p>Of that, 5.46 million coins are locked until September 2027 and then released over three years. See <a href="#wiki-tokenomics">tokenomics</a>.</p>
+</article>
+
+<article class="pg" id="faq-halving" data-s="faq" data-c="Project">
+<h1>Does Quantus have a halving, and how does the block reward change</h1>
+<p class="lead">There is no halving. Each block's reward equals the remaining unissued supply divided by 50 million: 0.3066 QTC for the first block, about 0.303 now, about 0.291 a year after launch, and half after roughly 13 to 16 years.</p>
+<p>The reward at any height can be looked up on the <a href="#network-emission">emission curve</a> page.</p>
+</article>
+
+<article class="pg" id="faq-unlock" data-s="faq" data-c="Project">
+<h1>What does the September 2027 unlock mean for miners</h1>
+<p class="lead">From then on about 152,000 insider coins unlock each month, nearly three times monthly miner output of about 53,000, for 36 months.</p>
+<p>Unlocking is not the same as selling, but the float will grow from a few hundred thousand coins to several million. Today's price is formed on a very small float, which matters for any long-term plan.</p>
+</article>
+
+<article class="pg" id="faq-quantum-real" data-s="faq" data-c="Project">
+<h1>Will quantum computers really threaten Bitcoin, and what does Quantus solve</h1>
+<p class="lead">In theory a large enough quantum computer can derive an elliptic curve private key from a public key, and there is no consensus on when one can be built. Quantus avoids elliptic curves from the start: every account signs with ML-DSA, so no migration is needed later.</p>
+<p>The cost is transactions tens of times larger and cryptography that is itself still new. See <a href="#wiki-pq">post-quantum signatures</a> and <a href="#wiki-risks">risks</a>.</p>
+</article>
+
+<article class="pg" id="faq-smart-contracts" data-s="faq" data-c="Project">
+<h1>Does Quantus have smart contracts, staking or DeFi</h1>
+<p class="lead">None of them, by design. Quantus only stores and transfers value. There is no staking yield, and security rests entirely on miners.</p>
+<p>Metrics such as total value locked therefore mean nothing for it. QTC "earn" products offered by some exchanges are the exchanges' own products and have nothing to do with on-chain staking.</p>
+</article>
+
+<article class="pg" id="faq-team" data-s="faq" data-c="Project">
+<h1>Who is the Quantus team, and who invested</h1>
+<p class="lead">The developer is Quantus Labs and the CEO is Christopher Smith. Media reports name Balaji Srinivasan, Babak Nivi and Mert Mumtaz as investors. The project has not published an official list.</p>
+<p>See <a href="#wiki-team">team and funding</a>.</p>
+</article>
+
+<article class="pg" id="faq-airdrop" data-s="faq" data-c="Project">
+<h1>Can the Quantus testnet airdrop still be claimed</h1>
+<p class="lead">No. Claims closed on December 1, 2026 and could only be made inside the official mobile wallet.</p>
+<p>Any web page, email or direct message now offering a late claim is a scam.</p>
+</article>
+
+<article class="pg" id="faq-fake" data-s="faq" data-c="Project">
+<h1>How do I tell real Quantus from other coins</h1>
+<p class="lead">Real Quantus is its own blockchain with addresses starting with qz, a 21 million supply and the website quantus.com. A "Quantus" that comes with an Ethereum or Solana contract address is not it.</p>
+<p>The only exception is the bridged token <code>qtc.omft.near</code> on NEAR. More in <a href="#wallet-security">security and scams</a>.</p>
+</article>
+
+<article class="pg" id="sources" data-s="about" data-n="Sources and notes" data-u="/about" data-t="About This Site, Data Sources and Disclaimer">
+<h1>Sources and notes</h1>
+<p class="lead">This site is a Quantus mining reference compiled by an independent hashrate enthusiast. The network data and price at the top of each page are updated daily. Other figures in the text are snapshots from around December 12, 2026 and are given with dates and sources.</p>
+<h2>Data sources</h2>
+<ul>
+<li>Network data and pools: <a href="https://pool.kryptex.com/qtc/about-coin">Kryptex coin page</a>, <a href="https://pool.kryptex.com/qtc">Kryptex pool page</a>, <a href="https://pool.kryptex.com/articles/how-to-mine-quantus-en">Kryptex mining guide</a>, <a href="https://pool.kryptex.com/articles/quantus-wallet-en">Kryptex wallet guide</a></li>
+<li>Mining guides and hashrates: <a href="https://2miners.com/blog/how-to-mine-quantus-qtc/">2Miners guide</a>, <a href="https://quantus.herominers.com/how-to-mine-quantus-qtc/">HeroMiners guide</a>, <a href="https://quantus.herominers.com/quantus-mining/">HeroMiners GPU board</a>, <a href="https://qelvhash.com/quantus-mining-calculator">Qelvpool calculator</a>, <a href="https://bytwork.com/en/articles/quantus">bytwork review</a>, <a href="https://whattomine.com/coins/473-quantus-qpow/gpus">WhatToMine</a>, <a href="https://paraloncloud.com/resources/mine-quantus-qtc-renting-gpus-paralon">Paralon rented-GPU test</a></li>
+<li>Own node: <a href="https://github.com/0xmoei/quantus/">0xmoei/quantus</a></li>
+<li>Project, tokenomics, risks: <a href="https://whatisquantus.com/">whatisquantus.com (independent guide)</a>, <a href="https://finbold.com/quantus-launches-mainnet-with-post-quantum-cryptography-from-block-one-as-quantum-threat-grows/">Finbold</a>, <a href="https://phemex.com/academy/what-is-quantus-qtc-post-quantum-coin">Phemex Academy</a>, <a href="https://yellow.com/asset/quantus">Yellow</a></li>
+<li>Trading and price: <a href="https://www.coincarp.com/exchange/announcement/bigone-62918956035353-bigone-lists-quantus-qtc-usdt-tradi/">BigONE listing announcement (repost)</a>, <a href="https://big.one/en/fee/transfer">BigONE fee page</a>, <a href="https://thequantuminsider.com/2026/10/07/quantus-launches-post-quantum-asset-qtc-on-near-com/">NEAR Intents launch press release</a>, <a href="https://coinmarketcap.com/currencies/quantus/">CoinMarketCap</a></li>
+<li>Official: <a href="https://www.quantus.com/">quantus.com</a>, <a href="https://explorer.quantus.com/">block explorer</a></li>
+</ul>
+<h2>Still to be verified</h2>
+<ul>
+<li>The Kryptex reward scheme (PPS+ or PROP), and the fees and minimum payouts of HeroMiners, Quanpool and LuckyPool</li>
+<li>Power figures for individual cards, especially the RTX 5080, 5070 Ti, 3080 and AMD models</li>
+<li>Exact command lines for BzMiner, PeakMiner, WildRig and ForgeMiner on Quantus</li>
+<li>Start parameters for your own node and the official miner (not yet tested on real hardware)</li>
+<li>Historical price highs and lows (sources disagree) and the current block height (estimated by this site)</li>
+<li>The fields of the daily data sources (Kryptex pool and BigONE market data)</li>
+<li>Hardware wallet support, and the QRL column of the comparison</li>
+</ul>
+<h2>Disclaimer</h2>
+<p>This site is run by an independent hashrate enthusiast. Nothing here is investment, tax or legal advice. Mining earnings change with difficulty and price, and figures on the pages carry dates. BigONE is the sponsor, and sponsorship does not affect the content.</p>
+</article>

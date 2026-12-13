@@ -1,0 +1,139 @@
+{
+ "name": "English",
+ "hreflang": "en",
+ "htmllang": "en",
+ "oglocale": "en_US",
+ "sections": [
+  [
+   "home",
+   "Home"
+  ],
+  [
+   "mining",
+   "Mining"
+  ],
+  [
+   "hardware",
+   "Hardware"
+  ],
+  [
+   "software",
+   "Miner software"
+  ],
+  [
+   "pools",
+   "Pools"
+  ],
+  [
+   "network",
+   "Network data"
+  ],
+  [
+   "wallet",
+   "Wallet"
+  ],
+  [
+   "trade",
+   "Buy and sell"
+  ],
+  [
+   "wiki",
+   "Wiki"
+  ],
+  [
+   "faq",
+   "FAQ"
+  ],
+  [
+   "about",
+   "About"
+  ]
+ ],
+ "tape": {
+  "nethash": "Network hashrate",
+  "diff": "Difficulty",
+  "reward": "Block reward",
+  "blocktime": "Block time",
+  "yield": "Daily yield per GH/s",
+  "price": "Price",
+  "date": "Data as of"
+ },
+ "search_ph": "Search, e.g. 4090 daily yield",
+ "search_none": "Nothing found. Try another keyword, such as pool, payback or ticker.",
+ "sponsor": "Sponsored by",
+ "sponsor_foot": "Site sponsor",
+ "toc": "On this page",
+ "lead_label": "Key points",
+ "this_section": "Pages in this section",
+ "prev": "Previous",
+ "next": "Next",
+ "updated": "Updated",
+ "breadcrumb_home": "Home",
+ "faq_cat_suffix": " questions",
+ "foot": "Run by an independent hashrate enthusiast. Content is independent and is not investment advice. This is not the official Quantus website.",
+ "notfound_h": "Page not found",
+ "notfound_p": "There is nothing at this address. Start again from the home page.",
+ "gpu_cols": [
+  "GPU",
+  "Hashrate GH/s",
+  "Power W",
+  "MH/W",
+  "QTC/day",
+  "Revenue $/day",
+  "Power cost $/day",
+  "Profit $/day",
+  "Source"
+ ],
+ "solo_cols": [
+  "Scale",
+  "Hashrate",
+  "Expected blocks per day",
+  "Average time per block"
+ ],
+ "solo_rows": [
+  "1 × RTX 4090",
+  "10 × RTX 4090",
+  "50 × RTX 4090"
+ ],
+ "days": "days",
+ "custom": "Custom",
+ "calc": {
+  "fill": "Enter hardware cost",
+  "never": "Never pays back",
+  "none": "Enter power first"
+ },
+ "hours": "hours",
+ "minutes": "minutes",
+ "emi_cols": [
+  "Block height",
+  "Approximate date at 12 s blocks",
+  "Block reward QTC",
+  "Cumulative mined QTC",
+  "Share of mineable supply"
+ ],
+ "month_fmt": "{m} {y}",
+ "months": [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec"
+ ],
+ "emi_now": " (estimated current height; real blocks are slower)",
+ "emi_half": " (half of the mineable supply)",
+ "llms_idx": "Data as of {date}. Full text: {url}",
+ "llms_full": "Source {url} , data as of {date}, generated {today}.",
+ "src": {
+  "2m": "2Miners, SRBMiner, Oct",
+  "2mp": "2Miners",
+  "byt": "bytwork, Sep",
+  "qelv": "Qelvpool"
+ }
+}

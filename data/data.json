@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "price_usd": 33.1,
+  "price_source": "Kryptex",
+  "difficulty": 358460000000000.0,
+  "net_hashrate": 29940000000000.0,
+  "block_time": 14.78,
+  "block_reward": 0.3038,
+  "height": 600000,
+  "height_estimated": true,
+  "kryptex_fee": 0.01,
+  "kryptex_minpay": 0.1,
+  "stale": false
+}
