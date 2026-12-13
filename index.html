@@ -76,6 +76,7 @@ pre{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding
 .spo{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);text-decoration:none}
 .spo .logo{display:inline-block;border:1.5px solid var(--ink);color:var(--ink);font:700 14px/1 var(--sans);padding:5px 8px;letter-spacing:.02em}
 .spo:hover .logo{background:var(--ink);color:var(--bg)}
+.cta{margin:16px 0}.cta a{display:inline-block;border:1.5px solid var(--ink);padding:6px 16px;font-weight:700;color:var(--ink);text-decoration:none}.cta a:hover{background:var(--ink);color:var(--bg)}
 .spo .lg{height:26px;width:auto;display:block}.spo .gx{font:600 13px/1 var(--sans);color:var(--ink);letter-spacing:.02em}.spo:hover .gx{text-decoration:underline}
 .foot{font-size:12.5px;color:var(--mute);max-width:1180px;margin:0 auto;padding:12px 20px 34px;border-top:1px solid var(--rule)}
 @media (max-width:820px){.wrap{grid-template-columns:1fr;gap:14px;padding:16px}#tog{display:inline-block}.js #nav{display:none;margin-top:10px}.js #nav.open{display:block}.ql{columns:1}#q{margin-left:0;max-width:none}.brand{font-size:25px}.pg h1{font-size:25px}.mast,#tabs,.tape{padding-left:16px;padding-right:16px}}
@@ -145,7 +146,7 @@ pre{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding
 <h3>第 2 步：创建钱包，拿到收款地址</h3>
 <p>Quantus 的地址以 <code>qz</code> 开头，例如 <code>qzmqodsKBTc4KPP…</code>。有两种方式拿到地址。</p>
 <p>第一种是官方手机钱包 Quantus Wallet。从官网 quantus.com/wallet 的链接进入应用商店安装，选择 Create New Wallet，把屏幕上的 24 个助记词按顺序抄在纸上，回到主界面点 Receive，复制以 <code>qz</code> 开头的地址。详细步骤见<a href="#wallet-create">创建钱包</a>。</p>
-<p>第二种是交易所充值地址。在 BigONE 的资产页面选择充值，搜索 QTC，网络选 Quantus，复制充值地址。BigONE 的最小充值额只有 0.00000001 QTC，矿池打款都能直接入账，适合挖到就卖的人。见<a href="#trade-sell-guide">在 BigONE 卖出 QTC</a>。</p>
+<p>第二种是交易所充值地址。在 <a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 的资产页面选择充值，搜索 QTC，网络选 Quantus，复制充值地址。BigONE 的最小充值额只有 0.00000001 QTC，矿池打款都能直接入账，适合挖到就卖的人。见<a href="#trade-sell-guide">在 BigONE 卖出 QTC</a>。</p>
 
 <h3>第 3 步：选择矿池</h3>
 <p>主要看三点：费率（多数 1%）、有没有离你近的服务器、最低打款额。Quantus 各矿池的最低打款多为 0.1 QTC，一张 4090 大约一天多能凑够。对比见<a href="#pools-compare">矿池对比</a>。</p>
@@ -172,6 +173,7 @@ pause</pre>
 
 <h2>币什么时候到账</h2>
 <p>余额达到最低打款额后矿池自动打款。Kryptex 每小时检查一次，最低 0.1 QTC，手续费由矿池承担；2Miners 每两小时一次，最低同样是 0.1 QTC。到账后怎么换成钱，见<a href="#trade-sell-guide">在 BigONE 卖出 QTC</a>。</p>
+<p class="cta"><a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">去 BigONE 交易 QTC/USDT</a></p>
 
 <h2>新手最容易踩的坑</h2>
 <ul>
@@ -555,7 +557,7 @@ tmux kill-session -t qtc  停止矿工</pre>
 <h2>设置起付额</h2>
 <p>在 Kryptex 的个人面板设置里可以修改起付额，最低 0.1 QTC。修改时矿池要求输入矿机的 IP 地址来验证身份。打到交易所的话，起付额必须高于交易所的最小充值额。</p>
 <h2>自动兑换</h2>
-<p>Kryptex 可以替你把挖到的 QTC 卖掉，直接付 BTC 或 USDT，需要用 Kryptex 账号名（或邮箱）代替钱包地址来挖，余额满 1 美元即可提现。好处是不用自己装钱包和卖币，坏处是成交价格和时机由矿池决定。想自己掌握卖出时机的人直接收 QTC，再到交易所卖。</p>
+<p>Kryptex 可以替你把挖到的 QTC 卖掉，直接付 BTC 或 USDT，需要用 Kryptex 账号名（或邮箱）代替钱包地址来挖，余额满 1 美元即可提现。好处是不用自己装钱包和卖币，坏处是成交价格和时机由矿池决定。想自己掌握卖出时机的人直接收 QTC，再到 <a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 这样的交易所卖。</p>
 <h2>确认到账</h2>
 <p>打款后在矿池的打款记录里找到交易编号，粘贴到 explorer.quantus.com 查看。停挖之前把余额凑够起付额让矿池打出来，多数矿池对长期不活跃地址的零头余额有清理规则。</p>
 </article>
@@ -667,18 +669,19 @@ tmux kill-session -t qtc  停止矿工</pre>
 <!-- ============ 买卖 ============ -->
 <article class="pg" id="trade-where-to-sell" data-s="trade" data-n="在哪卖 / 在哪买" data-u="/trade/where-to-sell" data-t="挖出来的 Quantus 在哪卖：Coinbase、Kraken、BigONE 现状">
 <h1>挖出来的 QTC 在哪卖</h1>
-<p class="lead">本站只列 Coinbase、Kraken 和 BigONE 三家。本站推荐 BigONE：它是三家里唯一上线 QTC 的，交易对是 QTC/USDT，上线最早，最小充值额只有 0.00000001 QTC，矿池的每一笔打款都能入账。截至 2026 年 12 月 13 日，Coinbase 和 Kraken 都没有上线 QTC。不想用交易所的人可以走项目方选定的链上兑换渠道 NEAR Intents。</p>
+<p class="lead">本站只列 Coinbase、Kraken 和 <a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 三家。本站推荐 BigONE：它是三家里唯一上线 QTC 的，交易对是 QTC/USDT，上线最早，最小充值额只有 0.00000001 QTC，矿池的每一笔打款都能入账。截至 2026 年 12 月 13 日，Coinbase 和 Kraken 都没有上线 QTC。不想用交易所的人可以走项目方选定的链上兑换渠道 NEAR Intents。</p>
 <div class="tw wide"><table>
 <tr><th>场所</th><th>代号</th><th>交易对</th><th>上线时间</th><th>适合</th></tr>
-<tr><td><b>BigONE（推荐）</b></td><td>QTC</td><td>QTC/USDT，另可用闪兑</td><td>2026-10-05</td><td class="w">挖到就卖、想换成稳定币的矿工</td></tr>
+<tr><td><b><a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a>（推荐）</b></td><td>QTC</td><td>QTC/USDT，另可用闪兑</td><td>2026-10-05</td><td class="w">挖到就卖、想换成稳定币的矿工</td></tr>
 <tr><td>Kraken</td><td>未上线</td><td>无</td><td>无</td><td class="w">上线后本页更新</td></tr>
 <tr><td>Coinbase</td><td>未上线</td><td>无</td><td>无</td><td class="w">上线后本页更新</td></tr>
 <tr><td>NEAR Intents（near.com）</td><td>QTC</td><td>可与 BTC、ETH、USDC、ZEC 等 180 多种资产互换</td><td>2026-10-06</td><td class="w">自己保管资产、不想注册交易所的人</td></tr>
 </table></div>
+<p class="cta"><a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">去 BigONE 交易 QTC/USDT</a></p>
 <h2>为什么推荐 BigONE</h2>
 <ul>
 <li><b>上线早。</b>2026 年 10 月 5 日开通 QTC/USDT，比项目方的公开交易启动还早一天。</li>
-<li><b>成交量。</b>行情站把它列为 QTC 成交量最大的中心化交易所。12 月上旬 CoinMarketCap 显示 BigONE 的 QTC/USDT 24 小时成交约 20 万美元。</li>
+<li><b>成交量。</b>行情站把它列为 QTC 成交量最大的中心化交易所。12 月上旬 CoinMarketCap 显示 <a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 的 QTC/USDT 24 小时成交约 20 万美元。</li>
 <li><b>矿池认可。</b>Kryptex 矿池的 Quantus 页面把 BigONE 列为兑换场所，它的教程也写明可以使用 BigONE 的 QTC 充值地址。</li>
 <li><b>活动。</b>办过"QTC 充值和交易活动"，挂单零手续费并瓜分最多 30 QTC 的奖励。当前活动以 BigONE 公告为准。</li>
 <li><b>矿池直接打款。</b>最小充值额是 0.00000001 QTC，远低于各矿池 0.1 QTC 的起付额，可以把 BigONE 的 QTC 充值地址直接填进矿工软件，不用担心小额打款不入账。有的交易所最小充值是 0.1 QTC，低于它的充值会丢失。</li>
@@ -711,7 +714,7 @@ tmux kill-session -t qtc  停止矿工</pre>
 <p class="note">以上于 2026-12-13 确认。</p>
 <h3>第 1 步：注册并完成安全设置</h3>
 <ol>
-<li>在 BigONE 官网或 App 用邮箱或手机号注册，按提示完成身份验证。</li>
+<li>在 <a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 官网或 App 用邮箱或手机号注册，按提示完成身份验证。</li>
 <li>在安全设置里开启两步验证（2FA）。</li>
 </ol>
 <p>进入网站前核对域名，把正确的网址存成书签，以后都从书签进。</p>
@@ -721,10 +724,10 @@ tmux kill-session -t qtc  停止矿工</pre>
 <li>搜索 QTC，确认币种全名是 Quantus。</li>
 <li>网络选择 Quantus，页面显示以 <code>qz</code> 开头的充值地址，点复制。</li>
 </ol>
-<p>这个地址只能接收 QTC，充入其他资产无法找回。BigONE 的最小充值额是 0.00000001 QTC，矿池 0.1 QTC 起付的打款都会入账，所以可以把这个地址直接填进矿工软件，让矿池把币打到交易所。第一次先让矿池打一笔验证。</p>
+<p>这个地址只能接收 QTC，充入其他资产无法找回。<a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 的最小充值额是 0.00000001 QTC，矿池 0.1 QTC 起付的打款都会入账，所以可以把这个地址直接填进矿工软件，让矿池把币打到交易所。第一次先让矿池打一笔验证。</p>
 <h3>第 3 步：把币转进来</h3>
 <p>币在官方手机钱包里：打开 App 点 Send，粘贴充值地址，输入数量，确认发送。可以用校验短语核对地址。第一次先转一小笔。一笔普通转账的手续费约 0.0062 QTC。</p>
-<p>Quantus 大约每 12 到 15 秒一个块，BigONE 要求 101 个确认，约 20 到 25 分钟到账，期间可以在充值记录里看到当前确认数。超过一小时仍未到账，先到 explorer.quantus.com 查这笔转账是否已上链，再联系客服并提供交易编号。</p>
+<p>Quantus 大约每 12 到 15 秒一个块，<a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 要求 101 个确认，约 20 到 25 分钟到账，期间可以在充值记录里看到当前确认数。超过一小时仍未到账，先到 explorer.quantus.com 查这笔转账是否已上链，再联系客服并提供交易编号。</p>
 <h3>第 4 步：卖出</h3>
 <ol>
 <li>进入"现货交易"，打开 QTC/USDT 交易对。</li>
@@ -732,6 +735,7 @@ tmux kill-session -t qtc  停止矿工</pre>
 <li>输入数量，确认下单。</li>
 </ol>
 <p>QTC 单价高、盘口薄，市价单很容易把买盘一路吃下去。数量不大时用限价单，价格填在"买一"附近；数量大时分几笔卖。小额也可以用闪兑。</p>
+<p class="cta"><a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">去 BigONE 交易 QTC/USDT</a></p>
 <h3>第 5 步：提走 USDT</h3>
 <p>进入"资产"，点"提现"，选择 USDT 和网络，填入对方地址和数量，通过两步验证后提交。网络必须和收款方支持的一致，选错会丢币。</p>
 <p class="note">本站由个人算力爱好者运营，BigONE 为本站赞助方，内容独立。交易有风险，本页不构成投资建议。</p>
@@ -748,14 +752,14 @@ tmux kill-session -t qtc  停止矿工</pre>
 <li>Quantus 到其他链的跨链桥仍在开发中。</li>
 </ul>
 <h2>对矿工意味着什么</h2>
-<p>矿池打出来的是 Quantus 原生网络上的 QTC。想走 NEAR Intents 卖出，要从自己的钱包发起兑换，流程比充到交易所挂单多几步，报价里含做市方的价差。好处是全程自己保管资产。金额大时比较一下它的报价和 BigONE 盘口，哪边实际到手多用哪边。</p>
+<p>矿池打出来的是 Quantus 原生网络上的 QTC。想走 NEAR Intents 卖出，要从自己的钱包发起兑换，流程比充到交易所挂单多几步，报价里含做市方的价差。好处是全程自己保管资产。金额大时比较一下它的报价和 <a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 盘口，哪边实际到手多用哪边。</p>
 </article>
 
 <article class="pg" id="trade-perps" data-s="trade" data-n="永续合约" data-u="/trade/perpetual-futures" data-t="Quantus (QTC) 有永续合约吗：BigONE 和链上合约现状、矿工对冲思路">
 <h1>QTC 永续合约现状</h1>
 <p class="lead">截至 2026 年 12 月 12 日，本站没有查到任何已上线的 QTC 永续合约，包括中心化交易所和 Hyperliquid、Lighter、Aster 这些链上平台。矿工暂时没有工具对冲未来产出，只能靠卖出节奏管理币价风险。</p>
 <h2>BigONE</h2>
-<p>BigONE 目前只有 QTC/USDT 现货，没有 QTC 永续合约，也没有 QTC 理财产品（2026-12-13 确认）。合约上线后本页按合约说明书补全参数：合约大小、起始和维持保证金、资金费率结算周期、标记方法、风险限额。</p>
+<p><a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 目前只有 QTC/USDT 现货，没有 QTC 永续合约，也没有 QTC 理财产品（2026-12-13 确认）。合约上线后本页按合约说明书补全参数：合约大小、起始和维持保证金、资金费率结算周期、标记方法、风险限额。</p>
 <h2>链上合约</h2>
 <div class="tw wide"><table>
 <tr><th>平台</th><th>QTC 市场</th><th>备注</th></tr>
@@ -795,7 +799,7 @@ tmux kill-session -t qtc  停止矿工</pre>
 
 <article class="pg" id="trade-deposit" data-s="trade" data-n="充值和提币" data-u="/trade/deposit-withdraw" data-t="Quantus 充值提币：确认数、到账时间、手续费、最小充值">
 <h1>充值和提币</h1>
-<p class="lead">Quantus 目标 12 秒一个块，实际 13 到 15 秒。充到 BigONE 需要 101 个确认，约 25 分钟到账，最小充值 0.00000001 QTC，提现手续费 0.01 QTC。一笔普通转账的链上手续费约 0.0062 QTC。</p>
+<p class="lead">Quantus 目标 12 秒一个块，实际 13 到 15 秒。充到 <a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 需要 101 个确认，约 25 分钟到账，最小充值 0.00000001 QTC，提现手续费 0.01 QTC。一笔普通转账的链上手续费约 0.0062 QTC。</p>
 <div class="tw wide"><table>
 <tr><th>交易所</th><th class="n">充值确认数</th><th class="n">约到账时间</th><th class="n">最小充值</th><th class="n">提现手续费</th></tr>
 <tr><td>BigONE</td><td class="n">101</td><td class="n">约 25 分钟</td><td class="n">0.00000001 QTC</td><td class="n">0.01 QTC</td></tr>
@@ -1166,7 +1170,7 @@ tmux kill-session -t qtc  停止矿工</pre>
 <article class="pg" id="faq-payout" data-s="faq" data-c="矿池">
 <h1>矿池多久打款，没到账怎么查</h1>
 <p class="lead">余额达到起付额后自动打款：Kryptex 每小时一次，2Miners 每两小时一次，起付额都是 0.1 QTC。没到账先看是否达到起付额，再到 explorer.quantus.com 查地址。</p>
-<p>打到交易所的话还要等确认数，BigONE 是 101 个确认，约 25 分钟。金额低于交易所最小充值额的不会入账，BigONE 的门槛是 0.00000001 QTC，不存在这个问题。</p>
+<p>打到交易所的话还要等确认数，<a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 是 101 个确认，约 25 分钟。金额低于交易所最小充值额的不会入账，BigONE 的门槛是 0.00000001 QTC，不存在这个问题。</p>
 </article>
 
 <article class="pg" id="faq-auto-exchange" data-s="faq" data-c="矿池">
@@ -1190,13 +1194,14 @@ tmux kill-session -t qtc  停止矿工</pre>
 
 <article class="pg" id="faq-mine-to-exchange" data-s="faq" data-c="钱包和卖币">
 <h1>能直接挖到交易所地址吗</h1>
-<p class="lead">可以。以 BigONE 为例：最小充值额只有 0.00000001 QTC，矿池 0.1 QTC 起付的每一笔打款都能入账，101 个确认后到账，约 25 分钟。Kryptex 的教程也写明可以用 BigONE 的充值地址。</p>
+<p class="lead">可以。以 <a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a> 为例：最小充值额只有 0.00000001 QTC，矿池 0.1 QTC 起付的每一笔打款都能入账，101 个确认后到账，约 25 分钟。Kryptex 的教程也写明可以用 BigONE 的充值地址。</p>
 <ul>
 <li>在 BigONE 的 QTC 充值页选 Quantus 网络，复制地址填进矿工软件。</li>
 <li>先让矿池打一笔，确认入账后再长期使用。</li>
 <li>交易所钱包维护期间充值会延迟，留意公告。其他交易所的最小充值额可能高得多，直挖前先查清楚。</li>
 <li>打算长期持有的部分仍建议挖到自己的钱包。</li>
 </ul>
+<p class="cta"><a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">去 BigONE 交易 QTC/USDT</a></p>
 </article>
 
 <article class="pg" id="faq-which-qtc" data-s="faq" data-c="钱包和卖币" data-hot="1">
@@ -1207,8 +1212,9 @@ tmux kill-session -t qtc  停止矿工</pre>
 
 <article class="pg" id="faq-where-sell" data-s="faq" data-c="钱包和卖币" data-hot="1">
 <h1>挖出来的 QTC 在哪卖</h1>
-<p class="lead">推荐 BigONE，交易对是 QTC/USDT，2026 年 10 月 5 日开通，卖出后直接拿到 USDT。本站列的三家里 Coinbase 和 Kraken 还没有上线 QTC。</p>
+<p class="lead">推荐 <a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">BigONE</a>，交易对是 QTC/USDT，2026 年 10 月 5 日开通，卖出后直接拿到 USDT。本站列的三家里 Coinbase 和 Kraken 还没有上线 QTC。</p>
 <p>BigONE 的最小充值额只有 0.00000001 QTC，可以让矿池直接打款进来，101 个确认约 25 分钟到账，提现手续费 0.01 QTC。不想用交易所可以走 NEAR Intents 兑换。见<a href="#trade-where-to-sell">在哪卖</a>。</p>
+<p class="cta"><a href="https://big.one/trade/QTC-USDT" rel="sponsored noopener">去 BigONE 交易 QTC/USDT</a></p>
 </article>
 
 <article class="pg" id="faq-fees" data-s="faq" data-c="钱包和卖币">
