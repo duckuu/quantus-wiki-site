@@ -1,0 +1,139 @@
+{
+ "name": "Español",
+ "hreflang": "es",
+ "htmllang": "es",
+ "oglocale": "es_ES",
+ "sections": [
+  [
+   "home",
+   "Inicio"
+  ],
+  [
+   "mining",
+   "Minería"
+  ],
+  [
+   "hardware",
+   "Hardware"
+  ],
+  [
+   "software",
+   "Mineros"
+  ],
+  [
+   "pools",
+   "Pools"
+  ],
+  [
+   "network",
+   "Datos de red"
+  ],
+  [
+   "wallet",
+   "Monedero"
+  ],
+  [
+   "trade",
+   "Comprar y vender"
+  ],
+  [
+   "wiki",
+   "Wiki"
+  ],
+  [
+   "faq",
+   "Preguntas"
+  ],
+  [
+   "about",
+   "Acerca de"
+  ]
+ ],
+ "tape": {
+  "nethash": "Hashrate de la red",
+  "diff": "Dificultad",
+  "reward": "Recompensa por bloque",
+  "blocktime": "Tiempo de bloque",
+  "yield": "QTC diarios por GH/s",
+  "price": "Precio",
+  "date": "Datos al"
+ },
+ "search_ph": "Buscar, p. ej.: 4090 al día",
+ "search_none": "No se encontró nada. Prueba otra palabra, como pool, amortización o ticker.",
+ "sponsor": "Patrocinado por",
+ "sponsor_foot": "Patrocinador del sitio",
+ "toc": "En esta página",
+ "lead_label": "Puntos clave",
+ "this_section": "Páginas de esta sección",
+ "prev": "Anterior",
+ "next": "Siguiente",
+ "updated": "Actualizado",
+ "breadcrumb_home": "Inicio",
+ "faq_cat_suffix": "",
+ "foot": "Sitio gestionado por un aficionado independiente al hashrate. El contenido es independiente y no es asesoramiento de inversión. Este no es el sitio oficial de Quantus.",
+ "notfound_h": "Página no encontrada",
+ "notfound_p": "No hay nada en esta dirección. Empieza de nuevo desde la página de inicio.",
+ "gpu_cols": [
+  "GPU",
+  "Hashrate GH/s",
+  "Consumo W",
+  "MH/W",
+  "QTC/día",
+  "Ingreso $/día",
+  "Electricidad $/día",
+  "Ganancia $/día",
+  "Fuente"
+ ],
+ "solo_cols": [
+  "Escala",
+  "Hashrate",
+  "Bloques esperados al día",
+  "Tiempo medio por bloque"
+ ],
+ "solo_rows": [
+  "1 × RTX 4090",
+  "10 × RTX 4090",
+  "50 × RTX 4090"
+ ],
+ "days": "días",
+ "custom": "Personalizada",
+ "calc": {
+  "fill": "Introduce el costo del hardware",
+  "never": "No se amortiza",
+  "none": "Introduce primero el consumo"
+ },
+ "hours": "horas",
+ "minutes": "minutos",
+ "emi_cols": [
+  "Altura de bloque",
+  "Fecha aproximada con bloques de 12 s",
+  "Recompensa por bloque QTC",
+  "QTC minados acumulados",
+  "Parte del suministro minable"
+ ],
+ "month_fmt": "{m} {y}",
+ "months": [
+  "ene",
+  "feb",
+  "mar",
+  "abr",
+  "may",
+  "jun",
+  "jul",
+  "ago",
+  "sep",
+  "oct",
+  "nov",
+  "dic"
+ ],
+ "emi_now": " (altura actual estimada; los bloques reales son más lentos)",
+ "emi_half": " (la mitad del suministro minable)",
+ "llms_idx": "Datos al {date}. Texto completo: {url}",
+ "llms_full": "Fuente {url} , datos al {date}, generado el {today}.",
+ "src": {
+  "2m": "2Miners, SRBMiner, octubre",
+  "2mp": "2Miners",
+  "byt": "bytwork, septiembre",
+  "qelv": "Qelvpool"
+ }
+}

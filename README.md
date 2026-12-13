@@ -6,8 +6,8 @@
 
 | 路径 | 内容 |
 |---|---|
-| `content/zh.html`、`content/en.html` | 每种语言的全部页面。每个 `<article class="pg" id="...">` 是一页 |
-| `content/zh.ui.json`、`content/en.ui.json` | 每种语言的界面文字（导航、按钮、表头） |
+| `content/<语言>.html`（zh、en、ru、es） | 每种语言的全部页面。每个 `<article class="pg" id="...">` 是一页 |
+| `content/<语言>.ui.json` | 每种语言的界面文字（导航、按钮、表头） |
 | `data/data.json` | 每日数据：币价、难度、全网算力、出块时间、区块奖励、区块高度 |
 | `data/gpus.json` | 显卡算力和功耗表 |
 | `config.json` | 域名、站名、赞助方、站长验证码、统计代码 |
@@ -55,13 +55,13 @@ python3 -m http.server 8000 --directory dist
 
 ## 加一种语言
 
-现有中文（zh）和英文（en）。加俄语为例：
+现有中文（zh）、英文（en）、俄语（ru）、西班牙语（es）。再加一种语言，以 xx 为例：
 
-1. 复制 `content/en.html` 为 `content/ru.html`，翻译内容。每页的 `id`、`data-s`、`data-u` 保持不变，`data-n`、`data-t`、`data-c` 和正文翻译。
-2. 复制 `content/en.ui.json` 为 `content/ru.ui.json`，翻译，`hreflang` 填 `ru`，`htmllang` 填 `ru`，`oglocale` 填 `ru_RU`。
-3. 在 `config.json` 的 `site_name` 和 `tagline` 里加上 `ru`。
+1. 复制 `content/en.html` 为 `content/xx.html`，翻译内容。每页的 `id`、`data-s`、`data-u` 保持不变，`data-n`、`data-t`、`data-c` 和正文翻译。
+2. 复制 `content/en.ui.json` 为 `content/xx.ui.json`，翻译，并改好 `hreflang`、`htmllang`、`oglocale`。
+3. 在 `config.json` 的 `site_name` 和 `tagline` 里加上 `xx`。
 
-重新构建后会自动生成 `/ru/`、语言切换、hreflang、该语言的 sitemap 条目、搜索索引和 llms.txt。根路径 `/` 按浏览器语言跳转，匹配不到时去默认语言。
+重新构建后会自动生成 `/xx/`、语言切换、hreflang、该语言的 sitemap 条目、搜索索引和 llms.txt。根路径 `/` 按浏览器语言跳转，匹配不到时去默认语言。
 
 ## 自动生成的文件
 

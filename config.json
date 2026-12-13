@@ -2,11 +2,15 @@
   "site_url": "https://quantuswiki.com",
   "site_name": {
     "zh": "Quantus 矿工百科",
-    "en": "Quantus Miner Wiki"
+    "en": "Quantus Miner Wiki",
+    "ru": "Вики майнера Quantus",
+    "es": "Wiki del minero de Quantus"
   },
   "tagline": {
     "zh": "QTC 挖矿资料库",
-    "en": "QTC mining reference"
+    "en": "QTC mining reference",
+    "ru": "Справочник по майнингу QTC",
+    "es": "Referencia de minería de QTC"
   },
   "default_lang": "zh",
   "sponsor": {

@@ -47,7 +47,7 @@ TOK = {
     'block_time': '%.1f' % block_time, 'nethash': '%.1f' % (data['net_hashrate'] / 1e12),
     'nethash_real': '%.1f' % (diff / block_time / 1e12), 'emission': '{:,}'.format(round(reward * blocks_day)),
     'd5090': '%.3f' % byname['RTX 5090']['qtc'], 'd4090': '%.3f' % byname['RTX 4090']['qtc'],
-    'd3080': '%.3f' % byname['RTX 3080']['qtc'], 'rev4090': '%.1f' % byname['RTX 4090']['rev'],
+    'd3080': '%.3f' % byname['RTX 3080']['qtc'], 'rev4090': '%.2f' % byname['RTX 4090']['rev'],
     'm4090': '%.1f' % (byname['RTX 4090']['qtc'] * 30),
 }
 TOK['bigone_url'] = cfg['sponsor']['url']
