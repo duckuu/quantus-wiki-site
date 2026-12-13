@@ -50,6 +50,15 @@ TOK = {
     'd3080': '%.3f' % byname['RTX 3080']['qtc'], 'rev4090': '%.2f' % byname['RTX 4090']['rev'],
     'm4090': '%.1f' % (byname['RTX 4090']['qtc'] * 30),
 }
+import hashlib
+VER = hashlib.md5((rd(J('static', 'site.js')) + rd(J('static', 'site.css'))).encode('utf-8')).hexdigest()[:8]
+def lp(k, text, d=2, o=0, r=0):
+    # 随 BigONE 实时价格变动的数字：显示值 = k * 价格 - o。页面加载后由 site.js 刷新
+    return '<span class="lp" data-k="%.8g" data-d="%d"%s%s>%s</span>' % (k, d, ' data-o="%.6g"' % o if o else '', ' data-r="%d"' % r if r else '', text)
+PRICE_TXT = TOK['price']
+TOK['price'] = lp(1, TOK['price'])
+TOK['usd_per_gh'] = lp(yield_gh, TOK['usd_per_gh'])
+TOK['rev4090'] = lp(byname['RTX 4090']['qtc'], TOK['rev4090'])
 TOK['bigone_url'] = cfg['sponsor']['url']
 TOK['bigone_qtc_url'] = cfg['sponsor'].get('qtc_url', cfg['sponsor']['url'])
 
@@ -62,9 +71,9 @@ def table(cols, body, num_from=1, text_cols=()):
 def markers(ui):
     c = ui['gpu_cols']
     profit = table([c[0], c[1], c[2], c[4], c[5], c[6], c[7]],
-                   [[esc(r['name']), '%.3f' % r['gh'], r['w'], '%.4f' % r['qtc'], '%.2f' % r['rev'], '%.2f' % r['pw'], '%.2f' % r['profit']] for r in rows if r['w']])
+                   [[esc(r['name']), '%.3f' % r['gh'], r['w'], '%.4f' % r['qtc'], lp(r['qtc'], '%.2f' % r['rev']), '%.2f' % r['pw'], lp(r['qtc'], '%.2f' % r['profit'], o=r['pw'])] for r in rows if r['w']])
     rank = table([c[0], c[1], c[2], c[3], c[4], c[5], c[8]],
-                 [[esc(r['name']), '%.3f' % r['gh'], r['w'] or '', ('%.1f' % r['eff']) if r['eff'] else '', '%.4f' % r['qtc'], '%.2f' % r['rev'], esc(ui['src'].get(r.get('src'), ''))] for r in rows], text_cols=(6,))
+                 [[esc(r['name']), '%.3f' % r['gh'], r['w'] or '', ('%.1f' % r['eff']) if r['eff'] else '', '%.4f' % r['qtc'], lp(r['qtc'], '%.2f' % r['rev']), esc(ui['src'].get(r.get('src'), ''))] for r in rows], text_cols=(6,))
     def interval(b):
         h = 24 / b
         return '%.1f %s' % (h / 24, ui['days']) if h >= 24 else ('%.1f %s' % (h, ui['hours']) if h >= 1 else '%d %s' % (round(h * 60), ui['minutes']))
@@ -85,7 +94,7 @@ def markers(ui):
     return {'<!--GPU_PROFIT-->': profit, '<!--GPU_RANK-->': rank, '<!--SOLO-->': solo, '<!--EMI-->': emi}
 
 # ---------- 读入各语言内容 ----------
-strip_tags = lambda h: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
+strip_tags = lambda h: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'</?span[^>]*>', '', h)))).strip()
 
 def load_lang(lang):
     ui = json.loads(rd(J('content', lang + '.ui.json')))
@@ -236,7 +245,7 @@ def render(L, p):
             for c in cats:
                 side += '<h5>%s</h5>' % esc(c) + ''.join(a(x, ' class="on"' if x is p else '') for x in faqs if x['cat'] == c)
     t = ui['tape']
-    tape = ''.join('<span><i>%s</i><b>%s</b></span>' % (esc(k), esc(v)) for k, v in [
+    tape = ''.join('<span><i>%s</i><b>%s</b></span>' % (esc(k), v) for k, v in [
         (t['nethash'], TOK['nethash'] + ' TH/s'), (t['diff'], TOK['diff_t'] + ' T'), (t['reward'], TOK['reward'] + ' QTC'),
         (t['blocktime'], TOK['block_time'] + ' s'), (t['yield'], TOK['yield'] + ' QTC'), (t['price'], '$' + TOK['price'])]) + '<span><i>%s</i>%s</span>' % (esc(t['date']), TOK['date'])
     sp = cfg['sponsor']
@@ -283,7 +292,7 @@ def render(L, p):
 <meta name="twitter:card" content="summary">
 <meta name="robots" content="index,follow,max-snippet:-1">
 {ver}<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{root}assets/site.css">
+<link rel="stylesheet" href="{root}assets/site.css?v={av}">
 <style>.lead::before{{content:"{leadl}"}}</style>
 {ld}
 </head>
@@ -309,10 +318,10 @@ def render(L, p):
 </main>
 </div>
 <p class="foot">{spo_foot}<br>{name} · {foot} · {upd} {today}{contact}</p>
-{extra_js}<script src="{root}assets/site.js" defer></script>
+{extra_js}<script src="{root}assets/site.js?v={av}" defer></script>
 {track}</body>
 </html>
-'''.format(hl=ui['htmllang'], root=root, lang=lang, title=esc(p['title']), desc=esc(desc), url=url, hreflang=hreflang,
+'''.format(av=VER, hl=ui['htmllang'], root=root, lang=lang, title=esc(p['title']), desc=esc(desc), url=url, hreflang=hreflang,
            ogtype='website' if p['id'] == 'home' else 'article', name=esc(name), ogl=ui['oglocale'], ver=ver, ld=jsonld(L, p), tape=tape, leadl=esc(ui['lead_label']),
            home=link(by['home']), tagline=esc(cfg['tagline'].get(lang, '')), spo_top=spo(ui['sponsor']), langsw=langsw,
            ph=esc(ui['search_ph']), none=esc(ui['search_none']), tabs=tabs, solo=' solo' if not side else '', thissec=esc(ui['this_section']),

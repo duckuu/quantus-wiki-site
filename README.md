@@ -66,3 +66,9 @@ python3 -m http.server 8000 --directory dist
 ## 自动生成的文件
 
 `sitemap.xml`、`robots.txt`、`llms.txt`、`llms-full.txt`、`404.html`、每页的 canonical、hreflang、Open Graph、BreadcrumbList、FAQPage、HowTo、TechArticle 结构化数据、站内搜索索引。
+
+## 实时价格
+
+页面打开后，`static/site.js` 会请求本站的 `/api/price`（由 `worker.js` 转发 BigONE 的 QTC/USDT 最新价，边缘缓存 15 秒），失败时直接请求 BigONE，都失败则保留每日数据里的价格。之后每 30 秒刷新一次。
+
+随价格变动的数字在构建时用 `lp()` 包成 `<span class="lp">`：顶部币价、每 GH/s 日收入、各显卡的日收入和日利润、收益计算器的默认币价。难度、算力、区块奖励仍然每天更新一次。
