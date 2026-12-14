@@ -41,6 +41,10 @@
    "Wiki"
   ],
   [
+   "reports",
+   "Informes diarios"
+  ],
+  [
    "faq",
    "Preguntas"
   ],
@@ -135,5 +139,76 @@
   "2mp": "2Miners",
   "byt": "bytwork, septiembre",
   "qelv": "Qelvpool"
+ },
+ "rep": {
+  "sec": "Informes diarios",
+  "idx_nav": "Todos los informes",
+  "idx_h1": "Informes diarios de minería de Quantus",
+  "idx_title": "Informes diarios de minería de Quantus (QTC) e ingresos históricos: precio, dificultad y rendimiento por GPU día a día",
+  "idx_lead": "Esta sección guarda los datos de minería de Quantus día a día. Cada informe diario recoge el precio, la dificultad y los ingresos por GPU de esa jornada, de modo que puedes consultar cuánto rendía la minería en cualquier fecha pasada. Por ahora hay {n} días registrados, del {first} al {last}.",
+  "idx_latest_h2": "Último informe",
+  "idx_latest": "{link}: precio ${price}, ${usd} por GH/s al día y una ganancia diaria de ${profit} para una {card} a $0.10 por kWh.",
+  "idx_periods_h2": "Informes semanales y mensuales",
+  "idx_days_h2": "Consulta por día",
+  "cols_days": [
+   "Fecha",
+   "Precio $",
+   "Dificultad T",
+   "QTC por GH/s al día",
+   "$ por GH/s al día",
+   "Ganancia RTX 4090 $/día"
+  ],
+  "method": "Los datos de cada día son una instantánea tomada hacia las 00:17 UTC. El rendimiento se calcula a partir de la dificultad. La {card} se toma a 1.28 GH/s y 300 W. La ganancia usa electricidad a $0.10 por kWh, antes de la comisión del pool y del minero.",
+  "be_col": "Tarifa de equilibrio $/kWh",
+  "d_h1": "Informe de minería de Quantus del {d}",
+  "d_title": "Ingresos de la minería de Quantus (QTC) el {d}: precio, dificultad e ingreso diario por GPU",
+  "d_lead": "El {d} QTC cotizaba a ${price} con la dificultad en {diff} T. Cada GH/s rendía {y} QTC al día, unos ${usd}. Una {card} minó ese día unos {q} QTC, con un ingreso de ${rev} y una ganancia de ${profit} a $0.10 por kWh.",
+  "d_h2_data": "Datos del día",
+  "d_cols": [
+   "Indicador",
+   "Ese día",
+   "Frente al registro anterior",
+   "Frente a 7 días antes"
+  ],
+  "rows": [
+   "Precio",
+   "Dificultad",
+   "Hashrate de la red (por tiempo real de bloque)",
+   "Tiempo de bloque",
+   "Recompensa por bloque",
+   "Rendimiento diario por GH/s",
+   "Ingreso diario por GH/s"
+  ],
+  "d_h2_notes": "Observaciones",
+  "n_price_up": "El precio subió un {pct} % respecto al {prev}.",
+  "n_price_down": "El precio bajó un {pct} % respecto al {prev}.",
+  "n_diff_up": "La dificultad subió un {pct} % respecto al {prev}, así que la misma tarjeta obtuvo menos monedas.",
+  "n_diff_down": "La dificultad bajó un {pct} % respecto al {prev}, así que la misma tarjeta obtuvo más monedas.",
+  "n_income_up": "El ingreso en dólares por GH/s aumentó un {pct} % respecto al {prev}.",
+  "n_income_down": "El ingreso en dólares por GH/s disminuyó un {pct} % respecto al {prev}.",
+  "n_flat": "Respecto al {prev}, el precio, la dificultad y el ingreso por unidad de hashrate variaron menos de un 5 %.",
+  "n_gap": "El registro anterior es del {prev}. Faltan fechas intermedias, por lo que la comparación abarca varios días.",
+  "n_first": "Este es el primer registro del sitio, así que no hay datos anteriores con los que comparar.",
+  "n_high": "El ingreso por unidad de hashrate fue el más alto en los {n} días registrados por este sitio (desde el {first}).",
+  "n_low": "El ingreso por unidad de hashrate fue el más bajo en los {n} días registrados por este sitio (desde el {first}).",
+  "n_loss": "A $0.10 por kWh, estas tarjetas dieron pérdidas ese día: {cards}.",
+  "n_tight": "Estas tarjetas tienen una tarifa de equilibrio inferior a $0.20 por kWh, con un margen estrecho: {cards}.",
+  "d_h2_gpu": "Ingresos por GPU ese día",
+  "d_note": "Fuente del precio: {psrc}. Fuente de la dificultad y del tiempo de bloque: {nsrc}.",
+  "d_prev": "Anterior",
+  "d_next": "Siguiente",
+  "all": "Todos los informes",
+  "calc": "Calcula tu propia tarjeta en la calculadora",
+  "w_name": "Semana del {a} al {b}",
+  "m_name": "Mes {ym}",
+  "w_h1": "Informe semanal de minería de Quantus, del {a} al {b}",
+  "m_h1": "Informe mensual de minería de Quantus, {ym}",
+  "p_lead": "{name}, con {n} días registrados. El precio pasó de ${p0} a ${p1} ({pchg}), con un máximo de ${phi} ({dhi}) y un mínimo de ${plo} ({dlo}). La dificultad pasó de {d0} T a {d1} T ({dchg}).",
+  "p_h2_sum": "Rendimiento del periodo",
+  "p_income": "El ingreso diario por GH/s fue de ${usd} de media y pasó de ${u0} a ${u1} ({uchg}).",
+  "p_card": "En los {n} días registrados, una {card} minó unos {q} QTC en total, por valor de ${rev} al precio de cada día, o ${profit} tras la electricidad.",
+  "p_bestworst": "El mejor día en ingreso por unidad de hashrate fue el {best} (${bu}) y el peor fue el {worst} (${wu}).",
+  "p_h2_days": "Día a día",
+  "p_note": "Hay {n} días registrados en este periodo. Los días sin registro no se incluyen en los totales."
  }
 }

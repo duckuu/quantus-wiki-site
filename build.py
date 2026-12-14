@@ -44,7 +44,7 @@ mined = lambda t: MINE * (1 - (1 - 1 / K) ** t)
 TOK = {
     'date': data['date'], 'price': '%.2f' % price, 'yield': '%.4f' % yield_gh,
     'usd_per_gh': '%.2f' % (yield_gh * price), 'diff_t': '%.2f' % (diff / 1e12), 'reward': '%.3f' % reward,
-    'block_time': '%.1f' % block_time, 'nethash': '%.1f' % (data['net_hashrate'] / 1e12),
+    'block_time': '%.1f' % block_time, 'nethash': '%.1f' % (diff / 12 / 1e12),
     'nethash_real': '%.1f' % (diff / block_time / 1e12), 'emission': '{:,}'.format(round(reward * blocks_day)),
     'd5090': '%.3f' % byname['RTX 5090']['qtc'], 'd4090': '%.3f' % byname['RTX 4090']['qtc'],
     'd3080': '%.3f' % byname['RTX 3080']['qtc'], 'rev4090': '%.2f' % byname['RTX 4090']['rev'],
@@ -126,6 +126,16 @@ for f in sorted(glob.glob(J('content', '*.ui.json'))):
     LANGS[lg] = load_lang(lg)
 DEF = cfg['default_lang']
 
+# ---------- 日报、周报、月报（由 data/history.json 生成，见 reports.py）----------
+import reports
+HIST = json.loads(rd(J('data', 'history.json'))) if os.path.exists(J('data', 'history.json')) else []
+for lg, L in LANGS.items():
+    if 'rep' not in L['ui']: continue
+    rp = reports.make(lg, L['ui'], HIST, gpus, cfg['site_name'][lg])
+    at = next((k for k, x in enumerate(L['pages']) if x['id'] == 'faq'), len(L['pages']))
+    L['pages'][at:at] = rp
+    L['by'].update({x['id']: x for x in rp})
+
 def rel(from_dir, to_dir):
     r = posixpath.relpath('/' + to_dir, '/' + from_dir)
     return ('' if r == '.' else r + '/')
@@ -160,7 +170,7 @@ def jsonld(L, p):
             out.append({'@context': 'https://schema.org', '@type': 'HowTo', 'name': p['h1'], 'description': p['desc'], 'inLanguage': ui['hreflang'],
                         'step': [{'@type': 'HowToStep', 'position': i + 1, 'name': a, 'text': cut(b, 900) or a} for i, (a, b) in enumerate(steps)]})
         out.append({'@context': 'https://schema.org', '@type': 'TechArticle', 'headline': cut(p['h1'], 110), 'description': p['desc'],
-                    'inLanguage': ui['hreflang'], 'dateModified': TODAY, 'mainEntityOfPage': url,
+                    'inLanguage': ui['hreflang'], 'datePublished': p.get('date', TODAY), 'dateModified': p.get('date', TODAY), 'mainEntityOfPage': url,
                     'author': {'@type': 'Organization', 'name': name}, 'publisher': {'@type': 'Organization', 'name': name}})
     return '\n'.join('<script type="application/ld+json">%s</script>' % json.dumps(o, ensure_ascii=False) for o in out)
 
@@ -170,6 +180,7 @@ def render(L, p):
     here = p['dir']; root = rel(here, '')
     link = lambda q: rel(here, q['dir']) or './'
     sec_pages = lambda k: [x for x in pages if x['sec'] == k and not x['id'].startswith('faq-')]
+    side_pages = lambda k: [x for x in sec_pages(k) if x.get('side', True)]
     faqs = [x for x in pages if x['id'].startswith('faq-')]
     cats = []
     for x in faqs:
@@ -189,9 +200,11 @@ def render(L, p):
         d = ''
         for k, nm in ui['sections']:
             if k == 'home': continue
-            items = ''.join(a(x) for x in sec_pages(k))
+            items = ''.join(a(x) for x in side_pages(k)[:8])
             if k == 'faq': items += ''.join('<a href="%s">%s%s</a>' % (link(by['faq']), esc(c), esc(ui['faq_cat_suffix'])) for c in cats)
             if items: d += '<div><h3>%s</h3>%s</div>' % (esc(nm), items)
+        lr = next((x for x in pages if x['id'].startswith('report-2')), None)
+        if lr: body = body.replace('<h2>', ('<p><b>%s</b>：<a href="%s">%s</a>。%s</p>\n<h2>' if ui['hreflang'].startswith('zh') else '<p><b>%s</b>: <a href="%s">%s</a>. %s</p>\n<h2>') % (esc(ui['rep']['idx_latest_h2']), link(lr), esc(lr['h1']), esc(lr['desc'])), 1)
         body = body.replace('<div id="dir" class="dir wide"></div>', '<div class="dir wide">%s</div>' % d)
     if p['id'] == 'faq':
         idx = ''.join('<h2>%s</h2><ul class="ql">%s</ul>' % (esc(c), ''.join('<li>%s</li>' % a(x) for x in faqs if x['cat'] == c)) for c in cats)
@@ -227,12 +240,12 @@ def render(L, p):
                  ('<a href="%s">%s</a> › ' % (link(first), esc(secname))) if first['id'] != p['id'] and secname else '', esc(p['h1']))
     seq = faqs if p['id'].startswith('faq-') else sec_pages(p['sec'])
     pn = ''
-    if p in seq and len(seq) > 1:
+    if p in seq and len(seq) > 1 and not p.get('nopn'):
         i = seq.index(p)
         pv = '<a href="%s"><span>%s</span>%s</a>' % (link(seq[i - 1]), esc(ui['prev']), esc(seq[i - 1]['nav'])) if i > 0 else ''
         nx = '<a class="nx" href="%s"><span>%s</span>%s</a>' % (link(seq[i + 1]), esc(ui['next']), esc(seq[i + 1]['nav'])) if i < len(seq) - 1 else ''
         pn = '<nav class="pn">%s%s</nav>' % (pv, nx)
-    body = re.sub(r'(</h1>)', r'\1\n<p class="upd">%s %s</p>' % (esc(ui['updated']), TODAY), body, count=1)
+    if not p.get('date'): body = re.sub(r'(</h1>)', r'\1\n<p class="upd">%s %s</p>' % (esc(ui['updated']), TODAY), body, count=1)
     # 导航
     tabs = ''
     for k, nm in ui['sections']:
@@ -240,7 +253,7 @@ def render(L, p):
         if sp: tabs += '<a%s href="%s">%s</a>' % (' class="on"' if k == p['sec'] else '', link(sp[0]), esc(nm))
     side = ''
     if p['sec'] not in ('home',):
-        side = '<h4>%s</h4>' % esc(secname) + ''.join(a(x, ' class="on"' if x is p else '') for x in sec_pages(p['sec']))
+        side = '<h4>%s</h4>' % esc(secname) + ''.join(a(x, ' class="on"' if x is p else '') for x in sec_pages(p['sec']) if x.get('side', True) or x is p)
         if p['sec'] == 'faq':
             for c in cats:
                 side += '<h5>%s</h5>' % esc(c) + ''.join(a(x, ' class="on"' if x is p else '') for x in faqs if x['cat'] == c)
@@ -363,7 +376,7 @@ for lang, L in LANGS.items():
         wr(J('dist', p['dir'], 'index.html'), render(L, p)); count += 1
         alts = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s/%s"/>' % (LL['ui']['hreflang'], SITE, LL['by'][p['id']]['dir']) for LL in LANGS.values() if p['id'] in LL['by'])
         pr = '1.0' if p['id'] == 'home' else ('0.9' if p['sec'] in ('mining', 'trade') else '0.7')
-        sm.append('<url><loc>%s/%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq><priority>%s</priority>%s</url>' % (SITE, p['dir'], TODAY, 'daily' if p['sec'] in ('home', 'mining', 'hardware', 'network') else 'weekly', pr, alts))
+        sm.append('<url><loc>%s/%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq><priority>%s</priority>%s</url>' % (SITE, p['dir'], p.get('date', TODAY), 'daily' if p['sec'] in ('home', 'mining', 'hardware', 'network') or p['id'] == 'reports' else 'weekly', pr, alts))
     # 搜索索引
     wr(J('dist', 'assets', 'search-%s.json' % lang), json.dumps([{'u': p['dir'], 't': p['h1'], 'x': cut(strip_tags(p['body']), 1200)} for p in L['pages']], ensure_ascii=False))
     # 给 AI 搜索的文本

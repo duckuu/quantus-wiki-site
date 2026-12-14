@@ -41,6 +41,10 @@
    "Wiki"
   ],
   [
+   "reports",
+   "Daily reports"
+  ],
+  [
    "faq",
    "FAQ"
   ],
@@ -135,5 +139,76 @@
   "2mp": "2Miners",
   "byt": "bytwork, Sep",
   "qelv": "Qelvpool"
+ },
+ "rep": {
+  "sec": "Daily reports",
+  "idx_nav": "All reports",
+  "idx_h1": "Quantus mining daily reports",
+  "idx_title": "Quantus (QTC) Mining Daily Reports and Historical Earnings: Price, Difficulty and GPU Returns by Day",
+  "idx_lead": "This section keeps Quantus mining data day by day. Each daily report records that day's price, difficulty and earnings per GPU, so you can look up what mining returned on any past date. There are {n} days on record so far, from {first} to {last}.",
+  "idx_latest_h2": "Latest",
+  "idx_latest": "{link}: price ${price}, ${usd} per GH/s per day, and a daily profit of ${profit} for an {card} at $0.10 per kWh.",
+  "idx_periods_h2": "Weekly and monthly reports",
+  "idx_days_h2": "Look up by day",
+  "cols_days": [
+   "Date",
+   "Price $",
+   "Difficulty T",
+   "QTC per GH/s per day",
+   "$ per GH/s per day",
+   "RTX 4090 profit $/day"
+  ],
+  "method": "Each day's data is one snapshot taken at about 00:17 UTC. Yields are calculated from difficulty. The {card} is taken at 1.28 GH/s and 300 W. Profit uses electricity at $0.10 per kWh, before pool fee and miner dev fee.",
+  "be_col": "Break-even $/kWh",
+  "d_h1": "Quantus mining report {d}",
+  "d_title": "Quantus (QTC) Mining Earnings on {d}: Price, Difficulty and Daily Revenue per GPU",
+  "d_lead": "On {d} QTC traded at ${price} with difficulty at {diff} T. Each GH/s yielded {y} QTC per day, worth ${usd}. An {card} mined about {q} QTC that day, earning ${rev}, a profit of ${profit} at $0.10 per kWh.",
+  "d_h2_data": "The day's data",
+  "d_cols": [
+   "Metric",
+   "That day",
+   "vs previous record",
+   "vs 7 days earlier"
+  ],
+  "rows": [
+   "Price",
+   "Difficulty",
+   "Network hashrate (by real block time)",
+   "Block time",
+   "Block reward",
+   "Daily yield per GH/s",
+   "Daily revenue per GH/s"
+  ],
+  "d_h2_notes": "Observations",
+  "n_price_up": "The price rose {pct}% from {prev}.",
+  "n_price_down": "The price fell {pct}% from {prev}.",
+  "n_diff_up": "Difficulty rose {pct}% from {prev}, so the same card earned fewer coins.",
+  "n_diff_down": "Difficulty fell {pct}% from {prev}, so the same card earned more coins.",
+  "n_income_up": "Dollar revenue per GH/s was up {pct}% from {prev}.",
+  "n_income_down": "Dollar revenue per GH/s was down {pct}% from {prev}.",
+  "n_flat": "Compared with {prev}, price, difficulty and revenue per unit of hashrate all moved by less than 5%.",
+  "n_gap": "The previous record is {prev}. Dates in between are missing, so the comparison spans several days.",
+  "n_first": "This is the first record on this site, so there is no earlier data to compare with.",
+  "n_high": "Revenue per unit of hashrate was the highest in this site's {n} days of records (since {first}).",
+  "n_low": "Revenue per unit of hashrate was the lowest in this site's {n} days of records (since {first}).",
+  "n_loss": "At $0.10 per kWh these cards ran at a loss that day: {cards}.",
+  "n_tight": "These cards break even below $0.20 per kWh, so their margin was thin: {cards}.",
+  "d_h2_gpu": "Earnings per GPU that day",
+  "d_note": "Price source: {psrc}. Difficulty and block time source: {nsrc}.",
+  "d_prev": "Previous",
+  "d_next": "Next",
+  "all": "All reports",
+  "calc": "Run your own card through the profit calculator",
+  "w_name": "Week {a} to {b}",
+  "m_name": "Month {ym}",
+  "w_h1": "Quantus mining weekly report, {a} to {b}",
+  "m_h1": "Quantus mining monthly report, {ym}",
+  "p_lead": "{name}, with {n} days on record. The price went from ${p0} to ${p1} ({pchg}), with a high of ${phi} ({dhi}) and a low of ${plo} ({dlo}). Difficulty went from {d0} T to {d1} T ({dchg}).",
+  "p_h2_sum": "Returns over the period",
+  "p_income": "Daily revenue per GH/s averaged ${usd}, moving from ${u0} to ${u1} ({uchg}).",
+  "p_card": "Over the {n} recorded days an {card} mined about {q} QTC in total, worth ${rev} at each day's price, or ${profit} after electricity.",
+  "p_bestworst": "The best day for revenue per unit of hashrate was {best} (${bu}) and the worst was {worst} (${wu}).",
+  "p_h2_days": "Day by day",
+  "p_note": "{n} days are on record for this period. Days without a record are not included in the totals."
  }
 }

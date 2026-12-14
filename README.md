@@ -81,3 +81,17 @@ python3 -m http.server 8000 --directory dist
 - Cloudflare 定时器：`wrangler.toml` 里的 `[triggers] crons = ["17 0 * * *"]` 每天 UTC 00:17 调用 `worker.js` 的 `scheduled`，由它用 `GITHUB_TOKEN` 调 GitHub 接口触发 `daily.yml`。
 
 `GITHUB_TOKEN` 在 Cloudflare 该 Worker 的 Variables and Secrets 里添加，类型 Secret，需要对本仓库有 Actions 的读写权限。没有令牌时定时函数只打一行日志并跳过；GitHub 返回非 2xx 时抛出错误，可在 Cloudflare 日志里看到。
+
+## 挖矿日报、周报、月报
+
+- `data/history.json`：每天一条历史记录（`d` 日期、`p` 币价、`diff` 难度、`bt` 出块时间、`r` 区块奖励、`psrc`/`nsrc` 数据来源）。
+- `scripts/update_data.py` 每天运行时，币价（BigONE）和网络数据（先 Kryptex，失败用 WhatToMine）都取到，才追加当天一条记录；数据不完整的日期不生成日报。
+- `reports.py` 在构建时由历史记录生成页面，四种语言同步：
+  - `/reports/`：首页，按天列出全部记录；
+  - `/reports/YYYY-MM-DD/`：日报，当天数据、和前一条记录及 7 天前的对比、各显卡收益、盈亏电价；
+  - `/reports/week-YYYY-MM-DD/`：周报（周一到周日），这一周结束且至少有 2 天记录时生成；
+  - `/reports/month-YYYY-MM/`：月报，这个月结束且至少有 7 天记录时生成。
+- 日报"观察"一节按条件写：币价、难度、单位算力收入变化超过 5%，创记录以来新高或新低（至少 7 天记录后），出现亏损或利润很薄的显卡，中间有缺失日期。阈值在 `reports.py` 顶部。
+- 报告里的数字是历史快照，不随实时币价变动。文字模板在 `content/<语言>.ui.json` 的 `rep` 里。
+- 手动补一天：往 `data/history.json` 加一条记录再构建即可。删掉某条记录，对应的日报也会消失。
+- 2026-12-12 的记录取自 Kryptex 页面，12-13 和 12-14 取自 WhatToMine（算力站当天记录的数值），之后由每日任务写入。
