@@ -1,8 +1,13 @@
 # Cloudflare 以 Workers 方式部署。部署前先运行 build.py 生成 dist/。
-# worker.js 只处理 /api/price（BigONE 实时价格），其余请求都是 dist/ 里的静态文件。
+# worker.js 处理 /api/price（BigONE 实时价格）和每日定时触发，其余请求都是 dist/ 里的静态文件。
 name = "quantus-wiki-site"
 main = "worker.js"
 compatibility_date = "2026-11-01"
+
+# 每天 UTC 00:17（新加坡时间 08:17）触发 worker.js 的 scheduled，由它调用 GitHub 的 daily.yml。
+# 需要在 Cloudflare 的 Variables and Secrets 里添加 Secret：GITHUB_TOKEN。
+[triggers]
+crons = ["17 0 * * *"]
 
 [build]
 command = "python3 build.py"

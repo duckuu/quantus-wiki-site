@@ -72,3 +72,12 @@ python3 -m http.server 8000 --directory dist
 页面打开后，`static/site.js` 会请求本站的 `/api/price`（由 `worker.js` 转发 BigONE 的 QTC/USDT 最新价，边缘缓存 15 秒），失败时直接请求 BigONE，都失败则保留每日数据里的价格。之后每 30 秒刷新一次。
 
 随价格变动的数字在构建时用 `lp()` 包成 `<span class="lp">`：顶部币价、每 GH/s 日收入、各显卡的日收入和日利润、收益计算器的默认币价。难度、算力、区块奖励仍然每天更新一次。
+
+## 每日数据的触发
+
+`daily.yml` 有两个触发来源，谁触发都行：
+
+- GitHub 自带的 schedule（保留，但触发率很低）。
+- Cloudflare 定时器：`wrangler.toml` 里的 `[triggers] crons = ["17 0 * * *"]` 每天 UTC 00:17 调用 `worker.js` 的 `scheduled`，由它用 `GITHUB_TOKEN` 调 GitHub 接口触发 `daily.yml`。
+
+`GITHUB_TOKEN` 在 Cloudflare 该 Worker 的 Variables and Secrets 里添加，类型 Secret，需要对本仓库有 Actions 的读写权限。没有令牌时定时函数只打一行日志并跳过；GitHub 返回非 2xx 时抛出错误，可在 Cloudflare 日志里看到。

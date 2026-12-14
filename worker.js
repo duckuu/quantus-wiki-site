@@ -1,5 +1,7 @@
-// 只处理 /api/price：从 BigONE 取 QTC/USDT 最新价，边缘缓存 15 秒。其余请求交给静态文件。
+// fetch：只处理 /api/price，从 BigONE 取 QTC/USDT 最新价，边缘缓存 15 秒。其余请求交给静态文件。
+// scheduled：每天由 Cloudflare 定时器触发 GitHub 上的 daily.yml（GitHub 自带的定时任务触发率太低）。
 const BIGONE = 'https://big.one/api/v3/asset_pairs/QTC-USDT/ticker';
+const DISPATCH = 'https://api.github.com/repos/duckuu/quantus-wiki-site/actions/workflows/daily.yml/dispatches';
 const json = (body, status, cache) => new Response(JSON.stringify(body), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache, 'access-control-allow-origin': '*' } });
 
@@ -22,5 +24,25 @@ export default {
     } catch (e) {
       return json({ error: 'upstream' }, 502, 'no-store');
     }
+  },
+
+  async scheduled(event, env, ctx) {
+    if (!env.GITHUB_TOKEN) {
+      console.log('daily dispatch skipped: GITHUB_TOKEN is not set');
+      return;
+    }
+    const r = await fetch(DISPATCH, {
+      method: 'POST',
+      headers: {
+        authorization: 'Bearer ' + env.GITHUB_TOKEN,
+        accept: 'application/vnd.github+json',
+        'x-github-api-version': '2022-11-28',
+        'user-agent': 'quantuswiki-cron/1.0',
+        'content-type': 'application/json'
+      },
+      body: JSON.stringify({ ref: 'main' })
+    });
+    if (!r.ok) throw new Error('GitHub dispatch failed: ' + r.status + ' ' + (await r.text()).slice(0, 300));
+    console.log('daily dispatch ok: ' + r.status);
   }
 };
