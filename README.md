@@ -13,7 +13,7 @@
 | `config.json` | 域名、站名、赞助方、站长验证码、统计代码 |
 | `static/` | 样式、脚本、图片。会被复制到 `dist/assets/` |
 | `build.py` | 生成器，输出到 `dist/` |
-| `scripts/update_data.py` | 取 Kryptex 和 BigONE 数据，写入 `data/data.json` |
+| `scripts/update_data.py` | 取 WhatToMine（网络数据）和 BigONE（币价），写入 `data/data.json` 和 `data/history.json` |
 | `.github/workflows/daily.yml` | 每天自动更新数据 |
 
 ## 本地预览
@@ -85,7 +85,7 @@ python3 -m http.server 8000 --directory dist
 ## 挖矿日报、周报、月报
 
 - `data/history.json`：每天一条历史记录（`d` 日期、`p` 币价、`diff` 难度、`bt` 出块时间、`r` 区块奖励、`psrc`/`nsrc` 数据来源）。
-- `scripts/update_data.py` 每天运行时，币价（BigONE）和网络数据（先 Kryptex，失败用 WhatToMine）都取到，才追加当天一条记录；数据不完整的日期不生成日报。
+- `scripts/update_data.py` 每天运行时，币价（BigONE）和网络数据（WhatToMine）都取到，才追加当天一条记录；数据不完整的日期不生成日报。
 - `reports.py` 在构建时由历史记录生成页面，四种语言同步：
   - `/reports/`：首页，按天列出全部记录；
   - `/reports/YYYY-MM-DD/`：日报，当天数据、和前一条记录及 7 天前的对比、各显卡收益、盈亏电价；

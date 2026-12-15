@@ -2,16 +2,15 @@
 """每天运行一次：取币价和网络数据，写入 data/data.json，并往 data/history.json 追加当天一条记录。
 
 币价：BigONE QTC/USDT。
-网络数据（难度、出块时间、区块奖励）：先试 Kryptex 矿池接口，失败再用 WhatToMine 的公开数据。
+网络数据（难度、出块时间、区块高度）：WhatToMine 的公开数据。
 任何一项失败时保留上一次的数值，把 stale 标为 true，不会让构建失败。
 只有币价和网络数据当天都取到，才写入历史记录，日报只为有完整数据的日期生成。
-注意：Kryptex 接口的地址和字段是按 Pearl 站同类接口推定的，请看运行日志确认它是否可用。"""
+之前推定的 Kryptex 矿池接口取不到数据，已去掉。"""
 import json, os, datetime, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(ROOT, 'data', 'data.json')
 HIST = os.path.join(ROOT, 'data', 'history.json')
-KRYPTEX = 'https://pool.kryptex.com/qtc/api/v1/pool/info'
 WTM = 'https://whattomine.com/coins.json'
 BIGONE = 'https://big.one/api/v3/asset_pairs/QTC-USDT/ticker'
 
@@ -26,37 +25,23 @@ def check(diff, br, bt):
 d = json.load(open(PATH, encoding='utf-8'))
 net = None            # 网络数据来源
 try:
-    k = get(KRYPTEX)
-    print('kryptex keys:', sorted(k.keys()))
-    nh = float(k['net_hashrate'])
-    diff = float(k.get('difficulty') or k.get('net_difficulty') or nh * 12)   # Kryptex 的全网算力 = 难度 / 12 秒
-    br = float(k['block_reward'])
-    bt = float(k.get('block_time') or d['block_time'])
+    coins = get(WTM)['coins']
+    c = next(v for n, v in coins.items() if v.get('tag') == 'QUANTUS' or n.lower() == 'quantus')
+    diff = float(c['difficulty']); bt = float(c['block_time'])
+    br = float(c['block_reward'])
+    # WhatToMine 的区块奖励只有两位小数。和上一次的数值相差不到 2% 时沿用上一次的精确值，
+    # 并按链上规则衰减：每出一个块，奖励乘以 (1 - 1/5000 万)，每天约降 0.01%
+    if abs(br / d['block_reward'] - 1) < 0.02:
+        br = d['block_reward']
+        h1 = int(c.get('last_block') or 0)
+        if h1 and not d.get('height_estimated') and 0 < h1 - d['height'] < 500000:
+            br = round(br * (1 - 1 / 5e7) ** (h1 - d['height']), 6)
     check(diff, br, bt)
-    d.update(net_hashrate=nh, difficulty=diff, block_reward=br, block_time=bt)
-    if k.get('height'):
-        d.update(height=int(k['height']), height_estimated=False)
-    c = k.get('commission') or {}
-    fee = c.get('PPS+', c.get('PROP', c.get('PPLNS')))
-    if fee is not None: d['kryptex_fee'] = float(fee)
-    if k.get('minpay'): d['kryptex_minpay'] = float(k['minpay'])
-    net = 'Kryptex'
+    d.update(net_hashrate=diff / 12, difficulty=diff, block_reward=br, block_time=bt)
+    if c.get('last_block'): d.update(height=int(c['last_block']), height_estimated=False)
+    net = 'WhatToMine'
 except Exception as e:
-    print('Kryptex failed:', e)
-if not net:
-    try:
-        coins = get(WTM)['coins']
-        c = next(v for n, v in coins.items() if v.get('tag') == 'QUANTUS' or n.lower() == 'quantus')
-        diff = float(c['difficulty']); bt = float(c['block_time'])
-        br = float(c['block_reward'])
-        # WhatToMine 的区块奖励只有两位小数。和上一次的数值相差不到 2% 时沿用上一次的精确值（每天的衰减约 0.01%）
-        if abs(br / d['block_reward'] - 1) < 0.02: br = d['block_reward']
-        check(diff, br, bt)
-        d.update(net_hashrate=diff / 12, difficulty=diff, block_reward=br, block_time=bt)
-        if c.get('last_block'): d.update(height=int(c['last_block']), height_estimated=False)
-        net = 'WhatToMine'
-    except Exception as e:
-        print('WhatToMine failed:', e)
+    print('WhatToMine failed:', e)
 price_ok = False
 try:
     t = get(BIGONE)['data']
