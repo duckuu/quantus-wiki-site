@@ -6,5 +6,6 @@
  {"d": "2026-12-16", "p": 24.08, "diff": 339021792636614.0, "bt": 14.67, "r": 0.303747, "psrc": "BigONE QTC/USDT", "nsrc": "WhatToMine"},
  {"d": "2026-12-17", "p": 23.12, "diff": 333421913723478.0, "bt": 14.67, "r": 0.30372, "psrc": "BigONE QTC/USDT", "nsrc": "WhatToMine"},
  {"d": "2026-12-18", "p": 23.7, "diff": 322258327946176.0, "bt": 14.65, "r": 0.303685, "psrc": "BigONE QTC/USDT", "nsrc": "WhatToMine"},
- {"d": "2026-12-19", "p": 24.9, "diff": 311301038511381.0, "bt": 14.72, "r": 0.30365, "psrc": "BigONE QTC/USDT", "nsrc": "WhatToMine"}
+ {"d": "2026-12-19", "p": 24.9, "diff": 311301038511381.0, "bt": 14.72, "r": 0.30365, "psrc": "BigONE QTC/USDT", "nsrc": "WhatToMine"},
+ {"d": "2026-12-20", "p": 24.57, "diff": 316798855379137.0, "bt": 14.54, "r": 0.303621, "psrc": "BigONE QTC/USDT", "nsrc": "WhatToMine"}
 ]
